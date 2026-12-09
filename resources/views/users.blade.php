@@ -20,16 +20,16 @@
         width: 100% !important;
     }
 </style>
-<div style="height: 90vh; width: 99vw;">
-    <div class="new122" style="margin: 1% 1% 0 7%;">
-        <div class="widget-title" style="margin: -20px 0 0">
+<div>
+    <div class="new122">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-user"></i>
             </span>
             <h5>Usuários</h5>
         </div>
         <!-- php if ($this->permission->checkPermission($this->session->userdata('permissao'), 'aCliente')) { ?> -->
-        <a class="button btn btn-mini btn-success open-modal-create" style="max-width: 165px">
+        <a class="button btn btn-mini btn-success open-modal-create">
             <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
                 Usuário
             </span>
@@ -37,7 +37,7 @@
         <!-- ?php } ?> -->
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content scrollable-container">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -45,6 +45,7 @@
                             <th>Id</th>
                             <th>Nome</th>
                             <th>Email</th>
+                        <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -52,10 +53,10 @@
                         @if($users->count() > 0)
                         @foreach ($users as $r)
                         <tr>
-                            <td style="width:5%;">{{ $r->id }}</td>
-                            <td style="width:20%;">{{ $r->name }}</td>
-                            <td style="width:20%;">{{ $r->email }}</td>
-                            <td style="width:6%;">
+                            <td>{{ $r->id }}</td>
+                            <td>{{ $r->name }}</td>
+                            <td>{{ $r->email }}</td>
+                            <td>
                                 <a href="#modal-edit" role="button" data-id="{{ $r->id }}" data-nome="{{ $r->name }}" data-email="{{ $r->email }}" data-toggle="modal" class="btn-nwe3 open-edit-user" title="Editar Usuário"><i class="bx bx-edit bx-xs"></i></a>
                                 <a href="#modal-delete" role="button" data-id="{{ $r->id }}" data-toggle="modal" class="btn-nwe4 open-modal-delete" title="Excluir Usuário"><i class="bx bx-trash-alt bx-xs"></i></a>
                             </td>
@@ -99,7 +100,7 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer" style="display:flex;justify-content: center">
+                    <div class="modal-footer">
                         <button id="btnUpdate" class="button btn btn-primary"><span class="button__icon"><i class="bx bx-sync"></i></span><span class="button__text2">Atualizar</span></button>
                         <button type="button" class="button btn btn-warning close-btn" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                     </div>
@@ -118,9 +119,9 @@
 
             <div class="modal-body">
                 <input type="hidden" id="idUser-delete" class="idUser-delete" name="id" value="" />
-                <h5 style="text-align: center">Deseja realmente excluir o usuário <span id="id-delete"></span>?</h5>
+                <h5>Deseja realmente excluir o usuário <span id="id-delete"></span>?</h5>
             </div>
-            <div class="modal-footer" style="display:flex;justify-content: center">
+            <div class="modal-footer">
                 <button type="button" class="button btn btn-warning close-delete" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 <button id="btnDelete" class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
             </div>
@@ -144,7 +145,7 @@
                     </div>
                 </div>
 
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button id="btnCreate" class="button btn btn-success"><span class="button__icon"><i class="bx bx-plus"></i></span><span class="button__text2">Adicionar</span></button>
                     <button type="button" class="button btn btn-warning close-btn close-create" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 </div>

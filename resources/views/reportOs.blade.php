@@ -92,6 +92,19 @@
             padding: 8px;
             text-align: left;
         }
+            /* ---- Acabamento visual (CSS simples, compatível com wkhtmltopdf) ---- */
+        body { color: #222222; font-size: 13px; }
+        .line-basic h5 { font-size: 18px; font-weight: bold; letter-spacing: 1px; color: #5a3a1c; margin: 0; }
+        .line-basic { border-bottom: 2px solid #8b5a2b; padding-bottom: 8px; margin-left: 3%; margin-right: 3%; }
+        .line-basic-alt h5 { font-size: 15px; font-weight: bold; margin: 8px 0 2px 0; }
+        .line-basic-alt p { margin: 2px 0; font-size: 12px; color: #444444; }
+        hr { border: 0; border-top: 1px solid #d9d2c9; }
+        .line-os span, .line-os-alt span { font-size: 12.5px; line-height: 1.45; }
+        .line-os span strong, .line-os-alt span strong { color: #5a3a1c; }
+        .tabela-produto th { background-color: #f3ede6; color: #5a3a1c; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-color: #d9d2c9; }
+        .tabela-produto td { border-color: #e2dcd4; }
+        .tabela-produto tfoot td { background-color: #faf7f3; font-weight: bold; }
+        footer { font-size: 12px; color: #444444; border-top: 1px solid #d9d2c9; background: #ffffff; }
     </style>
 </head>
 

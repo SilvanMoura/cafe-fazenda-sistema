@@ -123,10 +123,10 @@
     }
 </style>
 <div>
-    <div class="row-fluid ajuste-cardbox" style="margin-left: 9%; width: 88vw;">
+    <div class="row-fluid ajuste-cardbox">
         <div class="span12">
             <div class="widget-box">
-                <div class="widget-title" style="margin: -10px 0 0">
+                <div class="widget-title">
                     <span class="icon">
                         <i class="fas fa-user"></i>
                     </span>
@@ -140,26 +140,26 @@
                         @csrf
                         <!-- Primeira Linha -->
                         <div class="form-row" style="display:none; justify-content: space-between;">
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="operacao" style="margin-right: 10px;">Operação:</label>
-                                <input type="text" style="background-color: #EEE" class="form-control" id="operacao" name="operacao" style="margin-right: 20px" readonly value="Orçamento" placeholder="Operação">
+                            <div class="form-group col-md-4">
+                                <label for="operacao">Operação:</label>
+                                <input type="text" class="form-control" id="operacao" name="operacao" readonly value="Orçamento" placeholder="Operação">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="data" style="margin-right: 10px">Data:</label>
-                                <input type="text" class="form-control" id="data" name="data" placeholder="Data" style="margin-right: 20px">
+                            <div class="form-group col-md-4">
+                                <label for="data">Data:</label>
+                                <input type="text" class="form-control" id="data" name="data" placeholder="Data">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="hora" style="margin-right: 10px">Hora:</label>
+                            <div class="form-group col-md-4">
+                                <label for="hora">Hora:</label>
                                 <input type="text" class="form-control" id="hora" name="hora" placeholder="Hora">
                             </div>
                         </div>
 
                         <!-- Segunda Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between; margin-bottom:10px;">
-                            <div class="form-group col-sm-6" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="maquina" style="margin-right: 20px">Máquina:</label>
-                                <div class="controls" style="margin-right: 20px">
-                                    <select id="maquina" class="form-control" style="width: 16vw; margin-right: 20px">
+                        <div class="form-row">
+                            <div class="form-group col-sm-6">
+                                <label for="maquina">Máquina:</label>
+                                <div class="controls">
+                                    <select id="maquina" class="form-control">
                                         <option>Selecione</option>
                                         @foreach($machines as $f)
                                         <option value="{{ $f->id }}">{{ $f->nomemodelo }}</option>
@@ -167,10 +167,10 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group col-md-12" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="cliente" style="margin-right: 10px">Cliente:</label>
+                            <div class="form-group col-md-12">
+                                <label for="cliente">Cliente:</label>
                                 <div class="controls">
-                                    <select id="cliente" class="form-control" style="width: 41vw;">
+                                    <select id="cliente" class="form-control">
                                         <option>Selecione</option>
                                         @foreach($clients as $f)
                                         <option value="{{ $f->id }}">{{ $f->nome }}</option>
@@ -181,30 +181,30 @@
                         </div>
 
                         <!-- Terceira Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-8" style="width:42vw; display: flex; flex-direction: row; align-items: center;">
-                                <label for="endereco" style="margin-right: 10px">Endereço:</label>
-                                <input type="text" class="form-control" readonly id="endereco" name="endereco" style="width:51vw; background-color: #EEE; margin-right: 20px" placeholder="Endereço" style="width: 60vw">
+                        <div class="form-row">
+                            <div class="form-group col-md-8">
+                                <label for="endereco">Endereço:</label>
+                                <input type="text" class="form-control" readonly id="endereco" name="endereco" placeholder="Endereço">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="complemento" style="margin-right: 10px">Complemento:</label>
-                                <input type="text" class="form-control" id="complemento" name="complemento" style="background-color: #EEE; width:17vw;" readonly placeholder="Complemento">
+                            <div class="form-group col-md-4">
+                                <label for="complemento">Complemento:</label>
+                                <input type="text" class="form-control" id="complemento" name="complemento" readonly placeholder="Complemento">
                             </div>
                         </div>
 
                         <!-- Quarta Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-4" style="margin-right:10px; display: flex; flex-direction: row; align-items: center;">
-                                <label for="bairro" style="margin-right: 10px">Bairro:</label>
-                                <input type="text" class="form-control" style="background-color: #EEE" readonly id="bairro" name="bairro" style="width: 20vw; background-color:EEE; margin-right: 10px" placeholder="Bairro" style="width: 40vw">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label for="bairro">Bairro:</label>
+                                <input type="text" class="form-control" readonly id="bairro" name="bairro" placeholder="Bairro">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="cpfcnpj" style="margin-right: 10px">CPF/CNPJ:</label>
-                                <input type="text" class="form-control" readonly id="cpfcnpj" name="cpfcnpj" placeholder="CPF" style="width: 21vw; background-color:#EEE; margin-right:10px">
+                            <div class="form-group col-md-4">
+                                <label for="cpfcnpj">CPF/CNPJ:</label>
+                                <input type="text" class="form-control" readonly id="cpfcnpj" name="cpfcnpj" placeholder="CPF">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="telefone" style="margin-right: 10px">Telefone:</label>
-                                <input type="text" class="form-control" style="background-color: #EEE; width: 20vw;" readonly id="telefone" name="telefone" placeholder="Telefone">
+                            <div class="form-group col-md-4">
+                                <label for="telefone">Telefone:</label>
+                                <input type="text" class="form-control" readonly id="telefone" name="telefone" placeholder="Telefone">
                             </div>
                         </div>
 
@@ -220,163 +220,163 @@
                             </div>
                         </div> -->
 
-                        <div id="panel-radio" class="container mt-4 custom-panel" style=" margin:auto; border: 1px solid #DDDDDD; padding: 10px; width: 103%; margin-bottom: 10px;">
+                        <div id="panel-radio" class="container mt-4 custom-panel">
 
-                            <div class="row" style="display: flex; justify-content: space-around;">
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="cabo" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Cabo de alimentação:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="cabo-sim" name="cabo" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="cabo-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="cabo-nao" name="cabo" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="cabo-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="bomba" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Bomba submersa:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="bomba-sim" name="bomba" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="bomba-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="bomba-nao" style="margin-left: 20px;" name="bomba" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" style="margin-left: 5px; padding-top: 5px;" for="bomba-nao">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="chave" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Chave Máquina:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="chave-sim" name="chave" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="chave-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="chave-nao" name="chave" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="chave-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="panel-radio" class="container mt-4 custom-panel" style=" margin:auto; border: 1px solid #DDDDDD; padding: 10px; width: 103%; margin-bottom: 10px;">
-
-                            <div class="row" style="display: flex; justify-content: space-around;">
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="locada" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Locada:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="locada-sim" name="locada" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="locada-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="locada-nao" name="locada" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="locada-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="adaptador" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Adaptador:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="adaptador-sim" name="adaptador" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="adaptador-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="adaptador-nao" style="margin-left: 20px;" name="adaptador" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" style="margin-left: 5px; padding-top: 5px;" for="adaptador-nao">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="mangueira" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Mangueira:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="mangueira-sim" name="mangueira" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="mangueira-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="mangueira-nao" name="mangueira" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="mangueira-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div id="panel-radio" class="container mt-4 custom-panel" style=" margin:auto; border: 1px solid #DDDDDD; padding: 10px; width: 103%; margin-bottom: 10px;">
-
-                            <div class="row" style="display: flex; justify-content: space-around;">
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="validador" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Validador:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="validador-sim" name="validador" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="validador-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="validador-nao" name="validador" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="validador-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="cofre" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Cofre:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="cofre-sim" name="cofre" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="cofre-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="cofre-nao" style="margin-left: 20px;" name="cofre" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" style="margin-left: 5px; padding-top: 5px;" for="cofre-nao">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group" style="display: flex;">
-                                        <label for="chaveCofre" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Chave do Cofre:</label>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="chaveCofre-sim" name="chaveCofre" style="margin-left: 20px;" value="s" class="form-check-input">
-                                            <label class="form-check-label" for="chaveCofre-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
-                                        </div>
-                                        <div class="form-check form-check-inline" style="display: flex;">
-                                            <input type="radio" id="chaveCofre-nao" name="chaveCofre" style="margin-left: 20px;" value="n" checked="" class="form-check-input">
-                                            <label class="form-check-label" for="chaveCofre-nao" style="margin-left: 5px; padding-top: 5px">Não</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="panel-body panel panel-default" style="padding: 20px 0; width:105%; display: flex; justify-content: center; border: 1px solid #DDDDDD">
                             <div class="row">
-                                <div class="col-md-12" style="display: flex; justify-content:center; flex-flow: row wrap;">
-                                    <div class="form-group" style="padding: 15px; margin-right:20px; display: flex; border: 1px solid #DDDDDD">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="cabo" class="control-label col-md-7">Cabo de alimentação:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="cabo-sim" name="cabo" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="cabo-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="cabo-nao" name="cabo" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="cabo-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="bomba" class="control-label col-md-7">Bomba submersa:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="bomba-sim" name="bomba" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="bomba-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="bomba-nao" name="bomba" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="bomba-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="chave" class="control-label col-md-7">Chave Máquina:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="chave-sim" name="chave" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="chave-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="chave-nao" name="chave" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="chave-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-radio" class="container mt-4 custom-panel">
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="locada" class="control-label col-md-7">Locada:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="locada-sim" name="locada" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="locada-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="locada-nao" name="locada" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="locada-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="adaptador" class="control-label col-md-7">Adaptador:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="adaptador-sim" name="adaptador" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="adaptador-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="adaptador-nao" name="adaptador" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="adaptador-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="mangueira" class="control-label col-md-7">Mangueira:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="mangueira-sim" name="mangueira" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="mangueira-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="mangueira-nao" name="mangueira" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="mangueira-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="panel-radio" class="container mt-4 custom-panel">
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="validador" class="control-label col-md-7">Validador:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="validador-sim" name="validador" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="validador-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="validador-nao" name="validador" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="validador-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="cofre" class="control-label col-md-7">Cofre:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="cofre-sim" name="cofre" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="cofre-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="cofre-nao" name="cofre" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="cofre-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="chaveCofre" class="control-label col-md-7">Chave do Cofre:</label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="chaveCofre-sim" name="chaveCofre" value="s" class="form-check-input">
+                                            <label class="form-check-label" for="chaveCofre-sim">Sim</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="chaveCofre-nao" name="chaveCofre" value="n" checked="" class="form-check-input">
+                                            <label class="form-check-label" for="chaveCofre-nao">Não</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="panel-body panel panel-default">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
                                         <div class="col-md-4">
-                                            <div class="form-group" style="display: flex;">
-                                                <label for="evs" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Ev's:</label>
-                                                <div class="form-check form-check-inline" style="display: flex;">
-                                                    <input type="radio" id="evs-sim" name="evs" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                    <label class="form-check-label" for="evs-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                            <div class="form-group">
+                                                <label for="evs" class="control-label col-md-7">Ev's:</label>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" id="evs-sim" name="evs" value="s" class="form-check-input">
+                                                    <label class="form-check-label" for="evs-sim">Sim</label>
                                                 </div>
-                                                <div class="form-check form-check-inline" style="display: flex;">
-                                                    <input type="radio" id="evs-nao" name="evs" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                    <label class="form-check-label" for="evs-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" id="evs-nao" name="evs" checked="" value="n" class="form-check-input">
+                                                    <label class="form-check-label" for="evs-nao">Não</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -387,20 +387,20 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group" style="padding: 15px; border: 1px solid #DDDDDD">
-                                        <div style="display: flex; flex-direction: column;">
+                                    <div class="form-group">
+                                        <div>
 
-                                            <div style="display: flex; flex-direction: row;">
+                                            <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="reservatorioAgua" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Reservatório D'água:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="reservatorioAgua-sim" name="reservatorioAgua" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="reservatorioAgua-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="reservatorioAgua" class="control-label col-md-7">Reservatório D'água:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="reservatorioAgua-sim" name="reservatorioAgua" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="reservatorioAgua-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="reservatorioAgua-nao" name="reservatorioAgua" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="reservatorioAgua-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="reservatorioAgua-nao" name="reservatorioAgua" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="reservatorioAgua-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -410,15 +410,15 @@
 
                                             <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="tampaReservatorioAgua" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Tampa do reservatório D'água:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="tampaReservatorioAgua-sim" name="tampaReservatorioAgua" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="tampaReservatorioAgua-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="tampaReservatorioAgua" class="control-label col-md-7">Tampa do reservatório D'água:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="tampaReservatorioAgua-sim" name="tampaReservatorioAgua" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="tampaReservatorioAgua-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="tampaReservatorioAgua-nao" name="tampaReservatorioAgua" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="tampaReservatorioAgua-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="tampaReservatorioAgua-nao" name="tampaReservatorioAgua" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="tampaReservatorioAgua-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -429,20 +429,20 @@
                                     </div>
 
 
-                                    <div class="form-group" style="padding: 15px; width: 60vw; margin-top: 20px; border: 1px solid #DDDDDD">
-                                        <div style="display: flex; flex-direction: column;">
+                                    <div class="form-group">
+                                        <div>
 
-                                            <div style="display: flex; justify-content:center; flex-direction: row;">
+                                            <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="compartimentos" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Compartimentos:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="compartimentos-sim" name="compartimentos" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="compartimentos-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="compartimentos" class="control-label col-md-7">Compartimentos:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="compartimentos-sim" name="compartimentos" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="compartimentos-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="compartimentos-nao" name="compartimentos" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="compartimentos-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="compartimentos-nao" name="compartimentos" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="compartimentos-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -452,17 +452,17 @@
                                                 </div>
                                             </div>
 
-                                            <div style="display: flex; justify-content:center;">
+                                            <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="tampaCompartimentos" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Tampa dos compartimentos:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="tampaCompartimentos-sim" name="tampaCompartimentos" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="tampaCompartimentos-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="tampaCompartimentos" class="control-label col-md-7">Tampa dos compartimentos:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="tampaCompartimentos-sim" name="tampaCompartimentos" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="tampaCompartimentos-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="tampaCompartimentos-nao" name="tampaCompartimentos" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="tampaCompartimentos-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="tampaCompartimentos-nao" name="tampaCompartimentos" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="tampaCompartimentos-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -479,36 +479,36 @@
 
                                     </div>
 
-                                    <div class="form-group" style="padding: 15px; width: 60vw; margin-top: 20px; border: 1px solid #DDDDDD">
-                                        <div style="display: flex; flex-direction: column;">
+                                    <div class="form-group">
+                                        <div>
 
-                                            <div style="display: flex; justify-content:center; flex-direction: row;">
+                                            <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="bandeja" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Bandeja:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="bandeja-sim" name="bandeja" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="bandeja-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="bandeja" class="control-label col-md-7">Bandeja:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="bandeja-sim" name="bandeja" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="bandeja-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="bandeja-nao" name="bandeja" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="bandeja-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="bandeja-nao" name="bandeja" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="bandeja-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <div style="display: flex; justify-content:center;">
+                                            <div>
                                                 <div class="col-md-4">
-                                                    <div class="form-group" style="display: flex;">
-                                                        <label for="produtos" style="margin-right: 10px; margin-top: 4px;" class="control-label col-md-7">Produtos:</label>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="produtos-sim" name="produtos" style="margin-left: 20px;" value="s" class="form-check-input">
-                                                            <label class="form-check-label" for="produtos-sim" style="margin-left: 5px; padding-top: 5px">Sim</label>
+                                                    <div class="form-group">
+                                                        <label for="produtos" class="control-label col-md-7">Produtos:</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="produtos-sim" name="produtos" value="s" class="form-check-input">
+                                                            <label class="form-check-label" for="produtos-sim">Sim</label>
                                                         </div>
-                                                        <div class="form-check form-check-inline" style="display: flex;">
-                                                            <input type="radio" id="produtos-nao" name="produtos" style="margin-left: 20px;" checked="" value="n" class="form-check-input">
-                                                            <label class="form-check-label" for="produtos-nao" style="margin-left: 5px; padding-top: 5px; margin-right:10px">Não</label>
+                                                        <div class="form-check form-check-inline">
+                                                            <input type="radio" id="produtos-nao" name="produtos" checked="" value="n" class="form-check-input">
+                                                            <label class="form-check-label" for="produtos-nao">Não</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -523,23 +523,23 @@
 
                                 </div>
 
-                                <div class="form-group" style="margin-left: 4vw; width:85%; margin-top:10px">
-                                    <label for="obs" class="control-label col-md-2" style="margin-right: 10px;">Observações:</label>
+                                <div class="form-group">
+                                    <label for="obs" class="control-label col-md-2">Observações:</label>
                                     <div class="col-md-10">
-                                        <textarea name="obs" style="width:98%" id="obs" class="form-control" rows="8"></textarea>
+                                        <textarea name="obs" id="obs" class="form-control" rows="8"></textarea>
                                     </div>
                                 </div>
 
-                                <div class="form-group" style="margin-left: 4vw; width:85%; margin-top:10px">
-                                    <label for="descricao_cliente" class="control-label col-md-2" style="margin-right: 10px;">Defeito descrito pelo cliente:</label>
-                                    <div class="col-md-10" style="width:100%">
-                                        <textarea name="descricao_cliente" style="width:98%" id="descricao_cliente" class="form-control" rows="8"></textarea>
+                                <div class="form-group">
+                                    <label for="descricao_cliente" class="control-label col-md-2">Defeito descrito pelo cliente:</label>
+                                    <div class="col-md-10">
+                                        <textarea name="descricao_cliente" id="descricao_cliente" class="form-control" rows="8"></textarea>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div style="margin-top: 50px;">
+                        <div>
                             <table id="tabela" class="table table-bordered">
                                 <thead>
                                     <tr>
@@ -554,28 +554,28 @@
                                     <tr id="linha_1">
                                         <!-- Conteúdo da primeira linha -->
                                         <td id="produto_1">
-                                            <select id="select_1" name="select_1" onchange="getServiceById(this)" class="form-control produto" style="width: 30vw;">
+                                            <select id="select_1" name="select_1" onchange="getServiceById(this)" class="form-control produto">
                                                 <option>Selecione</option>
                                                 @foreach($infoProduct as $f)
                                                 <option value="{{ $f->id }}">{{ $f->nome }}</option>
                                                 @endforeach
                                             </select>
                                         </td>
-                                        <td id="rep_1" name="rep_1" style="width: 10vw;"></td>
-                                        <td style="width: 13vw;">
+                                        <td id="rep_1" name="rep_1"></td>
+                                        <td>
                                             <input type="number" class="form-control" id="qtd_1" name="qtd_1" min="1" onchange="changeTotalById(this)" placeholder="Quant.">
                                         </td>
-                                        <td style="width: 10vw;">
+                                        <td>
                                             <input type="number" class="form-control" id="valUnit_1" name="valUnit_1" min="1" onchange="changeTotalById(this)" placeholder="Val. Unit.">
                                         </td>
-                                        <td id="total_1" name="total_1" class="tdLast" style="width: 10vw;"></td>
+                                        <td id="total_1" name="total_1" class="tdLast"></td>
 
                                     </tr>
 
                                 </tbody>
 
                             </table>
-                            <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 30px">
+                            <div>
                                 <button id="btnAdd" type="submit" class="button btn btn-mini btn-success">
                                     <span class="button__icon">
                                         <i class='bx bx-plus'></i>
@@ -586,28 +586,28 @@
                                 </button>
                             </div>
 
-                            <div id="totalServico" style="margin-top: 20px; text-align: center; font-weight: bold;">
+                            <div id="totalServico">
                                 <p>Total do Serviço: <span id="totalServicoValor">R$ 0,00</span></p>
                             </div>
                         </div>
 
-                        <div class="form-group" style=" width:78vw; margin-top:10px">
-                            <label for="avaliacao" class="control-label col-md-2" style="margin-right: 10px;">Avaliação Técnica:</label>
+                        <div class="form-group">
+                            <label for="avaliacao" class="control-label col-md-2">Avaliação Técnica:</label>
                             <div class="col-md-6">
-                                <textarea name="avaliacao" style="width:67vw" id="avaliacao" class="form-control" rows="5"></textarea>
+                                <textarea name="avaliacao" id="avaliacao" class="form-control" rows="5"></textarea>
                             </div>
                         </div>
 
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="dataAvaliacao" style="margin-right: 10px; margin-bottom: 10px">Data de avaliação:</label>
-                                <input type="text" class="form-control" id="dataAvaliacao" name="dataAvaliacao" placeholder="Data de avaliação" value="" style="margin-right: 20px">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label for="dataAvaliacao">Data de avaliação:</label>
+                                <input type="text" class="form-control" id="dataAvaliacao" name="dataAvaliacao" placeholder="Data de avaliação" value="">
                             </div>
                         </div>
 
                         <div class="form-actions">
                             <div class="span12">
-                                <div class="span6 offset3" style="display:flex;justify-content: center">
+                                <div class="span6 offset3">
                                     <button id="btnCreate" type="submit" class="button btn btn-mini btn-success"><span class="button__icon"><i class='bx bx-save'></i></span> <span class="button__text2">Salvar</span></a></button>
                                     <a title="Voltar" class="button btn btn-warning" href="/dashboard"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                                 </div>

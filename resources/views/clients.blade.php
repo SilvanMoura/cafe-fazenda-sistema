@@ -60,16 +60,16 @@
 
     }
 </style>
-<div class="ajuste-cardbox" style="height: auto; width: 99vw;">
-    <div class="new122" style="margin: 1% 1% 0 10%;">
-        <div class="widget-title" style="margin: -20px 0 0">
+<div class="ajuste-cardbox">
+    <div class="new122">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-user"></i>
             </span>
             <h5>Clientes</h5>
         </div>
-        <div style="display: block;">
-            <a href="clientes/adicionar" class="button btn btn-mini btn-success" style="max-width: 165px">
+        <div class="cf-toolbar">
+            <a href="clientes/adicionar" class="button btn btn-mini btn-success">
                 <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
                     Cliente / Fornecedor
                 </span>
@@ -81,7 +81,7 @@
         </div>
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -100,7 +100,7 @@
                         @foreach ($infoClients as $r)
                         <tr>
                             <td>{{ $r->id }}</td>
-                            <td style="width:35%;"><a href="{{ 'clientes/visualizar/'.$r->id }}">{{ $r->nome }}</a></td>
+                            <td><a href="{{ 'clientes/visualizar/'.$r->id }}">{{ $r->nome }}</a></td>
                             @if($r->cpf != '')
                             <td>{{ $r->cpf }}</td>
                             @else
@@ -111,10 +111,10 @@
                             @else
                             <td>{{ $r->telefone }}</td>
                             @endif
-                            <td style="width:20%;">{{ $r->email }}</td>
+                            <td>{{ $r->email }}</td>
                             <td>
-                                <a href="{{ 'clientes/visualizar/'. $r->id }}" style="margin-right: 1%" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
-                                <a href="{{ 'clientes/editar/'. $r->id }}" style="margin-right: 1%" class="btn-nwe3" title="Editar Cliente"><i class="bx bx-edit bx-xs"></i></a>
+                                <a href="{{ 'clientes/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
+                                <a href="{{ 'clientes/editar/'. $r->id }}" class="btn-nwe3" title="Editar Cliente"><i class="bx bx-edit bx-xs"></i></a>
                                 
                             </td>
                         </tr>
@@ -142,9 +142,9 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="idCliente" name="id" value="" />
-                    <h5 style="text-align: center">Deseja realmente excluir este cliente e os dados associados a ele (OS, Vendas, Receitas)?</h5>
+                    <h5>Deseja realmente excluir este cliente e os dados associados a ele (OS, Vendas, Receitas)?</h5>
                 </div>
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button class="button btn btn-warning" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                     <button class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
                 </div>

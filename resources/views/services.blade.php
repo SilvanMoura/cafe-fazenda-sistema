@@ -1,15 +1,15 @@
 @extends('layouts/app')
 
 @section('content')
-<div style="margin-left: 7%; width: 91vw; min-height: 90vh">
-    <a href="os/adicionar" class="button btn btn-mini btn-success" style="max-width: 165px">
+<div>
+    <a href="os/adicionar" class="button btn btn-mini btn-success">
         <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
             Orçamento
         </span>
     </a>
     <div class="widget-box">
 
-        <div class="widget-title" style="margin: 0;font-size: 1.1em">
+        <div class="widget-title">
             <ul class="nav nav-tabs">
                 <li><a data-toggle="tab" href="#tab1">Orçamentos</a></li> <!-- class="active" -->
                 <li><a data-toggle="tab" href="#tab2">Serviços</a></li>
@@ -17,7 +17,7 @@
         </div>
 
         <div class="widget-content tab-content">
-            <div id="tab1" class="tab-pane active" style="min-height: 300px">
+            <div id="tab1" class="tab-pane active">
                 <div class="accordion" id="collapse-group">
 
                     <div class="accordion-group widget-box">
@@ -25,7 +25,7 @@
                             <div class="widget-title">
                                 <a data-parent="#collapse-group" href="#collapseGOne" data-toggle="collapse">
                                     <span><i class='bx bx-receipt icon-cli'></i></span>
-                                    <h5 style="padding-left: 28px">Orçamentos</h5>
+                                    <h5>Orçamentos</h5>
                                 </a>
                             </div>
                         </div>
@@ -46,11 +46,11 @@
                                         @if($infoOsOrcamentos->count() > 0)
                                         @foreach($infoOsOrcamentos as $r)
                                         <tr>
-                                            <td style="width:5%">{{ $r->id }}</td>
-                                            <td style="width:20%">{{ $r->cliente_id }}</td>
-                                            <td style="width:10%">{{ $r->status_os_id }}</td>
-                                            <td style="width:10%">{{ $r->data_avaliacao }}</td>
-                                            <td style="width:42%">{{ $r->avaliacao }}</td>
+                                            <td>{{ $r->id }}</td>
+                                            <td>{{ $r->cliente_id }}</td>
+                                            <td>{{ $r->status_os_id }}</td>
+                                            <td>{{ $r->data_avaliacao }}</td>
+                                            <td>{{ $r->avaliacao }}</td>
 
                                             <td>
                                                 <a href="{{ 'os/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
@@ -75,7 +75,7 @@
                 </div>
             </div>
             <!--Tab 2-->
-            <div id="tab2" class="tab-pane" style="min-height: 300px">
+            <div id="tab2" class="tab-pane">
                 <div class="accordion" id="collapse-group">
 
                     <div class="accordion-group widget-box">
@@ -83,7 +83,7 @@
                             <div class="widget-title">
                                 <a data-parent="#collapse-group" href="#collapseGOne" data-toggle="collapse">
                                     <span><i class='bx bx-receipt icon-cli'></i></span>
-                                    <h5 style="padding-left: 28px">Serviços</h5>
+                                    <h5>Serviços</h5>
                                 </a>
                             </div>
                         </div>
@@ -105,12 +105,12 @@
                                         @if($infoOsServices->count() > 0)
                                         @foreach($infoOsServices as $r)
                                         <tr>
-                                            <td style="width:5%">{{ $r->id }}</td>
-                                            <td style="width:25%">{{ $r->cliente_id }}</td>
-                                            <td style="width:10%">{{ $r->status_os_id }}</td>
-                                            <td style="width:10%">{{ $r->data_avaliacao }}</td>
-                                            <td style="width:28%">{{ $r->avaliacao }}</td>
-                                            <td style="width:10%">R$ {{ $r-> valor_os}}</td>
+                                            <td>{{ $r->id }}</td>
+                                            <td>{{ $r->cliente_id }}</td>
+                                            <td>{{ $r->status_os_id }}</td>
+                                            <td>{{ $r->data_avaliacao }}</td>
+                                            <td>{{ $r->avaliacao }}</td>
+                                            <td>R$ {{ $r-> valor_os}}</td>
 
                                             <td>
                                                 <a href="{{ 'os/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
@@ -135,8 +135,8 @@
             </div>
         </div>
     </div>
-    <div class="modal-footer" style="display:flex;justify-content: center;">
-        <a title="Voltar" class="button btn btn-mini btn-warning" style="min-width: 140px; top:10px" href="/dashboard">
+    <div class="modal-footer">
+        <a title="Voltar" class="button btn btn-mini btn-warning" href="/dashboard">
             <span class="button__icon"><i class="bx bx-undo"></i></span><span class="button__text2">Voltar</span></a>
     </div>
 </div>

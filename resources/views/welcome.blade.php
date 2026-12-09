@@ -703,6 +703,17 @@
         .z-10 {
             z-index: 10
         }
+            /* ---- Visual Café da Fazenda ---- */
+        body.antialiased { background: radial-gradient(900px 500px at 50% 0%, #2e231c 0%, #15110e 70%); min-height: 100vh; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+        body.antialiased > div { position: relative; min-height: 100vh; }
+        body.antialiased > div > div:first-child:not(.logo-container) { position: absolute; top: 0; right: 0; padding: 24px; z-index: 10; }
+        body.antialiased > div > div:first-child a {
+            display: inline-block; padding: 10px 20px; border-radius: 10px; background: #8b5a2b; color: #fff;
+            font-weight: 600; font-size: 14px; text-decoration: none; transition: background .15s;
+        }
+        body.antialiased > div > div:first-child a:hover { background: #74481f; }
+        .logo-container { height: 100vh; }
+        .logo-container img { max-width: 260px; width: 60vw; background: #fff; padding: 24px; border-radius: 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
     </style>
 </head>
 

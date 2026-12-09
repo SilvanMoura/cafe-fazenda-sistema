@@ -10,8 +10,8 @@
         display: none;
     }
 </style>
-<div style="height: 90vh; width: 99vw;">
-    <div class="row-fluid" style="margin: 1% 1% 0 7%;">
+<div>
+    <div class="row-fluid cf-report-grid">
         <div class="span4">
             <div class="widget-box">
                 <div class="widget-title">
@@ -21,7 +21,7 @@
                     <h5>Relatórios Rápidos</h5>
                 </div>
                 <div class="widget-content">
-                    <ul style="flex-direction: row;" class="site-stats">
+                    <ul class="site-stats">
                         <li><a target="_blank" href="/relatorios/osRapid"><i class="fas fa-diagnoses"></i> <small>Todas as OS - pdf</small></a></li>
                     </ul>
                 </div>
@@ -36,9 +36,9 @@
                     <h5>Relatórios Customizáveis</h5>
                 </div>
                 <div class="widget-content">
-                    <div class="span12 well">
+                    <div class="span12 cf-plain">
                         <form target="_blank" action="/relatorios/osCustom" method="get">
-                            <div class="span12 well">
+                            <div class="span12 well cf-fields">
                                 <div class="span6">
                                     <label for="">Data de:</label>
                                     <input type="date" name="dataInicial" class="span12" />
@@ -48,10 +48,10 @@
                                     <input type="date" name="dataFinal" class="span12" />
                                 </div>
                             </div>
-                            <div class="span12 well" style="margin-left: 0">
+                            <div class="span12 well cf-fields">
                                 <div class="span6">
-                                    <label for="operacao" style="margin-right: 10px;">Operação:</label>
-                                    <select type="text" class="form-control span12" id="operacao" name="operacao" style="margin-right: 20px">
+                                    <label for="operacao">Operação:</label>
+                                    <select type="text" class="form-control span12" id="operacao" name="operacao">
                                         <option value="1" id="orcamento">Orçamento</option>
                                         <option value="2" id="servico">Serviço</option>
                                     </select>
@@ -71,7 +71,7 @@
                                 <div class="span6" id="elementOrcamento">
                                 <div>
                                     <label for="status_os_orcamento">Status Os:</label>
-                                        <select type="text" class="form-control span12" id="status_os_orcamento" name="status_os_orcamento" style="width:150px">
+                                        <select type="text" class="form-control span12" id="status_os_orcamento" name="status_os_orcamento">
                                             @foreach($statusOs as $s)
                                             @if($s->operacao_os_id == 1)
                                             <option value="{{ $s->id }}">{{ $s->nome }}</option>
@@ -99,7 +99,7 @@
                                     </select>
                                 </div> -->
                             </div>
-                            <div class="span12" style="display:flex;justify-content: center">
+                            <div class="span12 cf-actions">
                                 <button type="reset" class="button btn btn-warning">
                                     <span class="button__icon"><i class="bx bx-brush-alt"></i></span>
                                     <span class="button__text">Limpar</span>

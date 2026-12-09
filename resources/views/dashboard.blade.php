@@ -56,12 +56,12 @@
 
 <div>
 <div class="ajuste-cardbox ajuste-statisc" >
-    <div class="row-fluid" style="margin-left:3%;">
+    <div class="row-fluid">
         <div class="Sspan12">
 
             <!-- New widget right -->
             <div class="new-statisc">
-                <div class="widget-box-new widbox-blak" style="height:100%">
+                <div class="widget-box-new widbox-blak">
                     <div>
                         <h5 class="cardHeader">Estatísticas do Sistema</h5>
                     </div>
@@ -399,7 +399,7 @@
     </div>
 
     <!-- Start Staus OS -->
-    <div class="span12A" style="margin-left: 10%; width:90vw; max-height:90vh">
+    <div class="span12A">
         <div class="AAA">
             <div class="widget-box0 widbox-blak">
                 <div>
@@ -413,6 +413,7 @@
                                 <th>Nome</th>
                                 <th>Data Avaliação</th>
                                 <th>Status</th>
+                            <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -482,6 +483,7 @@
                             <th>Data Avaliação</th>
                             <th>Status</th>
                             <th>Valor</th>
+                        <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -497,7 +499,7 @@
                                 </a>
                             </td>
 
-                            <td style="width:5vw;">
+                            <td>
                                 {{ $osServicos->data_avaliacao }}
                             </td>
 
@@ -540,7 +542,7 @@
             <h3 id="myModalLabel">Status OS Detalhada</h3>
         </div>
         <div class="modal-body">
-            <div class="span5" id="divFormStatusOS" style="margin-left: 0"></div>
+            <div class="span5" id="divFormStatusOS"></div>
             <h4><b>OS:</b> <span id="modalId" class="modal-id"></span></h4>
             <h5 id="modalCliente" class="modal-cliente"></h5>
             <div id="modalDataInicial" class="modal-DataInicial"></div>
@@ -557,10 +559,10 @@
         <div class="modal-footer">
             <?php
             //if ($this->permission->checkPermission($this->session->userdata('permissao'), 'vOs')) {
-            echo '<a id="modalIdVisualizar" style="margin-right: 1%" href="" class="btn tip-top" title="Ver mais detalhes"><i class="fas fa-eye"></i></a>';
+            echo '<a id="modalIdVisualizar" href="" class="btn tip-top" title="Ver mais detalhes"><i class="fas fa-eye"></i></a>';
             //}
             //if ($this->permission->checkPermission($this->session->userdata('permissao'), 'eOs')) {
-            echo '<a id="modalIdEditar" style="margin-right: 1%" href="" class="btn btn-info tip-top" title="Editar OS"><i class="fas fa-edit"></i></a>';
+            echo '<a id="modalIdEditar" href="" class="btn btn-info tip-top" title="Editar OS"><i class="fas fa-edit"></i></a>';
             //}
             //if ($this->permission->checkPermission($this->session->userdata('permissao'), 'dOs')) {
             echo '<a id="linkExcluir" href="#modal-excluir-os" role="button" data-toggle="modal" os="" class="btn btn-danger tip-top" title="Excluir OS"><i class="fas fa-trash-alt"></i></a>  ';
@@ -578,9 +580,9 @@
             </div>
             <div class="modal-body">
                 <input type="hidden" id="modalIdExcluir" name="id" value="" />
-                <h5 style="text-align: center">Deseja realmente excluir esta OS?</h5>
+                <h5>Deseja realmente excluir esta OS?</h5>
             </div>
-            <div class="modal-footer" style="display:flex;justify-content: center">
+            <div class="modal-footer">
                 <button class="button btn btn-warning" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 <button class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
             </div>

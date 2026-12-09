@@ -129,11 +129,11 @@
 
     }
 </style>
-<div class="ajuste-cardbox" style="height: 97vh;">
-    <div class="row-fluid" style="margin: 0% 0% 0% 9%; width: 87vw;">
+<div class="ajuste-cardbox">
+    <div class="row-fluid">
         <div class="span12">
             <div class="widget-box">
-                <div class="widget-title" style="margin: -10px 0 0">
+                <div class="widget-title">
                     <span class="icon">
                         <i class="fas fa-user"></i>
                     </span>
@@ -146,65 +146,65 @@
                     <form id="formOs">
                         @csrf
                         <!-- Primeira Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
+                        <div class="form-row">
                             <input type="hidden" id="os" name="os" value="{{ $os->id }}" />
 
-                            <div class="form-group col-md-6" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="cliente" style="margin-right: 20px">Cliente:</label>
+                            <div class="form-group col-md-6">
+                                <label for="cliente">Cliente:</label>
                                 <div class="controls">
-                                    <input type="text" class="form-control" id="maquinas" name="maquinas" style="width: 35vw; background-color: #EEE;" readonly value="{{ $client->nome }}">
+                                    <input type="text" class="form-control" id="maquinas" name="maquinas" readonly value="{{ $client->nome }}">
                                 </div>
                             </div>
 
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="operacao" style="margin-right: 10px;">Operação:</label>
-                                <input type="text" class="form-control" id="maquinas" name="maquinas" style="width: 15vw; background-color: #EEE; margin-right:20px;" readonly value="{{ $os->operation_name }}">
+                            <div class="form-group col-md-4">
+                                <label for="operacao">Operação:</label>
+                                <input type="text" class="form-control" id="maquinas" name="maquinas" readonly value="{{ $os->operation_name }}">
                             </div>
 
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="data" style="margin-right: 10px">Data:</label>
-                                <input readonly type="text" class="form-control" id="data" name="data" placeholder="Data" value="" style="margin-right: 20px; background-color: #EEE;">
+                            <div class="form-group col-md-4">
+                                <label for="data">Data:</label>
+                                <input readonly type="text" class="form-control" id="data" name="data" placeholder="Data" value="">
                             </div>
                         </div>
 
                         <!-- Terceira Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-8" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="endereco" style="margin-right: 20px">Endereço:</label>
-                                <input type="text" class="form-control" readonly id="endereco" name="endereco" style="width:50vw; background-color: #EEE; margin-right: 20px" placeholder="Endereço" style="width: 60vw" value="{{$client->endereco}}">
+                        <div class="form-row">
+                            <div class="form-group col-md-8">
+                                <label for="endereco">Endereço:</label>
+                                <input type="text" class="form-control" readonly id="endereco" name="endereco" placeholder="Endereço" value="{{$client->endereco}}">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="complemento" style="margin-right: 20px">Complemento:</label>
-                                <input type="text" class="form-control" id="complemento" name="complemento" style="background-color: #EEE; width:15vw;" readonly placeholder="Complemento" value="{{$client->complemento}}">
+                            <div class="form-group col-md-4">
+                                <label for="complemento">Complemento:</label>
+                                <input type="text" class="form-control" id="complemento" name="complemento" readonly placeholder="Complemento" value="{{$client->complemento}}">
                             </div>
                         </div>
 
                         <!-- Quarta Linha -->
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="bairro" style="margin-right: 10px">Bairro:</label>
-                                <input type="text" class="form-control" style="background-color: #EEE" readonly id="bairro" name="bairro" style="width: 40vw; background-color:EEE; margin-right: 20px" placeholder="Bairro" value="{{$client->bairro}}">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label for="bairro">Bairro:</label>
+                                <input type="text" class="form-control" readonly id="bairro" name="bairro" placeholder="Bairro" value="{{$client->bairro}}">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="cpfcnpj" style="margin-right: 10px">CPF/CNPJ:</label>
-                                <input type="text" class="form-control" style="width: 20vw; background-color: #EEE; margin-right: 20px" readonly id="cpfcnpj" name="cpfcnpj" placeholder="CPF/CNPJ" value="{{ $client->cpf ? $client->cpf : $client->cnpj }}">
+                            <div class="form-group col-md-4">
+                                <label for="cpfcnpj">CPF/CNPJ:</label>
+                                <input type="text" class="form-control" readonly id="cpfcnpj" name="cpfcnpj" placeholder="CPF/CNPJ" value="{{ $client->cpf ? $client->cpf : $client->cnpj }}">
                             </div>
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="telefone" style="margin-right: 10px">Telefone:</label>
-                                <input type="text" class="form-control" style="background-color: #EEE; width: 20vw;" readonly id="telefone" name="telefone" placeholder="Telefone" value="{{$client->telefone}}">
+                            <div class="form-group col-md-4">
+                                <label for="telefone">Telefone:</label>
+                                <input type="text" class="form-control" readonly id="telefone" name="telefone" placeholder="Telefone" value="{{$client->telefone}}">
                             </div>
                         </div>
 
-                        <div class="form-row" style="display:flex; justify-content: space-between;">
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="garantia" style="margin-right: 10px">Garantia:</label>
-                                <input type="text" class="form-control" id="garantia" name="garantia" style="width: 10vw; margin-right: 5px" placeholder="Garantia" value="{{ $os->garantia == '' ? '' : $os->garantia }}">
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label for="garantia">Garantia:</label>
+                                <input type="text" class="form-control" id="garantia" name="garantia" placeholder="Garantia" value="{{ $os->garantia == '' ? '' : $os->garantia }}">
                                 <span>Dia(s) a partir de <span id="dataHoje"></span></span>
                             </div>
 
-                            <div class="form-group col-md-4" style="display: flex; flex-direction: row; align-items: center;">
-                                <label for="desconto" style="margin-right: 10px">Desconto:</label>
-                                <input type="number" class="form-control" id="desconto" name="desconto" style="width: 10vw; margin-right: 5px" placeholder="Desconto" value="">
+                            <div class="form-group col-md-4">
+                                <label for="desconto">Desconto:</label>
+                                <input type="number" class="form-control" id="desconto" name="desconto" placeholder="Desconto" value="">
                             </div>
 
                         </div>
@@ -212,8 +212,8 @@
                         <div class="form-actions">
                             <div class="span12">
 
-                                <div class="span6 offset3" style="display:flex;justify-content: center">
-                                    <button id="btnPrint" type="submit" class="button btn btn-success" style="max-width: 160px">
+                                <div class="span6 offset3">
+                                    <button id="btnPrint" type="submit" class="button btn btn-success">
                                         <span class="button__icon"><i class="bx bx-file"></i></span><span class="button__text2">Imprimir</span></button>
                                     <a title="Voltar" class="button btn btn-warning" href="/os"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                                 </div>

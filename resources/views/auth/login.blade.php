@@ -8,7 +8,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/bootstrap-responsive.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/matrix-login.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --cf-primary: #8b5a2b; --cf-primary-600: #74481f; --cf-accent: #d98a2b; --cf-text: #1f1a16; --cf-muted: #857a70; --cf-border: #e7e2dc; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { margin: 0; padding: 0 !important; font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif; color: var(--cf-text); background: #f4f2ef; }
+        .main-login { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+        .left-login {
+            position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: center; gap: 14px;
+            padding: 56px 64px;
+            background: radial-gradient(1200px 600px at -10% -10%, #3a2a1f 0%, transparent 60%), linear-gradient(160deg, #241c17 0%, #15110e 100%);
+            color: #f3ece5;
+        }
+        .left-login::after {
+            content: ""; position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 138, 43, .35), transparent 70%);
+        }
+        .h-one { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: #fff; }
+        .h-two { margin: 0; font-size: 17px; font-weight: 400; color: #cbbfb3; max-width: 460px; line-height: 1.5; }
+        .left-login-image { width: 100%; max-width: 460px; margin-top: 28px; position: relative; z-index: 1; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); }
+        #loginbox { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+        #formLogin { width: 100%; max-width: 400px; margin: 0; }
+        .right-login .container { width: auto; padding: 0; margin: 0; }
+        .right-login .card {
+            background: #fff; border: 1px solid var(--cf-border); border-radius: 18px;
+            box-shadow: 0 1px 2px rgba(31,26,22,.05), 0 24px 60px rgba(31,26,22,.10);
+            padding: 36px 32px 28px;
+        }
+        #newlog { display: flex; justify-content: center; margin-bottom: 6px; }
+        #newlog img { width: 92px !important; height: 92px !important; object-fit: contain; border-radius: 20px; }
+        #mcell { text-align: center; font-size: 12px; color: var(--cf-muted); margin-bottom: 26px; }
+        .input-field { position: relative; margin-bottom: 14px; }
+        .input-field label {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--cf-muted); font-size: 15px; margin: 0; pointer-events: none;
+        }
+        .input-field input {
+            width: 100%; height: 48px; margin: 0; padding: 10px 14px 10px 42px;
+            border: 1px solid #d6cfc6; border-radius: 11px; background: #fff;
+            font-family: inherit; font-size: 15px; color: var(--cf-text); box-shadow: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .input-field input:focus { outline: none; border-color: var(--cf-primary); box-shadow: 0 0 0 4px rgba(139, 90, 43, .15); }
+        .input-field input.error { border-color: #d23c3c; }
+        label.error { position: static !important; transform: none !important; display: block; margin-top: 6px !important; font-size: 12px !important; color: #d23c3c !important; }
+        .center { margin-top: 8px; }
+        #btn-acessar {
+            width: 100%; height: 48px; border: 0; border-radius: 11px;
+            background: var(--cf-primary); color: #fff; font-family: inherit; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: background .15s, transform .1s;
+        }
+        #btn-acessar:hover { background: var(--cf-primary-600); }
+        #btn-acessar:active { transform: translateY(1px); }
+        #btn-acessar.disabled { opacity: .6; pointer-events: none; }
+        .links-uteis { text-align: center; margin-top: 22px; }
+        .links-uteis a { color: var(--cf-muted); text-decoration: none; font-size: 12.5px; }
+        .links-uteis p { margin: 0; }
+        .alert { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; }
+        .modal { border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25); font-family: inherit; }
+        .modal-header { border-bottom: 1px solid var(--cf-border); padding: 16px 20px; }
+        .modal-header h4 { margin: 0; font-size: 17px; font-weight: 700; }
+        .modal-body h5 { font-size: 15px; font-weight: 500; line-height: 1.5; }
+        .modal-footer { background: #faf8f6; border-top: 1px solid var(--cf-border); box-shadow: none; }
+        .modal-footer .btn-primary { background: var(--cf-primary); border: 0; border-radius: 9px; text-shadow: none; padding: 8px 18px; }
+        @media (max-width: 900px) {
+            .main-login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+            #loginbox { align-items: flex-start; }
+            .left-login { padding: 32px 24px 28px; text-align: center; align-items: center; }
+            .left-login-image { display: none; }
+            .h-one { font-size: 24px; }
+            .h-two { font-size: 15px; }
+            #loginbox { padding: 28px 16px 40px; }
+            .right-login .card { padding: 28px 22px 22px; }
+        }
+    </style>
     <link href="{{ asset('font-awesome/css/font-awesome.css') }}" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" />
     <script src="{{ asset('js/jquery-1.12.4.min.js') }}"></script>

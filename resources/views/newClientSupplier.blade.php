@@ -115,10 +115,10 @@
     }
 </style>
 <div class="ajuste-cardbox">
-    <div class="row-fluid" style="margin: 0% 0% 0% 7%; width: 89vw;">
+    <div class="row-fluid">
         <div class="span12">
             <div class="widget-box">
-                <div class="widget-title" style="margin: -20px 0 0">
+                <div class="widget-title">
                     <span class="icon">
                         <i class="fas fa-user"></i>
                     </span>
@@ -222,7 +222,7 @@
                     </div>
                     <div class="form-actions">
                         <div class="span12">
-                            <div class="span6 offset3" style="display:flex;justify-content: center">
+                            <div class="span6 offset3">
                                 <button id="btnRegister" type="submit" class="button btn btn-mini btn-success"><span class="button__icon"><i class='bx bx-save'></i></span> <span class="button__text2">Salvar</span></a></button>
                                 <a title="Voltar" class="button btn btn-warning" href="/clientes"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                             </div>

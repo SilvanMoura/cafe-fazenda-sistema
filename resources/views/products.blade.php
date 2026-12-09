@@ -91,16 +91,16 @@
 
     }
 </style>
-<div class="ajuste-cardbox" style="height: auto; width: 99vw;">
-    <div class="new122" style="margin: 1% 1% 0 10%;">
-        <div class="widget-title" style="margin: -20px 0 0">
+<div class="ajuste-cardbox">
+    <div class="new122">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-shopping-bag"></i>
             </span>
             <h5>Produtos</h5>
         </div>
-        <div class="flexxn" style="display: block; flex-direction:column;">
-            <a href="produtos/adicionar" class="button btn btn-mini btn-success" style="max-width: 160px">
+        <div class="flexxn">
+            <a href="produtos/adicionar" class="button btn btn-mini btn-success">
                 <span class="button__icon">
                     <i class='bx bx-plus-circle'></i>
                 </span>
@@ -113,7 +113,7 @@
    </div>
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content scrollable-container">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -130,14 +130,14 @@
                         @foreach($infoProducts as $r)
                         <tr>
                             <td>{{ $r->id }}</td>
-                            <td style="max-width: 20vw">{{ $r->nome }}</td>
+                            <td>{{ $r->nome }}</td>
                             <td>{{ $r->estoque }}</td>
                             <td>R$ {{ $r->valor }}</td>
 
                             <td>
-                                <a style="margin-right: 1%" href="produtos/visualizar/{{ $r->id }}" class="btn-nwe" title="Visualizar Produto"><i class="bx bx-show bx-xs"></i></a>
-                                <a style="margin-right: 1%" href="produtos/editar/{{ $r->id }}" class="btn-nwe3" title="Editar Produto"><i class="bx bx-edit bx-xs"></i></a>
-                                <a style="margin-right: 1%" href="#modal-excluir" role="button" data-toggle="modal" produto="{{ $r->id }}" class="btn-nwe4 open-modal-delete" title="Excluir Produto"><i class="bx bx-trash-alt bx-xs"></i></a>
+                                <a href="produtos/visualizar/{{ $r->id }}" class="btn-nwe" title="Visualizar Produto"><i class="bx bx-show bx-xs"></i></a>
+                                <a href="produtos/editar/{{ $r->id }}" class="btn-nwe3" title="Editar Produto"><i class="bx bx-edit bx-xs"></i></a>
+                                <a href="#modal-excluir" role="button" data-toggle="modal" produto="{{ $r->id }}" class="btn-nwe4 open-modal-delete" title="Excluir Produto"><i class="bx bx-trash-alt bx-xs"></i></a>
                                 <a role="button" data-toggle="modal" data-produto="{{ $r->id }}" data-estoque="{{ $r->estoque }}" data-nome="{{ $r->nome }}" class="btn-nwe5 open-edit-estoque" title="Atualizar Estoque">
                                     <i class="bx bx-plus-circle bx-xs"></i>
                                 </a>
@@ -165,9 +165,9 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="idProduto" class="idProduto" name="id" value="" />
-                    <h5 style="text-align: center">Deseja realmente excluir o produto <span id="id-delete"></span>?</h5>
+                    <h5>Deseja realmente excluir o produto <span id="id-delete"></span>?</h5>
                 </div>
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button class="button btn btn-warning" data-dismiss="modal" aria-hidden="true">
                         <span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                     <button id="btnDelete" class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
@@ -208,7 +208,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button id="btnUpdate" class="button btn btn-primary"><span class="button__icon"><i class="bx bx-sync"></i></span><span class="button__text2">Atualizar</span></button>
                     <button type="button" class="button btn btn-warning close-btn" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 </div>

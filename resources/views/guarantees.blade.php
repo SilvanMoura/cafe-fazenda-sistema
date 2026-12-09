@@ -46,9 +46,9 @@
 
     }
 </style>
-<div class="ajuste-cardbox" style="margin-left: 9%; width: 89vw;">
+<div class="ajuste-cardbox">
     <div class="new122">
-        <div class="widget-title" style="margin: -20px 0 0">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-user"></i>
             </span>
@@ -56,7 +56,7 @@
         </div>
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -75,13 +75,13 @@
                         @foreach($getOsAll as $r)
                         @if($r->garantiaFinalData != '')
                         <tr>
-                            <td style="width:3%;">{{ $r->id }}</td>
-                            <td style="width:40%;">{{ $r->cliente_id }}</td>
-                            <td style="width:15%;">{{ $r->maquina_id }}</td>
-                            <td style="width:10%;">{{ $r->data_avaliacao }}</td>
-                            <td style="width:10%;">{{ $r->data_entrega }}</td>
-                            <td style="width:10%;">{{ $r->garantiaFinalData }}</td>
-                            <td style="width:10%;">R$ {{ $r->valor_os - $r->desconto }}</td>
+                            <td>{{ $r->id }}</td>
+                            <td>{{ $r->cliente_id }}</td>
+                            <td>{{ $r->maquina_id }}</td>
+                            <td>{{ $r->data_avaliacao }}</td>
+                            <td>{{ $r->data_entrega }}</td>
+                            <td>{{ $r->garantiaFinalData }}</td>
+                            <td>R$ {{ $r->valor_os - $r->desconto }}</td>
                         </tr>
                         @endif
                         @endforeach

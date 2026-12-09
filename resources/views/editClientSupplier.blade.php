@@ -75,11 +75,11 @@
         }
     }
 </style>
-<div style="height: 92vh;">
-    <div class="row-fluid" style="margin: 0% 0% 0 7%; width: 91vw;">
+<div>
+    <div class="row-fluid">
         <div class="span12">
             <div class="widget-box">
-                <div class="widget-title" style="margin: -20px 0 0">
+                <div class="widget-title">
                     <span class="icon">
                         <i class="fas fa-user"></i>
                     </span>
@@ -193,8 +193,8 @@
                     </div>
                     <div class="form-actions">
                         <div class="span12">
-                            <div class="span6 offset3" style="display:flex;justify-content: center">
-                                <button id="btnEdit" type="submit" class="button btn btn-primary" style="max-width: 160px">
+                            <div class="span6 offset3">
+                                <button id="btnEdit" type="submit" class="button btn btn-primary">
                                     <span class="button__icon"><i class="bx bx-sync"></i></span><span class="button__text2">Atualizar</span></button>
                                 <a title="Voltar" class="button btn btn-warning" href="/clientes"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                             </div>

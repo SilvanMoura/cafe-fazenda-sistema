@@ -96,16 +96,16 @@
         }
     }
 </style>
-<div style="height: 90vh; width: 99vw;">
-    <div class="span6" style="margin: 1% 1% 0 7%;">
+<div class="cf-grid-2">
+    <div class="span6">
         <div class="widget-box">
-            <div class="widget-title" style="margin: -20px 0 0">
+            <div class="widget-title">
                 <span class="icon">
                     <i class="fas fa-lock"></i>
                 </span>
                 <h5>Minha Conta</h5>
             </div>
-            <div class="widget-contentMC" style="margin: 1px 0 0;">
+            <div class="widget-contentMC">
                 <div class="row-fluid">
                     <div class="span12">
                         <ul class="site-stats">
@@ -115,7 +115,7 @@
                             <li class="bg_ls">
                                 <strong>Nome: {{ $user->name }}</strong>
                             </li>
-                            <li class="bg_lg span12" style="margin-left: 0">
+                            <li class="bg_lg span12">
                                 <strong>Email: {{ $user->email }}</strong>
                             </li>
 
@@ -130,9 +130,9 @@
         </div>
     </div>
 
-    <div class="span6" style="margin-top: 1%">
+    <div class="span6">
         <div class="widget-box">
-            <div class="widget-title" style="margin: -20px 0 0">
+            <div class="widget-title">
                 <span class="icon">
                     <i class="fas fa-lock"></i>
                 </span>
@@ -140,18 +140,18 @@
             </div>
             <div class="widget-content">
                 <div class="row-fluid">
-                    <div class="span12" style="height: 164px">
+                    <div class="span12">
                         <form id="formSenha">
                             @csrf
-                            <div class="span12" style="margin-left: 0">
+                            <div class="span12">
                                 <label for="">Nova Senha</label>
                                 <input type="password" id="novaSenha" name="novaSenha" class="span12" />
                             </div>
-                            <div class="span12" style="margin-left: 0">
+                            <div class="span12">
                                 <label for="">Confirmar Senha</label>
                                 <input type="password" name="confirmarSenha" class="span12" />
                             </div>
-                            <button id="btnUpdate" type="submit" class="button btn btn-primary" style="max-width: 140px;text-align: center">
+                            <button id="btnUpdate" type="submit" class="button btn btn-primary">
                                 <span class="button__icon"><i class='bx bx-lock-alt'></i></span>
                                 <span class="button__text2">Alterar Senha</span></button>
                             </button>

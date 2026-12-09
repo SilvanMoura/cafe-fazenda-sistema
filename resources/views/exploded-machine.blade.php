@@ -20,16 +20,16 @@
         width: 100% !important;
     }
 </style>
-<div style="height: 90vh; width: 99vw;">
-    <div class="new122" style="margin: 1% 1% 0 7%;">
-        <div class="widget-title" style="margin: -20px 0 0">
+<div>
+    <div class="new122">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-user"></i>
             </span>
             <h5>Máquinas Explodidas</h5>
         </div>
         <!-- php if ($this->permission->checkPermission($this->session->userdata('permissao'), 'aCliente')) { ?> -->
-        <a class="button btn btn-mini btn-success open-modal-create" style="max-width: 165px">
+        <a class="button btn btn-mini btn-success open-modal-create">
             <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
                 Máquinas Explodidas
             </span>
@@ -37,7 +37,7 @@
         <!-- ?php } ?> -->
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content scrollable-container">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -45,6 +45,7 @@
                             <th>Id</th>
                             <th>Nome/Modelo</th>
                             <th>Fabricante</th>
+                        <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -52,11 +53,11 @@
                         @if($infoEexplanation->count() > 0)
                         @foreach ($infoEexplanation as $r)
                         <tr>
-                            <td id="idExploded" style="width:5%;">{{ $r->id }}</td>
-                            <td style="width:43%;">{{ $r->nome }}</td>
-                            <td style="width:42%;">{{ $r->fabricante_id }}</td>
+                            <td id="idExploded">{{ $r->id }}</td>
+                            <td>{{ $r->nome }}</td>
+                            <td>{{ $r->fabricante_id }}</td>
                             <input type="hidden" id="fileExploded-{{$r->id}}" class="fileExploded" name="fileExploded" value="{{$r->anexo}}" />
-                            <td style="width:6%;">
+                            <td>
                                 <a href="#modal-edit" role="button" data-toggle="modal" data-explodedId="{{ $r->id }}" data-explodedName="{{ $r->nome }}" data-exploded="{{ $r->fabricante_id }}" data-fileName="{{ $r->anexo }}" class="btn-nwe3 open-edit-exploded" title="Editar Máquina"><i class="bx bx-edit bx-xs"></i></a>
                                 <a href="#modal-open" role="button" data-toggle="modal" data-fileNameAnexo="{{ $r->anexo }}" class="" title="Abrir anexo"><i class="bx bx-search-alt bx-xs open-file"></i></a>
                             </td>
@@ -102,10 +103,10 @@
                         </div>
                     </div>
 
-                    <div class="control-group" style="width: 42%">
+                    <div class="control-group">
                         <label for="exploded" class="control-label">Novo Fabricante</label>
                         <div class="controls">
-                            <select id="exploded" class="js-example-basic-single" style="width: 100%">
+                            <select id="exploded" class="js-example-basic-single">
                                 <option>Selecione</option>
                                 @foreach ($manufacturers as $r)
                                 <option value="{{ $r->id }}">{{ $r->nome }}</option>
@@ -121,7 +122,7 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer" style="display:flex;justify-content: center">
+                    <div class="modal-footer">
                         <button id="btnUpdate" class="button btn btn-primary"><span class="button__icon"><i class="bx bx-sync"></i></span><span class="button__text2">Atualizar</span></button>
                         <button type="button" class="button btn btn-warning close-btn" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                     </div>
@@ -147,10 +148,10 @@
                     </div>
                 </div>
 
-                <div class="control-group" style="width: 42%">
+                <div class="control-group">
                     <label for="explodedCreate" class="control-label">Fabricante</label>
                     <div class="controls">
-                        <select id="explodedCreate" class="js-example-basic-single" style="width: 100%">
+                        <select id="explodedCreate" class="js-example-basic-single">
                             <option>Selecione</option>
                             @foreach ($manufacturers as $r)
                             <option value="{{ $r->id }}">{{ $r->nome }}</option>
@@ -166,7 +167,7 @@
                     </div>
                 </div>
 
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button id="btnCreate" class="button btn btn-success"><span class="button__icon"><i class="bx bx-plus"></i></span><span class="button__text2">Adicionar</span></button>
                     <button type="button" class="button btn btn-warning close-btn close-create" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 </div>

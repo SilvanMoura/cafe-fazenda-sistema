@@ -54,17 +54,17 @@
 
     }
 </style>
-<div class="ajuste-cardbox" style="margin-left: 9%; width: 89vw;">
+<div class="ajuste-cardbox">
     <div class="new122">
-        <div class="widget-title" style="margin: -20px 0 0">
+        <div class="widget-title">
             <span class="icon">
                 <i class="fas fa-user"></i>
             </span>
             <h5>Máquinas</h5>
         </div>
         <!-- php if ($this->permission->checkPermission($this->session->userdata('permissao'), 'aCliente')) { ?> -->
-        <div class="flexxn" style="display: block; flex-direction:column;">
-            <a class="button btn btn-mini btn-success open-modal-create" style="max-width: 165px">
+        <div class="flexxn">
+            <a class="button btn btn-mini btn-success open-modal-create">
                 <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
                     Máquina
                 </span>
@@ -77,7 +77,7 @@
         <!-- ?php } ?> -->
 
         <div class="widget-box">
-            <h5 style="padding: 3px 0"></h5>
+            <h5></h5>
             <div class="widget-content nopadding tab-content">
                 <table id="tabela" class="table table-bordered ">
                     <thead>
@@ -86,6 +86,7 @@
                             <th>Nome/Modelo</th>
                             <th>Nº Série</th>
                             <th>Fabricante</th>
+                        <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -93,11 +94,11 @@
                         @if($infoMachines->count() > 0)
                         @foreach ($infoMachines as $r)
                         <tr>
-                            <td style="width:5%;">{{ $r->id }}</td>
-                            <td style="width:20%;">{{ $r->nomemodelo }}</td>
-                            <td style="width:20%;">{{ $r->numeroserie }}</td>
-                            <td style="width:20%;">{{ $r->fabricante_id }}</td>
-                            <td style="width:6%;">
+                            <td>{{ $r->id }}</td>
+                            <td>{{ $r->nomemodelo }}</td>
+                            <td>{{ $r->numeroserie }}</td>
+                            <td>{{ $r->fabricante_id }}</td>
+                            <td>
                                 <a href="http://191.252.192.67/historico/{{ $r->id }}" role="button" class="btn-nwe" title="Histórico da máquina"><i class="bx bx-spreadsheet bx-xs"></i></a>
                                 <a href="#modal-edit" role="button" data-toggle="modal" data-machineId="{{ $r->id }}" data-machineName="{{ $r->nomemodelo }}" data-machineNumber="{{ $r->numeroserie }}" data-machineManufacturer="{{ $r->fabricante_id }}" class="btn-nwe3 open-edit-machine" title="Editar Máquina"><i class="bx bx-edit bx-xs"></i></a>
                                 <a href="#modal-delete" role="button" data-toggle="modal" data-machineId="{{ $r->id }}" data-machineName="{{ $r->nomemodelo }}" data-machineNumber="{{ $r->numeroserie }}" data-machineManufacturer="{{ $r->fabricante_id }}" class="btn-nwe4 open-modal-delete" title="Excluir Máquina"><i class="bx bx-trash-alt bx-xs"></i></a>
@@ -149,10 +150,10 @@
 
                         </div>
                     </div>
-                    <div class="control-group" style="width: 42%">
+                    <div class="control-group">
                         <label for="Manufacturer" class="control-label">Novo Fabricante</label>
                         <div class="controls">
-                            <select id="Manufacturer" class="js-example-basic-single" style="width: 100%" data-default-value="NomeDesejado">
+                            <select id="Manufacturer" class="js-example-basic-single" data-default-value="NomeDesejado">
                                 <option></option>
                                 @foreach($manufactures as $f)
                                 <option value="{{ $f->id }}">{{ $f->nome }}</option>
@@ -161,7 +162,7 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer" style="display:flex;justify-content: center">
+                    <div class="modal-footer">
                         <button id="btnUpdate" class="button btn btn-primary"><span class="button__icon"><i class="bx bx-sync"></i></span><span class="button__text2">Atualizar</span></button>
                         <button type="button" class="button btn btn-warning close-btn" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                     </div>
@@ -180,9 +181,9 @@
 
             <div class="modal-body">
                 <input type="hidden" id="idMachine-delete" class="idMachine-delete" name="id" value="" />
-                <h5 style="text-align: center">Deseja realmente excluir a máquina <span id="id-delete"></span>?</h5>
+                <h5>Deseja realmente excluir a máquina <span id="id-delete"></span>?</h5>
             </div>
-            <div class="modal-footer" style="display:flex;justify-content: center">
+            <div class="modal-footer">
                 <button type="button" class="button btn btn-warning close-delete" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 <button id="btnDelete" class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
             </div>
@@ -213,10 +214,10 @@
                     </div>
                 </div>
 
-                <div class="control-group" style="width: 42%">
+                <div class="control-group">
                     <label for="Manufacturers" class="control-label">Novo Fabricante</label>
                     <div class="controls">
-                        <select id="Manufacturers" class="js-example-basic-single" style="width: 100%">
+                        <select id="Manufacturers" class="js-example-basic-single">
                             <option>Selecione</option>
                             @foreach($manufactures as $f)
                             <option value="{{ $f->id }}">{{ $f->nome }}</option>
@@ -225,7 +226,7 @@
                     </div>
                 </div>
 
-                <div class="modal-footer" style="display:flex;justify-content: center">
+                <div class="modal-footer">
                     <button id="btnCreate" class="button btn btn-success"><span class="button__icon"><i class="bx bx-plus"></i></span><span class="button__text2">Adicionar</span></button>
                     <button type="button" class="button btn btn-warning close-btn close-create" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
                 </div>
