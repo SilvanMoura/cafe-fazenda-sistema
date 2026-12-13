@@ -153,8 +153,8 @@
                             <div class="form-group col-md-4">
                                 <label for="operacao">Operação:</label>
                                 <select type="text" class="form-control" id="operacao" name="operacao">
-                                    <option value="1" id="orcamento">Orçamento</option>
-                                    <option value="2" id="servico">Serviço</option>
+                                    <option value="1" id="orcamento" @if($os->operacao_os_id != 2) selected @endif>Orçamento</option>
+                                    <option value="2" id="servico" @if($os->operacao_os_id == 2) selected @endif>Serviço</option>
                                 </select>
                             </div>
 
@@ -168,22 +168,22 @@
                                 <select type="text" class="form-control" id="status_os_orcamento" name="status_os_orcamento">
                                     @foreach($statusOs as $s)
                                     @if($s->operacao_os_id == 1)
-                                    <option value="{{ $s->id }}">{{ $s->nome }}</option>
+                                    <option value="{{ $s->id }}" @if($s->id == $os->status_os_id) selected @endif>{{ $s->nome }}</option>
                                     @endif
                                     @endforeach
                                 </select>
                             </div>
 
-                            <!-- <div class="form-group col-md-4" id="elementServico" style="display: none; flex-direction: row; align-items: center;">
-                                <label for="status_os_servico" style="margin-right: 10px;">Status Os:</label>
-                                <select type="text" class="form-control" id="status_os_servico" name="status_os_servico" style="margin-right: 20px">
+                            <div class="form-group col-md-4" id="elementServico" style="display: none;">
+                                <label for="status_os_servico">Status Os:</label>
+                                <select type="text" class="form-control" id="status_os_servico" name="status_os_servico">
                                     @foreach($statusOs as $s)
                                     @if($s->operacao_os_id == 2)
-                                    <option value="{{ $s->id }}">{{ $s->nome }}</option>
+                                    <option value="{{ $s->id }}" @if($s->id == $os->status_os_id) selected @endif>{{ $s->nome }}</option>
                                     @endif
                                     @endforeach
                                 </select>
-                            </div> -->
+                            </div>
 
                             <div class="form-group col-md-4" style="display: none; flex-direction: row; align-items: center;">
                                 <label for="data">Data:</label>
@@ -820,11 +820,13 @@
             });
 
             $('#status_os_orcamento').select2({
-                tags: true
+                tags: true,
+                width: '100%' // evita ficar sem largura quando inicia escondido
             });
 
             $('#status_os_servico').select2({
-                tags: true
+                tags: true,
+                width: '100%' // evita ficar sem largura quando inicia escondido
             });
 
             for (var i = 1; i <= contadorLinhas; i++) {
