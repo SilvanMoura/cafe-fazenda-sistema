@@ -13,6 +13,7 @@ use App\Http\Controllers\RepresentationController;
 use App\Http\Controllers\ExplodedMachineController;
 use App\Http\Controllers\GuaranteesController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\StoreMachineController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -141,6 +142,18 @@ Route::post('/search/maquinas', [MachineController::class, 'machineSearch'])->na
 Route::post('/search/os', [OsController::class, 'osSearch'])->name('osSearch');
 
 
+
+// Máquinas da loja (máquinas próprias: locação, eventos, empréstimos) e histórico
+Route::middleware(['auth', 'verified'])->prefix('maquinas-loja')->name('storeMachines.')->group(function () {
+    Route::get('/', [StoreMachineController::class, 'index'])->name('index');
+    Route::post('/adicionar', [StoreMachineController::class, 'store'])->name('store');
+    Route::put('/atualizar/{id}', [StoreMachineController::class, 'update'])->whereNumber('id')->name('update');
+    Route::get('/historico/{id}', [StoreMachineController::class, 'history'])->whereNumber('id')->name('history');
+    Route::post('/historico/{id}/saida', [StoreMachineController::class, 'registerOuting'])->whereNumber('id')->name('outing');
+    Route::post('/historico/{id}/retorno', [StoreMachineController::class, 'registerReturn'])->whereNumber('id')->name('return');
+    Route::post('/historico/{id}/manutencao', [StoreMachineController::class, 'registerMaintenance'])->whereNumber('id')->name('maintenance');
+    Route::put('/historico/registro/{registroId}', [StoreMachineController::class, 'updateHistory'])->whereNumber('registroId')->name('historyUpdate');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -77,9 +77,7 @@
         <nav class="cf-nav">
             <div class="cf-nav-label">Menu</div>
             <ul class="menu-links">
-                <li class="<?php if (isset($menuPainel)) {
-                                echo 'active';
-                            }; ?>">
+                <li class="{{ request()->is('dashboard', 'minhaConta') ? 'active' : '' }}">
                     <a title="Início" href="/dashboard">
                         <i class='bx bx-home-alt'></i>
                         <span class="title">Início</span>
@@ -87,9 +85,7 @@
                     </a>
                 </li>
 
-                <li class="<?php if (isset($menuClientes)) {
-                                echo 'active';
-                            }; ?>">
+                <li class="{{ request()->is('clientes', 'clientes/*') ? 'active' : '' }}">
                     <a title="Clientes" href="/clientes">
                         <i class='bx bx-user'></i>
                         <span class="title">Clientes</span>
@@ -97,9 +93,7 @@
                     </a>
                 </li>
 
-                <li class="<?php if (isset($menuProdutos)) {
-                                echo 'active';
-                            } ?>">
+                <li class="{{ request()->is('produtos', 'produtos/*') ? 'active' : '' }}">
                     <a title="Produtos" href="/produtos">
                         <i class="bx bx-basket"></i>
                         <span class="title">Produtos</span>
@@ -127,9 +121,7 @@
                     </a>
                 </li> -->
 
-                <li class="<?php if (isset($menuOs)) {
-                                echo 'active';
-                            } ?>">
+                <li class="{{ request()->is('os', 'os/*') ? 'active' : '' }}">
                     <a title="Ordens de Serviço" href="/os">
                         <i class='bx bx-file'></i>
                         <span class="title">Ordens</span>
@@ -137,9 +129,7 @@
                     </a>
                 </li>
 
-                <li class="<?php if (isset($menuGarantia)) {
-                                echo 'active';
-                            } ?>">
+                <li class="{{ request()->is('garantias', 'garantias/*') ? 'active' : '' }}">
                     <a title="Garantias" href="/garantias">
                         <i class='bx bx-receipt'></i>
                         <span class="title">Garantias</span>
@@ -147,13 +137,19 @@
                     </a>
                 </li>
 
-                <li class="<?php if (isset($menuArquivos)) {
-                                echo 'active';
-                            } ?>">
+                <li class="{{ request()->is('maquinas', 'maquinas/*', 'maquinas-adicionar', 'historico/*') ? 'active' : '' }}">
                     <a title="Máquinas" href="/maquinas">
                         <i class="bx bx-cart"></i>
                         <span class="title">Máquinas</span>
                         <span class="title-tooltip">Máquinas</span>
+                    </a>
+                </li>
+
+                <li class="{{ request()->is('maquinas-loja', 'maquinas-loja/*') ? 'active' : '' }}">
+                    <a title="Máquinas da loja" href="/maquinas-loja">
+                        <i class="bx bx-store"></i>
+                        <span class="title">Máquinas da loja</span>
+                        <span class="title-tooltip">Máquinas da loja</span>
                     </a>
                 </li>
 
