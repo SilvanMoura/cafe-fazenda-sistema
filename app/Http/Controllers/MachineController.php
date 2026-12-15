@@ -8,20 +8,47 @@ use Illuminate\Http\Request;
 
 class MachineController extends Controller
 {
-    public function getInfoMachines()
+    public function getInfoMachines(Request $request)
     {
+        return $this->listarMaquinas($request, false);
+    }
 
-        $getMachines = Machine::orderBy('nomemodelo')->limit(50)->get();
-        $manufactures = Manufacturer::select('*')->get();
+    /** Lista de máquinas com busca, filtro por fabricante e paginação. */
+    private function listarMaquinas(Request $request, bool $abrirCadastro)
+    {
+        $manufactures = Manufacturer::select('*')->orderBy('nome')->get();
+        $query = Machine::query();
 
-        foreach ($getMachines as $key => $machine) {
-            $machine = Manufacturer::select('nome')->where('id', $machine->fabricante_id)->first();
-
-            $getMachines[$key]['fabricante_id'] = $machine->nome ?? null;
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $fabricantesIds = Manufacturer::where('nome', 'like', $like)->pluck('id')->all();
+            $query->where(function ($q) use ($like, $termo, $fabricantesIds) {
+                $q->where('nomemodelo', 'like', $like)
+                    ->orWhere('numeroserie', 'like', $like);
+                if (ctype_digit($termo)) {
+                    $q->orWhere('id', (int) $termo);
+                }
+                if ($fabricantesIds) {
+                    $q->orWhereIn('fabricante_id', $fabricantesIds);
+                }
+            });
         }
 
-        //return $getMachines;
-        return view('machine', ["infoMachines" => $getMachines, "manufactures" => $manufactures, "createMachine"=> false]);
+        // Tipo: fabricante
+        $fabricante = $this->filtroOpcao($request, 'fabricante', $manufactures->pluck('id')->all());
+        if ($fabricante !== null) {
+            $query->where('fabricante_id', $fabricante);
+        }
+
+        $getMachines = $this->paginar($query->orderBy('nomemodelo')->orderBy('id'), $request);
+
+        $nomesFabricantes = $manufactures->pluck('nome', 'id');
+        foreach ($getMachines as $machine) {
+            $machine->fabricante_id = $nomesFabricantes[$machine->fabricante_id] ?? null;
+        }
+
+        return view('machine', ["infoMachines" => $getMachines, "manufactures" => $manufactures, "createMachine" => $abrirCadastro]);
     }
 
     public function createMachine(Request $request)
@@ -86,19 +113,9 @@ class MachineController extends Controller
         return $infoMachines;
     }
 
-    public function createMachines()
+    public function createMachines(Request $request)
     {
-        $getMachines = Machine::orderByDesc('id')->get();
-        $manufactures = Manufacturer::select('*')->get();
-
-        foreach ($getMachines as $key => $machine) {
-            $machine = Manufacturer::select('nome')->where('id', $machine->fabricante_id)->first();
-
-            $getMachines[$key]['fabricante_id'] = $machine->nome ?? null;
-        }
-
-        //return $getMachines;
-        return view('machine', ["infoMachines" => $getMachines, "manufactures" => $manufactures, "createMachine"=> true]);
+        return $this->listarMaquinas($request, true);
     }
-    
+
 }

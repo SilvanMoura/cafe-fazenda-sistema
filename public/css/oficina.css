@@ -1524,3 +1524,101 @@ body.cf-app .ml-rua { background: #fff4e0; color: #8a5a05; border-color: #f1d49a
     #content table.table.ml-cards td.ml-acoes-linha::before { content: none; }
     #content table.table.ml-cards td:empty { display: none; }
 }
+
+/* ------------------------------------- busca, filtros e paginação padrão */
+#content .cf-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius);
+    box-shadow: var(--cf-shadow);
+}
+#content .cf-filtros-dentro .cf-filtros {
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--cf-border);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--cf-surface-2);
+}
+#content .cf-filtro { display: flex; flex-direction: column; gap: 5px; flex: 0 1 180px; min-width: 150px; }
+#content .cf-filtro-busca { flex: 2 1 260px; }
+#content .cf-filtro-periodo { flex: 1 1 300px; }
+#content .cf-filtro label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cf-muted);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+#content .cf-filtros select,
+#content .cf-filtros input { width: 100% !important; max-width: none; }
+#content .cf-filtros input[type="search"] {
+    padding-left: 36px !important;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23857a70' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+#content .cf-periodo { display: flex; align-items: center; gap: 8px; }
+#content .cf-periodo input { flex: 1 1 0; min-width: 0; }
+#content .cf-periodo span { color: var(--cf-muted); font-size: 13px; }
+#content .cf-filtro-botoes { flex: 0 0 auto; min-width: 0; flex-direction: row; gap: 8px; }
+#content .cf-subtitulo { color: var(--cf-text-2); font-size: 14px; }
+
+#content .cf-paginacao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--cf-border);
+    font-size: 13px;
+    color: var(--cf-muted);
+}
+#content .cf-pag-info strong { color: var(--cf-text-2); }
+#content .cf-pag-qtd { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--cf-muted); }
+#content .cf-pag-qtd select { width: 76px !important; min-height: 34px; padding: 5px 26px 5px 10px; display: inline-block; }
+#content .cf-pag-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: auto; }
+#content .cf-pag-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--cf-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cf-text-2);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+#content a.cf-pag-btn:hover,
+#content .cf-pag-btn.is-atual { background: var(--cf-primary); border-color: var(--cf-primary); color: #fff !important; }
+#content .cf-pag-btn.is-off { opacity: .45; }
+#content .cf-pag-btn.is-gap { border-color: transparent; background: transparent; min-width: 20px; padding: 0 2px; }
+#content .cf-pag-btn { line-height: 1; }
+
+@media (max-width: 767px) {
+    #content .cf-filtros { padding: 12px; gap: 10px; }
+    #content .cf-filtro,
+    #content .cf-filtro-busca,
+    #content .cf-filtro-periodo { flex: 1 1 100%; min-width: 0; }
+    #content .cf-filtro-botoes { flex: 1 1 100%; flex-wrap: wrap; }
+    #content .cf-filtro-botoes .button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 10px; }
+    #content .cf-paginacao { justify-content: center; text-align: center; }
+    #content .cf-pag-info { flex: 1 1 100%; }
+    #content .cf-pag-links { margin-left: 0; justify-content: center; }
+}
+#content .cf-filtros-toggle { display: none; }
+@media (max-width: 767px) {
+    /* celular: só a busca aparece; os outros filtros abrem no botão "Filtros" */
+    #content .cf-filtros-toggle { display: inline-flex; }
+    #content .cf-filtros:not(.aberto) .cf-filtro-extra { display: none; }
+}

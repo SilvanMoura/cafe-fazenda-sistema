@@ -106,16 +106,19 @@
                 </span>
                 <span class="button__text2"> Produtos</span>
             </a>
-            <label id="search">
-                Pesquisar
-                <input type="search" id="searchInput" class="" placeholder="Nome" aria-controls="tabela">
-            </label>
-   </div>
+        </div>
+
+        @include('partials.listaFiltros', [
+            'placeholder' => 'Código, nome, tags ou descrição',
+            'filtros' => [
+                ['nome' => 'representacao', 'rotulo' => 'Representação', 'todos' => 'Todas', 'opcoes' => $representacoes->pluck('nome', 'id')->all()],
+            ],
+        ])
 
         <div class="widget-box">
             <h5></h5>
             <div class="widget-content nopadding tab-content scrollable-container">
-                <table id="tabela" class="table table-bordered ">
+                <table id="tabela" class="table table-bordered" data-paginacao="servidor">
                     <thead>
                         <tr>
                             <th>Cod.</th>
@@ -146,14 +149,14 @@
                         @endforeach
                         @else
                         <tr>
-                            <td colspan="6">Nenhum Produto Cadastrado</td>
+                            <td colspan="5">{{ request()->anyFilled(['busca', 'representacao']) ? 'Nenhum produto encontrado com esses filtros' : 'Nenhum Produto Cadastrado' }}</td>
                         </tr>
                         @endif
                     </tbody>
                 </table>
             </div>
+            @include('partials.listaPaginacao', ['lista' => $infoProducts, 'nome' => 'produtos'])
         </div>
-        <!-- $this->pagination->create_links(); -->
 
         <!-- Modal -->
         <div id="modal-excluir" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
@@ -391,63 +394,6 @@
             }
         })
 
-        $('#searchInput').on('input', function() {
-            performSearch();
-        });
-
-        $('#searchInput').on('keydown', function(e) {
-            if (e.key === 'Enter') {
-                performSearch();
-            }
-        });
-
-        function performSearch() {
-
-            var searchTerm = $('#searchInput').val();
-
-            // Selecione o elemento `tbody` dentro do widget
-            var tableBody = $('.widget-box .widget-content.nopadding.tab-content.scrollable-container #tabela tbody');
-
-            // Faça a requisição AJAX
-            $.ajax({
-                type: 'POST',
-                url: '/search/produtos',
-                data: {
-                    search: searchTerm
-                },
-                success: function(data) {
-                    // Limpe a tabela antes de inserir novos dados
-                    tableBody.empty();
-
-                    // Declare a variável `item` fora do loop
-                    var item;
-
-                    // Crie linhas para cada item da lista de resultados
-                    $.each(data, function(index, item) {
-                        var row = '<tr>';
-                        row += '<td>' + item.id + '</td>';
-                        row += '<td style="width: 40%"><a href="produtos/visualizar/' + item.id + '">' + item.nome + '</a></td>';
-                        row += '<td style="width: 15%">' + item.estoque + '</td>';
-                        row += '<td style="width: 15%">R$ ' + item.valor + '</td>';
-                        row += '<td>';
-                        row += '<a href="produtos/visualizar/' + item.id + '" style="margin-right: 1%" class="btn-nwe" title="Visualizar Produto"><i class="bx bx-show bx-xs"></i></a>';
-                        row += '<a href="produtos/editar/' + item.id + '" style="margin-right: 1%" class="btn-nwe3" title="Editar Produto"><i class="bx bx-edit bx-xs"></i></a>';
-                        row += '<a href="#modal-excluir" role="button" data-toggle="modal" produto="' + item.id + '" style="margin-right: 1%" class="btn-nwe4 open-modal-delete" title="Excluir Produto"><i class="bx bx-trash-alt bx-xs"></i></a>';
-                        row += '<a role="button" data-toggle="modal" data-produto="' + item.id + '" data-estoque="' + item.estoque + '" data-nome="' + item.nome + '" class="btn-nwe5 open-edit-estoque" title="Atualizar Estoque"><i class="bx bx-plus-circle bx-xs"></i></a>';
-                        row += '</td>';
-                        row += '</tr>';
-
-                        // Adicione a linha à tabela
-                        tableBody.append(row);
-                    });
-                },
-                error: function(erro) {
-                    console.error('Erro:', erro);
-                }
-            });
-
-
-        }
     });
 </script>
 

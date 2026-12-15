@@ -49,29 +49,98 @@ class StoreMachineController extends Controller
 
     /* ---------------------------------------------------------------- telas */
 
-    public function index()
+    public function index(Request $request)
     {
-        $machines = StoreMachine::with(['manufacturer', 'openOuting'])
-            ->orderBy('nome')
-            ->get();
+        $manufactures = Manufacturer::orderBy('nome')->get();
+        $query = StoreMachine::with(['manufacturer', 'openOuting']);
+
+        // Busca: nome, nº de série, fabricante, observações e cliente/local da saída em aberto
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $fabricantesIds = Manufacturer::where('nome', 'like', $like)->pluck('id')->all();
+            $query->where(function ($q) use ($like, $termo, $fabricantesIds) {
+                $q->where('nome', 'like', $like)
+                    ->orWhere('numero_serie', 'like', $like)
+                    ->orWhere('observacoes', 'like', $like)
+                    ->orWhereHas('history', function ($h) use ($like) {
+                        $h->whereIn('tipo', StoreMachineHistory::TIPOS_SAIDA)
+                            ->whereNull('data_fim')
+                            ->where(function ($w) use ($like) {
+                                $w->where('cliente', 'like', $like)->orWhere('local', 'like', $like);
+                            });
+                    });
+                if (ctype_digit($termo)) {
+                    $q->orWhere('id', (int) $termo);
+                }
+                if ($fabricantesIds) {
+                    $q->orWhereIn('fabricante_id', $fabricantesIds);
+                }
+            });
+        }
+
+        // Tipo: situação (na loja / na rua) e fabricante
+        $situacao = $this->filtroOpcao($request, 'situacao', [StoreMachine::SITUACAO_LOJA, StoreMachine::SITUACAO_RUA]);
+        if ($situacao !== null) {
+            $query->where('situacao', $situacao);
+        }
+        $fabricante = $this->filtroOpcao($request, 'fabricante', $manufactures->pluck('id')->all());
+        if ($fabricante !== null) {
+            $query->where('fabricante_id', $fabricante);
+        }
+
+        // Período: máquinas com alguma movimentação (saída ou manutenção) que começou no período
+        $movimento = $this->filtroOpcao($request, 'movimento', array_keys(StoreMachineHistory::TIPOS));
+        [$de, $ate] = $this->periodo($request);
+        if ($de || $ate || $movimento) {
+            $query->whereHas('history', function ($h) use ($de, $ate, $movimento) {
+                $this->aplicarPeriodo($h, 'data_inicio', $de, $ate);
+                if ($movimento) {
+                    $h->where('tipo', $movimento);
+                }
+            });
+        }
+
+        $machines = $this->paginar($query->orderBy('nome')->orderBy('id'), $request);
 
         return view('storeMachines', [
             'machines' => $machines,
-            'manufactures' => Manufacturer::orderBy('nome')->get(),
-            'totalLoja' => $machines->where('situacao', StoreMachine::SITUACAO_LOJA)->count(),
-            'totalRua' => $machines->where('situacao', StoreMachine::SITUACAO_RUA)->count(),
+            'manufactures' => $manufactures,
+            'tipos' => StoreMachineHistory::TIPOS,
+            // Resumo geral (sem filtros)
+            'totalLoja' => StoreMachine::where('situacao', StoreMachine::SITUACAO_LOJA)->count(),
+            'totalRua' => StoreMachine::where('situacao', StoreMachine::SITUACAO_RUA)->count(),
+            'totalGeral' => StoreMachine::count(),
         ]);
     }
 
-    public function history($id)
+    public function history(Request $request, $id)
     {
         $machine = StoreMachine::with(['manufacturer', 'openOuting'])->findOrFail($id);
 
-        $history = $machine->history()
-            ->with(['user'])
-            ->orderByDesc('data_inicio')
-            ->orderByDesc('id')
-            ->get();
+        $query = $machine->history()->with(['user']);
+
+        // Busca: cliente, local, descrição e observação do retorno
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $query->where(function ($q) use ($like) {
+                $q->where('cliente', 'like', $like)
+                    ->orWhere('local', 'like', $like)
+                    ->orWhere('descricao', 'like', $like)
+                    ->orWhere('obs_retorno', 'like', $like);
+            });
+        }
+
+        // Tipo do registro e período (data de início/saída)
+        $tipo = $this->filtroOpcao($request, 'tipo', array_keys(StoreMachineHistory::TIPOS));
+        if ($tipo !== null) {
+            $query->where('tipo', $tipo);
+        }
+        [$de, $ate] = $this->periodo($request);
+        $this->aplicarPeriodo($query, 'data_inicio', $de, $ate);
+
+        $history = $this->paginar($query->orderByDesc('data_inicio')->orderByDesc('id'), $request);
 
         return view('storeMachineHistory', [
             'machine' => $machine,

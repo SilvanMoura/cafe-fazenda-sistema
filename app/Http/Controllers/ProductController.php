@@ -8,12 +8,33 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function getInfoProducts()
+    public function getInfoProducts(Request $request)
     {
-        $infosProducts = Product::select('*')->orderBy('nome')->get();
+        $query = Product::query();
 
-        //return $infosProducts;
-        return view('products', ['infoProducts' => $infosProducts]);
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $query->where(function ($q) use ($like, $termo) {
+                $q->where('nome', 'like', $like)
+                    ->orWhere('tags', 'like', $like)
+                    ->orWhere('descricao', 'like', $like);
+                if (ctype_digit($termo)) {
+                    $q->orWhere('id', (int) $termo);
+                }
+            });
+        }
+
+        // Tipo: representação do produto
+        $representacoes = Representation::orderBy('nome')->get();
+        $representacao = $this->filtroOpcao($request, 'representacao', $representacoes->pluck('id')->all());
+        if ($representacao !== null) {
+            $query->where('representacao_id', $representacao);
+        }
+
+        $infosProducts = $this->paginar($query->orderBy('nome')->orderBy('id'), $request);
+
+        return view('products', ['infoProducts' => $infosProducts, 'representacoes' => $representacoes]);
     }
 
     public function viewProducts($id)

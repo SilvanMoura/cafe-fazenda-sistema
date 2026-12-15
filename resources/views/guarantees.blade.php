@@ -55,10 +55,18 @@
             <h5>Garantias</h5>
         </div>
 
+        @include('partials.listaFiltros', [
+            'placeholder' => 'Nº da OS, cliente, máquina ou nº de série',
+            'filtros' => [
+                ['nome' => 'situacao', 'rotulo' => 'Situação', 'todos' => null, 'padrao' => 'vigente', 'opcoes' => $situacoes],
+            ],
+            'periodo' => ['rotulo' => 'Entregue entre'],
+        ])
+
         <div class="widget-box">
             <h5></h5>
             <div class="widget-content nopadding tab-content">
-                <table id="tabela" class="table table-bordered ">
+                <table id="tabela" class="table table-bordered" data-paginacao="servidor">
                     <thead>
                         <tr>
                             <th>Id</th>
@@ -71,31 +79,34 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if($getOsAll->count() > 0)
-                        @foreach($getOsAll as $r)
-                        @if($r->garantiaFinalData != '')
+                        @forelse($getOsAll as $r)
                         <tr>
                             <td>{{ $r->id }}</td>
                             <td>{{ $r->cliente_id }}</td>
                             <td>{{ $r->maquina_id }}</td>
                             <td>{{ $r->data_avaliacao }}</td>
                             <td>{{ $r->data_entrega }}</td>
-                            <td>{{ $r->garantiaFinalData }}</td>
-                            <td>R$ {{ $r->valor_os - $r->desconto }}</td>
+                            <td>
+                                {{ $r->garantiaFinalData }}
+                                @if ($r->emGarantia)
+                                <span class="badge ml-loja">Em garantia</span>
+                                @else
+                                <span class="badge">Vencida</span>
+                                @endif
+                            </td>
+                            <td>R$ {{ number_format($r->valor_os - $r->desconto, 2, ',', '.') }}</td>
                         </tr>
-                        @endif
-                        @endforeach
-                        @else
+                        @empty
                         <tr>
-                            <td colspan="6">Nenhum OS Cadastrado</td>
+                            <td colspan="7">Nenhuma garantia encontrada com esses filtros</td>
                         </tr>
-                        @endif
+                        @endforelse
 
                     </tbody>
                 </table>
             </div>
+            @include('partials.listaPaginacao', ['lista' => $getOsAll, 'nome' => 'garantias'])
         </div>
-        <!-- <php echo $this->pagination->create_links(); ?> -->
 
     </div>
 </div>

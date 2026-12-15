@@ -20,41 +20,97 @@ use Illuminate\Http\Response;
 
 class OsController extends Controller
 {
-    public function getInfoOs()
-{
-    $dataAtual = Carbon::now()->format('Y-m-d');
-
-    $getOs = Os::with([
-        'cliente:id,nome',
-        'maquina:id,nomemodelo',
-        'operacao_os:id,nome',
-        'status_os:id,nome'
-    ])->orderByDesc('id')
-    ->select('id', 'cliente_id', 'maquina_id', 'operacao_os_id', 'status_os_id', 'data_avaliacao', 'data_entrega', 'garantia')
-    ->limit(50)
-    ->get();
-
-    foreach ($getOs as $os) {
-        // Calcula o valor total dos produtos associados à OS
-        $os->valor_os = Product_os::where('os_id', $os->id)->sum('valor_unitario');
-
-        // Substitui IDs pelos nomes correspondentes
-        $os->cliente_id = $os->cliente ? $os->cliente->nome : null;
-        $os->maquina_id = $os->maquina ? $os->maquina->nomemodelo : null;
-        $os->operacao_os_id = $os->operacao_os ? $os->operacao_os->nome : null;
-        $os->status_os_id = $os->status_os ? $os->status_os->nome : null;
-
-        // Calcula a data final da garantia
-        if ($os->data_entrega) {
-            $dataEntrega = Carbon::createFromFormat('Y-m-d', $os->data_entrega);
-            $os->garantiaFinalData = $dataEntrega->copy()->addDays($os->garantia)->format('Y-m-d');
-        } else {
-            $os->garantiaFinalData = null;
-        }
+    public function getInfoOs(Request $request)
+    {
+        return $this->listarOs($request);
     }
 
-    return view('os', ['getOS' => $getOs]);
-}
+    /**
+     * Lista de OS com busca, filtros (tipo, status, período) e paginação.
+     * Usada na guia Ordens e no histórico de uma máquina (/historico/{id}).
+     */
+    private function listarOs(Request $request, $maquinaId = null)
+    {
+        $operacoes = Operation_os::orderBy('id')->get();
+        $status = Status_os::orderBy('id')->get();
+
+        $query = Os::with([
+            'cliente:id,nome',
+            'maquina:id,nomemodelo',
+            'operacao_os:id,nome',
+            'status_os:id,nome'
+        ])->select('id', 'cliente_id', 'maquina_id', 'operacao_os_id', 'status_os_id', 'data', 'data_avaliacao', 'data_entrega', 'garantia', 'desconto');
+
+        if ($maquinaId !== null) {
+            $query->where('maquina_id', $maquinaId);
+        }
+
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $query->where(function ($q) use ($like, $termo) {
+                if (ctype_digit($termo)) {
+                    $q->orWhere('id', (int) $termo);
+                }
+                $q->orWhereHas('cliente', function ($c) use ($like) {
+                    $c->where('nome', 'like', $like);
+                })->orWhereHas('maquina', function ($m) use ($like) {
+                    $m->where('nomemodelo', 'like', $like)->orWhere('numeroserie', 'like', $like);
+                });
+            });
+        }
+
+        // Tipo (orçamento / serviço) e status
+        $operacao = $this->filtroOpcao($request, 'tipo', $operacoes->pluck('id')->all());
+        if ($operacao !== null) {
+            $query->where('operacao_os_id', $operacao);
+        }
+        $statusId = $this->filtroOpcao($request, 'status', $status->pluck('id')->all());
+        if ($statusId !== null) {
+            $query->where('status_os_id', $statusId);
+        }
+
+        // Período: abertura, avaliação ou entrega
+        $campoData = $this->filtroOpcao($request, 'data_campo', array_keys(self::CAMPOS_DATA_OS), 'data_avaliacao');
+        [$de, $ate] = $this->periodo($request);
+        $this->aplicarPeriodo($query, $campoData, $de, $ate);
+
+        $getOs = $this->paginar($query->orderByDesc('id'), $request);
+
+        foreach ($getOs as $os) {
+            // Calcula o valor total dos produtos associados à OS
+            $os->valor_os = Product_os::where('os_id', $os->id)->sum('valor_unitario');
+
+            // Substitui IDs pelos nomes correspondentes
+            $os->cliente_id = $os->cliente ? $os->cliente->nome : null;
+            $os->maquina_id = $os->maquina ? $os->maquina->nomemodelo : null;
+            $os->operacao_os_id = $os->operacao_os ? $os->operacao_os->nome : null;
+            $os->status_os_id = $os->status_os ? $os->status_os->nome : null;
+
+            // Calcula a data final da garantia
+            if ($os->data_entrega) {
+                $dataEntrega = Carbon::parse($os->data_entrega);
+                $os->garantiaFinalData = $dataEntrega->copy()->addDays((int) $os->garantia)->format('Y-m-d');
+            } else {
+                $os->garantiaFinalData = null;
+            }
+        }
+
+        return view('os', [
+            'getOS' => $getOs,
+            'operacoes' => $operacoes,
+            'status' => $status,
+            'camposData' => self::CAMPOS_DATA_OS,
+            'maquinaHistorico' => $maquinaId !== null ? Machine::find($maquinaId) : null,
+        ]);
+    }
+
+    /** Datas da OS que podem ser usadas no filtro de período. */
+    private const CAMPOS_DATA_OS = [
+        'data_avaliacao' => 'Avaliação',
+        'data' => 'Abertura',
+        'data_entrega' => 'Entrega',
+    ];
 
     public function createOs()
     {
@@ -641,37 +697,9 @@ class OsController extends Controller
         return $getOs;
     }
 
-    public function historyMachines($id)
+    public function historyMachines(Request $request, $id)
     {
-        /* return Os::where('maquina_id', $id)->get(); */
-        // Obtém todas as ordens de serviço relacionadas à máquina com o id fornecido
-        $osList = Os::where('maquina_id', $id)->get();
-
-        foreach ($osList as $os) {
-            $clientById = Client::select('*')->where('id', $os->cliente_id)->first();
-            $machineById = Machine::select('*')->where('id', $os->maquina_id)->first();
-            $operacaoOs = Operation_os::select('nome')->where('id', $os->operacao_os_id)->first();
-            $statusOs = Status_os::select('nome')->where('id', $os->status_os_id)->first();
-            $productsByIdOs = Product_os::select('*')->where('os_id', $os->id)->get();
-            $valorOs = Product_os::where('os_id', $os->id)->sum('valor_unitario');
-
-            foreach ($productsByIdOs as $chave => $valor) {
-                // Obtém o ID da representação do produto
-                $representacao_id = Product::select('representacao_id')->where('id', $valor['produto_id'])->first();
-                $productsByIdOs[$chave]['representacao_id'] = $representacao_id->representacao_id;
-
-                // Obtém o nome da representação
-                $representacao_name = Representation::select('nome')->where('id', $productsByIdOs[$chave]['representacao_id'])->first();
-                $productsByIdOs[$chave]['representacao_nome'] = $representacao_name->nome;
-            }
-            $os->cliente_id = $clientById['nome'];
-            $os->maquina_id = $machineById['nomemodelo'];
-            $os->operacao_os_id = $operacaoOs['nome'];
-            $os->valor_os = $valorOs;
-            $os->status_os_id = $statusOs['nome'];
-        }
-        return view('os', ['getOS' => $osList]);
-        // Agora $osList contém todas as OSs com as informações adicionais de cliente, máquina e produtos
-
+        // Mesma lista da guia Ordens, só com as OS desta máquina (com busca, filtros e paginação).
+        return $this->listarOs($request, (int) $id);
     }
 }

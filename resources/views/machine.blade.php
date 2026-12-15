@@ -69,17 +69,20 @@
                     Máquina
                 </span>
             </a>
-            <label id="search">
-                Pesquisar
-                <input type="search" id="searchInput" class="" placeholder="Nome/Modelo ou Nº Série" aria-controls="tabela">
-            </label>
         </div>
+
+        @include('partials.listaFiltros', [
+            'placeholder' => 'Nome/modelo, nº de série ou fabricante',
+            'filtros' => [
+                ['nome' => 'fabricante', 'rotulo' => 'Fabricante', 'opcoes' => $manufactures->pluck('nome', 'id')->all()],
+            ],
+        ])
         <!-- ?php } ?> -->
 
         <div class="widget-box">
             <h5></h5>
             <div class="widget-content nopadding tab-content">
-                <table id="tabela" class="table table-bordered ">
+                <table id="tabela" class="table table-bordered" data-paginacao="servidor">
                     <thead>
                         <tr>
                             <th>Id</th>
@@ -99,7 +102,7 @@
                             <td>{{ $r->numeroserie }}</td>
                             <td>{{ $r->fabricante_id }}</td>
                             <td>
-                                <a href="http://191.252.192.67/historico/{{ $r->id }}" role="button" class="btn-nwe" title="Histórico da máquina"><i class="bx bx-spreadsheet bx-xs"></i></a>
+                                <a href="/historico/{{ $r->id }}" role="button" class="btn-nwe" title="Histórico da máquina"><i class="bx bx-spreadsheet bx-xs"></i></a>
                                 <a href="#modal-edit" role="button" data-toggle="modal" data-machineId="{{ $r->id }}" data-machineName="{{ $r->nomemodelo }}" data-machineNumber="{{ $r->numeroserie }}" data-machineManufacturer="{{ $r->fabricante_id }}" class="btn-nwe3 open-edit-machine" title="Editar Máquina"><i class="bx bx-edit bx-xs"></i></a>
                                 <a href="#modal-delete" role="button" data-toggle="modal" data-machineId="{{ $r->id }}" data-machineName="{{ $r->nomemodelo }}" data-machineNumber="{{ $r->numeroserie }}" data-machineManufacturer="{{ $r->fabricante_id }}" class="btn-nwe4 open-modal-delete" title="Excluir Máquina"><i class="bx bx-trash-alt bx-xs"></i></a>
                             </td>
@@ -107,15 +110,15 @@
                         @endforeach
                         @else
                         <tr>
-                            <td colspan="6">Nenhuma Máquina Cadastrada</td>
+                            <td colspan="5">{{ request()->anyFilled(['busca', 'fabricante']) ? 'Nenhuma máquina encontrada com esses filtros' : 'Nenhuma Máquina Cadastrada' }}</td>
                         </tr>
                         @endif
 
                     </tbody>
                 </table>
             </div>
+            @include('partials.listaPaginacao', ['lista' => $infoMachines, 'nome' => 'máquinas'])
         </div>
-        <!-- <php echo $this->pagination->create_links(); ?> -->
 
         <!-- Modal Estoque -->
         <div id="edit-machine" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
@@ -491,61 +494,6 @@ if ($createMachine == true) {
             }
         })
 
-        $('#searchInput').on('input', function() {
-            performSearch();
-        });
-
-        $('#searchInput').on('keydown', function(e) {
-            if (e.key === 'Enter') {
-                performSearch();
-            }
-        });
-
-        function performSearch() {
-
-            var searchTerm = $('#searchInput').val();
-
-            // Selecione o elemento `tbody` dentro do widget
-            var tableBody = $('.widget-box .widget-content.nopadding.tab-content #tabela tbody');
-
-            // Faça a requisição AJAX
-            $.ajax({
-                type: 'POST',
-                url: '/search/maquinas',
-                data: {
-                    search: searchTerm
-                },
-                success: function(data) {
-                    // Limpe a tabela antes de inserir novos dados
-                    tableBody.empty();
-
-                    // Declare a variável `item` fora do loop
-                    var item;
-
-                    // Crie linhas para cada item da lista de resultados
-                    $.each(data, function(index, item) {
-                        var row = '<tr>';
-                        row += '<td style="width:5%;">' + item.id + '</td>';
-                        row += '<td style="width:20%;">' + item.nomemodelo + '</td>';
-                        row += '<td style="width:20%;">' + item.numeroserie + '</td>';
-                        row += '<td style="width:20%;">' + item.fabricante_id + '</td>';
-                        row += '<td style="width:6%;">';
-                        row += '<a href="http://191.252.192.67/historico/' + item.id + '" role="button" class="btn-nwe" title="Histórico da máquina"><i class="bx bx-spreadsheet bx-xs"></i></a>';
-                        row += '<a href="#modal-edit" role="button" data-toggle="modal" data-machineId="' + item.id + '" data-machineName="' + item.nomemodelo + '" data-machineNumber="' + item.numeroserie + '" data-machineManufacturer="' + item.fabricante_id + '" class="btn-nwe3 open-edit-machine" title="Editar Máquina"><i class="bx bx-edit bx-xs"></i></a>';
-                        row += '<a href="#modal-delete" role="button" data-toggle="modal" data-machineId="' + item.id + '" data-machineName="' + item.nomemodelo + '" data-machineNumber="' + item.numeroserie + '" data-machineManufacturer="' + item.fabricante_id + '" class="btn-nwe4 open-modal-delete" title="Excluir Máquina"><i class="bx bx-trash-alt bx-xs"></i></a>';
-                        row += '</td>';
-                        row += '</tr>';
-
-                        // Adicione a linha à tabela
-                        tableBody.append(row);
-                    });
-                },
-                error: function(erro) {
-                    console.error('Erro:', erro);
-                }
-            });
-
-        }
     });
 </script>
 

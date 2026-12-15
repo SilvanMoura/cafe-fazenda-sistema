@@ -23,12 +23,22 @@
     <div class="ml-resumo">
         <span class="badge ml-loja"><i class="bx bx-store-alt"></i> Na loja: {{ $totalLoja }}</span>
         <span class="badge ml-rua"><i class="bx bx-car"></i> Na rua: {{ $totalRua }}</span>
-        <span class="badge">Total: {{ $machines->count() }}</span>
+        <span class="badge">Total: {{ $totalGeral }}</span>
     </div>
+
+    @include('partials.listaFiltros', [
+        'placeholder' => 'Nome/modelo, nº de série, fabricante, cliente ou local',
+        'filtros' => [
+            ['nome' => 'situacao', 'rotulo' => 'Situação', 'opcoes' => ['loja' => 'Na loja', 'rua' => 'Na rua']],
+            ['nome' => 'fabricante', 'rotulo' => 'Fabricante', 'opcoes' => $manufactures->pluck('nome', 'id')->all()],
+            ['nome' => 'movimento', 'rotulo' => 'Movimentação', 'opcoes' => $tipos],
+        ],
+        'periodo' => ['rotulo' => 'Movimentação entre'],
+    ])
 
     <div class="widget-box">
         <div class="widget-content nopadding tab-content">
-            <table id="tabela" class="table table-bordered ml-cards">
+            <table id="tabela" class="table table-bordered ml-cards" data-paginacao="servidor">
                 <thead>
                     <tr>
                         <th>Id</th>
@@ -77,12 +87,13 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7">Nenhuma máquina da loja cadastrada</td>
+                        <td colspan="7">{{ request()->anyFilled(['busca', 'situacao', 'fabricante', 'movimento', 'de', 'ate']) ? 'Nenhuma máquina encontrada com esses filtros' : 'Nenhuma máquina da loja cadastrada' }}</td>
                     </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+        @include('partials.listaPaginacao', ['lista' => $machines, 'nome' => 'máquinas'])
     </div>
 </div>
 
@@ -143,7 +154,6 @@
             abrir('create-machine');
         });
 
-        // delegado: funciona também depois que o DataTable redesenha a tabela
         $(document).on('click', '.open-edit-machine', function(e) {
             e.preventDefault();
             var b = $(this);

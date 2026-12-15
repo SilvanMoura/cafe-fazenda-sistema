@@ -13,9 +13,45 @@ use Carbon\Carbon;
 
 class ClientController extends Controller
 {
-    public function getInfoClients()
+    public function getInfoClients(Request $request)
     {
-        $infosClients = Client::select('*')->limit(50)->get();
+        $query = Client::query();
+
+        $termo = $this->termoBusca($request);
+        if ($termo !== '') {
+            $like = $this->like($termo);
+            $digitos = $this->digitos($termo);
+            $query->where(function ($q) use ($like, $digitos, $termo) {
+                $q->where('nome', 'like', $like)
+                    ->orWhere('cpf', 'like', $like)
+                    ->orWhere('cnpj', 'like', $like)
+                    ->orWhere('telefone', 'like', $like)
+                    ->orWhere('celular', 'like', $like)
+                    ->orWhere('email', 'like', $like)
+                    ->orWhere('cidade', 'like', $like);
+                if (ctype_digit($termo)) {
+                    $q->orWhere('id', (int) $termo);
+                }
+                // CPF/CNPJ/telefone digitados só com números (sem pontos e traços)
+                if (strlen($digitos) >= 3) {
+                    $likeDigitos = '%' . $digitos . '%';
+                    foreach (['cpf', 'cnpj', 'telefone', 'celular'] as $coluna) {
+                        $q->orWhereRaw($this->semPontuacaoSql($coluna) . ' like ?', [$likeDigitos]);
+                    }
+                }
+            });
+        }
+
+        // Tipo: pessoa física (tem CPF) ou jurídica (tem CNPJ)
+        $tipo = $this->filtroOpcao($request, 'tipo', ['fisica', 'juridica']);
+        if ($tipo === 'fisica') {
+            $query->whereNotNull('cpf')->where('cpf', '<>', '');
+        } elseif ($tipo === 'juridica') {
+            $query->whereNotNull('cnpj')->where('cnpj', '<>', '');
+        }
+
+        $infosClients = $this->paginar($query->orderBy('nome')->orderBy('id'), $request);
+
         return view('clients', ['infoClients' => $infosClients]);
     }
 

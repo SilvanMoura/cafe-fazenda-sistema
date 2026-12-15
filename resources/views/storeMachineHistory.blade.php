@@ -68,8 +68,17 @@
             <span class="icon"><i class="bx bx-history"></i></span>
             <h5>Histórico</h5>
         </div>
+        <div class="cf-filtros-dentro">
+            @include('partials.listaFiltros', [
+                'placeholder' => 'Cliente, local ou descrição',
+                'filtros' => [
+                    ['nome' => 'tipo', 'rotulo' => 'Tipo', 'opcoes' => $tipos],
+                ],
+                'periodo' => ['rotulo' => 'Data entre'],
+            ])
+        </div>
         <div class="widget-content nopadding tab-content">
-            <table id="tabela" class="table table-bordered ml-hist ml-cards">
+            <table id="tabela" class="table table-bordered ml-hist ml-cards" data-paginacao="servidor">
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -122,12 +131,13 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8">Nenhum registro no histórico</td>
+                        <td colspan="8">{{ request()->anyFilled(['busca', 'tipo', 'de', 'ate']) ? 'Nenhum registro encontrado com esses filtros' : 'Nenhum registro no histórico' }}</td>
                     </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+        @include('partials.listaPaginacao', ['lista' => $history, 'nome' => 'registros'])
     </div>
 </div>
 

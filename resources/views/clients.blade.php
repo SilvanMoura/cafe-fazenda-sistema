@@ -74,16 +74,19 @@
                     Cliente / Fornecedor
                 </span>
             </a>
-            <label id="search">
-                Pesquisar
-                <input type="search" id="searchInput" class="" placeholder="Nome ou CPF/CNPJ" aria-controls="tabela">
-            </label>
         </div>
+
+        @include('partials.listaFiltros', [
+            'placeholder' => 'Nome, CPF/CNPJ, telefone, e-mail ou cidade',
+            'filtros' => [
+                ['nome' => 'tipo', 'rotulo' => 'Tipo', 'opcoes' => ['fisica' => 'Pessoa física (CPF)', 'juridica' => 'Pessoa jurídica (CNPJ)']],
+            ],
+        ])
 
         <div class="widget-box">
             <h5></h5>
             <div class="widget-content nopadding tab-content">
-                <table id="tabela" class="table table-bordered ">
+                <table id="tabela" class="table table-bordered" data-paginacao="servidor">
                     <thead>
                         <tr>
                             <th>Cod.</th>
@@ -121,7 +124,7 @@
                         @endforeach
                         @else
                         <tr>
-                            <td colspan="6">Nenhum Cliente Cadastrado</td>
+                            <td colspan="6">{{ request()->anyFilled(['busca', 'tipo']) ? 'Nenhum cliente encontrado com esses filtros' : 'Nenhum Cliente Cadastrado' }}</td>
                         </tr>
                         @endif
 
@@ -129,8 +132,8 @@
                     </tbody>
                 </table>
             </div>
+            @include('partials.listaPaginacao', ['lista' => $infoClients, 'nome' => 'clientes'])
         </div>
-        <!-- <php echo $this->pagination->create_links(); ?> -->
 
 
         <!-- Modal -->
@@ -159,74 +162,6 @@
             $('#idCliente').val(cliente);
         });
 
-       // $('#searchInput').on('input', function() {
-       //    performSearch();
-       // });
-
-        $('#searchInput').on('keydown', function(e) {
-            if (e.key === 'Enter') {
-                performSearch();
-            }
-        });
-
-        function performSearch() {
-            var searchTerm = $('#searchInput').val();
-
-            // Selecione o elemento `tbody` dentro do widget
-            var tableBody = $('.widget-content.nopadding.tab-content #tabela tbody');
-
-            // Faça a requisição AJAX
-            $.ajax({
-                type: 'POST',
-                url: '/search/clientes',
-                data: {
-                    search: searchTerm
-                },
-                success: function(data) {
-                    // Limpe a tabela antes de inserir novos dados
-                    tableBody.empty();
-
-                    // Declare a variável `item` fora do loop
-                    var item;
-
-                    // Crie linhas para cada item da lista de resultados
-                    $.each(data, function(index, item) {
-                        var row = '<tr>';
-                        row += '<td>' + item.id + '</td>';
-                        row += '<td style="width:35%;"><a href="clientes/visualizar/' + item.id + '">' + item.nome + '</a></td>';
-
-                        if (item.cpf != '') {
-                            row += '<td>' + item.cpf + '</td>';
-                        } else {
-                            row += '<td>' + item.cnpj + '</td>';
-                        }
-
-                        if (item.celular != '') {
-                            row += '<td>' + item.celular + '</td>';
-                        } else {
-                            row += '<td>' + item.telefone + '</td>';
-                        }
-
-                        row += '<td style="width:20%;">' + item.email + '</td>';
-                        row += '<td>';
-                        row += '<a href="clientes/visualizar/' + item.id + '" style="margin-right: 1%" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>';
-                        row += '<a href="clientes/editar/' + item.id + '" style="margin-right: 1%" class="btn-nwe3" title="Editar Cliente"><i class="bx bx-edit bx-xs"></i></a>';
-                        row += '<a href="#modal-excluir" role="button" data-toggle="modal" cliente="' + item.id + '" style="margin-right: 1%" class="btn-nwe4" title="Excluir Cliente"><i class="bx bx-trash-alt bx-xs"></i></a>';
-                        row += '</td>';
-                        row += '</tr>';
-
-                        // Adicione a linha à tabela
-                        tableBody.append(row);
-                    });
-                },
-                error: function(erro) {
-                    console.error('Erro:', erro);
-                }
-            });
-
-
-
-        }
     });
 </script>
 

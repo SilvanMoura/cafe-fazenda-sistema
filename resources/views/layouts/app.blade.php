@@ -224,6 +224,7 @@
                 <div id="userr" class="cf-user">
                     <div class="user-names userT0">
                         <?php
+                        if (!function_exists('saudacao')) {
                         function saudacao()
                         {
                             $hora = date('H');
@@ -232,6 +233,7 @@
                             } else {
                                 return 'Boa tarde ';
                             }
+                        }
                         }
 
                         $login = '';
@@ -308,7 +310,8 @@
 <script type="text/javascript">
     $(document).ready(function() {
         var dataTableEnabled = '1';
-        if (dataTableEnabled == '1') {
+        // Listagens com busca/paginação padrão do sistema (data-paginacao="servidor") não usam o DataTable.
+        if (dataTableEnabled == '1' && $('#tabela').length && !$('#tabela').is('[data-paginacao="servidor"]')) {
             $('#tabela').dataTable({
                 "ordering": false,
                 "language": {

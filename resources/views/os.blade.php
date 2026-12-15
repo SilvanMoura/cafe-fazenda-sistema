@@ -56,68 +56,39 @@
                 </span>
                 <h5>Ordens de Serviço</h5>
             </div>
-            <!-- php if ($this->permission->checkPermission($this->session->userdata('permissao'), 'aCliente')) { ?> -->
-            <!-- <div class="flexxn" style="background-color:red; display: block;">
-                <div style="background-color:blue; display: flex; justify-content:space-between;">
-
-                    <div>
-                        <a href="os/adicionar" class="button btn btn-mini btn-success" style="max-width: 165px">
-                            <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
-                                Ordem de Serviço
-                            </span>
-                        </a>
-                    </div>
-
-                    <div>
-                        <label id="search">
-                            Pesquisar
-                            <input type="search" id="searchInput" class="" placeholder="Id OS ou Nome Cliente" aria-controls="tabela">
-                        </label>
-                    </div>
-
-                </div>
-            </div> -->
-
-            <div class="flexxn">
-                <div>
-
-                    <div>
-                        <a href="os/adicionar" class="button btn btn-mini btn-success">
-                            <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
-                                Ordem de Serviço
-                            </span>
-                        </a>
-                    </div>
-
-                    <div>
-                        <label id="search">
-                            Pesquisar
-                            <input type="search" id="searchInput" class="" placeholder="Id OS" aria-controls="tabela">
-                        </label>
-                    </div>
-
-                </div>
+            @if (!empty($maquinaHistorico))
+            <div class="cf-toolbar">
+                <a href="/maquinas" class="button btn btn-inverse">
+                    <span class="button__icon"><i class="bx bx-arrow-back"></i></span><span class="button__text2">Voltar</span>
+                </a>
+                <span class="cf-subtitulo">Histórico da máquina: <strong>{{ $maquinaHistorico->nomemodelo }}</strong> @if($maquinaHistorico->numeroserie) (nº série {{ $maquinaHistorico->numeroserie }}) @endif</span>
             </div>
-
-            <!-- <div class="flexxn" style="background-color:red; display: block;">
-                <a href="os/adicionar" class="button btn btn-mini btn-success" style="max-width: 165px">
+            @else
+            <div class="cf-toolbar">
+                <a href="/os/adicionar" class="button btn btn-mini btn-success">
                     <span class="button__icon"><i class='bx bx-plus-circle'></i></span><span class="button__text2">
                         Ordem de Serviço
                     </span>
                 </a>
             </div>
-            <div class="flexxn" style="background-color:red; display: block;">
-                <label id="search">
-                    Pesquisar
-                    <input type="search" id="searchInput" class="" placeholder="Id OS ou Nome Cliente" aria-controls="tabela">
-                </label>
-            </div> -->
-            <!-- ?php } ?> -->
+            @endif
+
+            @include('partials.listaFiltros', [
+                'placeholder' => empty($maquinaHistorico) ? 'Nº da OS, cliente, máquina ou nº de série' : 'Nº da OS ou cliente',
+                'filtros' => [
+                    ['nome' => 'tipo', 'rotulo' => 'Tipo', 'opcoes' => $operacoes->pluck('nome', 'id')->all()],
+                    ['nome' => 'status', 'rotulo' => 'Status', 'opcoes' => $status->pluck('nome', 'id')->all()],
+                ],
+                'periodo' => [
+                    'rotulo' => 'Período',
+                    'campo' => ['nome' => 'data_campo', 'opcoes' => $camposData, 'padrao' => 'data_avaliacao'],
+                ],
+            ])
 
             <div class="widget-box">
                 <h5></h5>
                 <div class="widget-content nopadding tab-content">
-                    <table id="tabela" class="table table-bordered ">
+                    <table id="tabela" class="table table-bordered" data-paginacao="servidor">
                         <thead>
                             <tr>
                                 <th>Id</th>
@@ -166,7 +137,7 @@
                             @endforeach
                             @else
                             <tr>
-                                <td colspan="6">Nenhum OS Cadastrado</td>
+                                <td colspan="10">{{ request()->anyFilled(['busca', 'tipo', 'status', 'de', 'ate']) ? 'Nenhuma OS encontrada com esses filtros' : 'Nenhuma OS cadastrada' }}</td>
                             </tr>
                             @endif
 
@@ -174,82 +145,11 @@
                         </tbody>
                     </table>
                 </div>
+                @include('partials.listaPaginacao', ['lista' => $getOS, 'nome' => 'ordens de serviço'])
             </div>
-            <!-- <php echo $this->pagination->create_links(); ?> -->
 
         </div>
     </div>
 </div>
-
-<script type="text/javascript">
-    $(document).ready(function() {
-        // $('#searchInput').on('input', function() {
-        //     performSearch();
-        // });
-
-        $('#searchInput').on('keydown', function(e) {
-            if (e.key === 'Enter') {
-                performSearch();
-            }
-        });
-
-        function performSearch() {
-
-            var searchTerm = $('#searchInput').val();
-
-            // Selecione o elemento `tbody` dentro do widget
-            var tableBody = $('.widget-box .widget-content.nopadding.tab-content #tabela tbody');
-
-            $.ajax({
-                type: 'POST',
-                url: '/search/os',
-                data: {
-                    search: searchTerm
-                },
-                success: function(data) {
-                    // Limpe a tabela antes de inserir novos dados
-                    tableBody.empty();
-
-                    // Declare a variável `item` fora do loop
-                    var item;
-
-                    // Crie linhas para cada item da lista de resultados
-                    $.each(data, function(index, item) {
-                        var row = '<tr>';
-                        row += '<td style="width:5%;">' + item.id + '</td>';
-                        row += '<td style="width:25%;"><a href="os/visualizar/' + item.id + '">' + item.cliente_id + '</a></td>';
-                        row += '<td style="width:12%;"><a href="os/visualizar/' + item.id + '">' + item.maquina_id + '</a></td>';
-                        row += '<td style="width:10%;"><a href="os/visualizar/' + item.id + '">' + item.status_os_id + '</a></td>';
-                        row += '<td style="width:6%;"><a href="os/visualizar/' + item.id + '">' + item.operacao_os_id + '</a></td>';
-                        row += '<td style="width:6%;"><a href="os/visualizar/' + item.id + '">' + item.data_avaliacao + '</a></td>';
-                        row += '<td style="width:7%;"><a href="os/visualizar/' + item.id + '">R$ ' + item.valor_os + '</a></td>';
-                        row += '<td style="width:8%;"><a href="os/visualizar/' + item.id + '">' + item.data_entrega + '</a></td>';
-
-                        if (item.garantia != null) {
-                            row += '<td style="width:9%;"><a href="os/visualizar/' + item.id + '">' + item.garantiaFinalData + '</a></td>';
-                        } else {
-                            row += '<td style="width:9%;"><a href="os/visualizar/' + item.id + '">sem garantia</a></td>';
-                        }
-
-                        row += '<td style="width:12%;">';
-                        row += '<a href="os/visualizar/' + item.id + '" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>';
-                        row += '<a href="os/editar/' + item.id + '" class="btn-nwe5" title="Editar"><i class="bx bx-edit bx-xs"></i></a>';
-                        row += '<a href="os/imprimirOs/' + item.id + '" class="btn-nwe3" title="Imprimir OS"><i class="bx bx-printer bx-xs"></i></a>';
-                        row += '<a href="os/entregaOs/' + item.id + '" class="btn-nwe3" title="Entrega OS"><i class="bx bx-exit bx-xs"></i></a>';
-                        row += '</td>';
-                        row += '</tr>';
-
-                        // Adicione a linha à tabela
-                        tableBody.append(row);
-                    });
-                },
-                error: function(erro) {
-                    console.error('Erro:', erro);
-                }
-            });
-
-        }
-    });
-</script>
 
 @endsection
