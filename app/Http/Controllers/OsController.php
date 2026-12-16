@@ -79,7 +79,7 @@ class OsController extends Controller
 
         foreach ($getOs as $os) {
             // Calcula o valor total dos produtos associados à OS
-            $os->valor_os = Product_os::where('os_id', $os->id)->sum('valor_unitario');
+            $os->valor_os = \App\Services\MetricasOficina::valorOs($os->id); // quantidade x valor unitário - desconto
 
             // Substitui IDs pelos nomes correspondentes
             $os->cliente_id = $os->cliente ? $os->cliente->nome : null;

@@ -116,7 +116,7 @@
                                 <td><a href="{{ '/os/visualizar/'.$r->id }}">{{ $r->status_os_id }}</a></td>
                                 <td><a href="{{ '/os/visualizar/'.$r->id }}">{{ $r->operacao_os_id }}</a></td>
                                 <td><a href="{{ '/os/visualizar/'.$r->id }}">{{ $r->data_avaliacao }}</a></td>
-                                <td><a href="{{ '/os/visualizar/'.$r->id }}">R$ {{ $r->valor_os }}</a></td>
+                                <td><a href="{{ '/os/visualizar/'.$r->id }}">R$ {{ number_format((float) $r->valor_os, 2, ',', '.') }}</a></td>
 
                                 <td><a href="{{ '/os/visualizar/'.$r->id }}">{{ $r->data_entrega }}</a></td>
                                 @if( $r->garantia != null)

@@ -111,8 +111,8 @@ class DashboardController extends Controller
             $operacaoOsId = Operation_os::select('nome')->where('id', $valor['operacao_os_id'])->first();
             $statusOsId = Status_os::select('nome')->where('id', $valor['status_os_id'])->first();
 
-            $getValorOs = Product_os::select('valor_unitario')->where('os_id', $valor['id'])->sum('valor_unitario');
-            $getOsServicos[$i]['valor_os'] = $clienteId ? $getValorOs : null;
+            // Valor da OS = quantidade x valor unitário das peças - desconto
+            $getOsServicos[$i]['valor_os'] = \App\Services\MetricasOficina::valorOs($valor['id']);
 
             $getOsServicos[$i]['cliente_id'] = $clienteId ? $clienteId->nome : null;
             $getOsServicos[$i]['maquina_id'] = $maquinaId ? $maquinaId->nomemodelo : null;
@@ -129,6 +129,12 @@ class DashboardController extends Controller
         $dashboard['maquinaNumber'] = $getMaquinaNumber;
         $dashboard['osOrcamento'] = $getOsOrcamentos;
         $dashboard['osServicos'] = $getOsServicos;
+
+        // Métricas rápidas do mês atual e situação das máquinas da loja
+        $inicioMes = Carbon::today()->startOfMonth()->format('Y-m-d');
+        $hoje = Carbon::today()->format('Y-m-d');
+        $dashboard['metricasMes'] = \App\Services\MetricasOficina::resumo($inicioMes, $hoje, 15);
+        $dashboard['maquinasLoja'] = \App\Services\MetricasOficina::maquinasLoja();
         /* $dashboard['userName'] = $userName; */
 
         //return $getOsServicos;

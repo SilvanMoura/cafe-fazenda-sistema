@@ -155,6 +155,9 @@ Route::middleware(['auth', 'verified'])->prefix('maquinas-loja')->name('storeMac
     Route::put('/historico/registro/{registroId}', [StoreMachineController::class, 'updateHistory'])->whereNumber('registroId')->name('historyUpdate');
 });
 
+// Métricas (indicadores da oficina e das máquinas da loja) - só leitura
+Route::get('/metricas', [\App\Http\Controllers\MetricasController::class, 'index'])->middleware(['auth', 'verified'])->name('metricas');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

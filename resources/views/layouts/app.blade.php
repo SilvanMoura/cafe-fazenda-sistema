@@ -153,6 +153,14 @@
                     </a>
                 </li>
 
+                <li class="{{ request()->is('metricas', 'metricas/*') ? 'active' : '' }}">
+                    <a title="Métricas" href="/metricas">
+                        <i class="bx bx-line-chart"></i>
+                        <span class="title">Métricas</span>
+                        <span class="title-tooltip">Métricas</span>
+                    </a>
+                </li>
+
                 <!-- <li class="<?php if (isset($menuArquivos)) {
                                 echo 'active';
                             } ?>">

@@ -22,12 +22,48 @@
             height: 100%;
         }
 
+        /* Rodapé no fluxo normal (não fixo): nunca fica por cima do conteúdo.
+           O main tem altura mínima para o canhoto continuar no pé da 1ª página
+           quando a OS é curta; se a OS for longa, o canhoto vai inteiro para depois do conteúdo. */
+        body {
+            display: block;
+            height: auto;
+        }
+
+        main {
+            height: auto;
+            min-height: 1080px;
+        }
+
         footer {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
             text-align: center;
+            page-break-inside: avoid;
+            padding-top: 6px;
+        }
+
+        footer p {
+            margin: 2px 0;
+        }
+
+        footer .line-basic-alt p {
+            margin: 2px 10px;
+        }
+
+        .linha-recorte {
+            border-top: 1px dashed #555555;
+            margin: 10px 0 8px 0;
+            text-align: right;
+            font-size: 10px;
+            color: #555555;
+            line-height: 12px;
+        }
+
+        .assinaturas {
+            display: -webkit-box;
+            display: flex;
+            -webkit-box-pack: justify;
+            justify-content: space-between;
+            margin-top: 28px;
         }
 
         .line-basic {
@@ -39,6 +75,9 @@
         }
 
         .line-basic-alt {
+            display: -webkit-box;
+            -webkit-box-pack: center;
+            -webkit-box-align: center;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -229,20 +268,20 @@
                 <p class="margin">Responsável pelo Checklist: Max</p>
                 <p>Garantia Até: {{$os->garantiaFinalData}} {{ $os->garantia != null ? " - $os->garantia dia(s)" : '' }}</p>
             </div>
-            <p style="margin-top:-25px;">-------------------------------------------------------------------------------------------------------------------------------------------------------recortar</p>
+            <div class="linha-recorte">&#9986; recortar</div>
 
-            <div style="margin-top:-10px;" class="line-basic-alt">
-                <p>Café da Fazenda</p>
+            <div class="line-basic-alt">
+                <p><strong>Café da Fazenda</strong></p>
             </div>
 
-            <div style="margin-top:-5px;" class="line-basic-alt">
+            <div class="line-basic-alt">
                 <p>O.S. Nº: {{$os->id}}</p>
                 <p class="margin">Operação: {{$os->operacao_os_id}}</p>
                 <p class="margin">Data/Pedido: {{$os->data}}</p>
                 <p>Garantia Até: {{$os->garantiaFinalData}} {{ $os->garantia != null ? " - $os->garantia dia(s)" : '' }}</p>
             </div>
 
-            <div style=" margin-top: 20px; display: flex; justify-content: space-between">
+            <div class="assinaturas">
                 <div>
                     <div>_____________________________________________</div>
                     <div>{{$client->nome}}</div>

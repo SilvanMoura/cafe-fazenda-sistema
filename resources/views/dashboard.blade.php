@@ -61,11 +61,10 @@
 
             <!-- New widget right -->
             <div class="new-statisc">
-                <div class="widget-box-new widbox-blak">
-                    <div>
-                        <h5 class="cardHeader">Estatísticas do Sistema</h5>
-                    </div>
-
+                <div class="widget-box-new widbox-blak mt-quadro">
+                    {{-- Três linhas no mesmo quadro: estatísticas do sistema, métricas da oficina e máquinas da loja --}}
+                    <div class="mt-grupo">
+                    <h6 class="mt-grupo-titulo">Estatísticas do Sistema</h6>
                     <div class="new-bottons">
 
                         <a href="/clientes/adicionar" class="card tip-top" title="Add Clientes e Fornecedores">
@@ -123,6 +122,110 @@
                                 <div class="cardName">Garantias</div>
                             </div>
                         </a>
+                    </div>
+                    </div>
+
+                        @php
+                            $mm = $dashboard['metricasMes'] ?? null;
+                            $ml = $dashboard['maquinasLoja'] ?? null;
+                            $brlDash = function ($v) { return 'R$ ' . number_format((float) $v, 2, ',', '.'); };
+                        @endphp
+                        {{-- Métricas da oficina: mês atual (detalhes na aba Métricas) --}}
+                        @if ($mm)
+                    <div class="mt-grupo">
+                    <h6 class="mt-grupo-titulo">Métricas da Oficina <a href="/metricas">mês atual · ver tudo</a></h6>
+                    <div class="new-bottons">
+                        <a href="/metricas" class="card" title="Faturamento do mês">
+                            <div><i class='bx bx-money iconBx3'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $brlDash($mm['faturamento']) }}</div>
+                                <div class="cardName">Faturamento do mês</div>
+                            </div>
+                        </a>
+                        <a href="/metricas" class="card" title="Ticket médio">
+                            <div><i class='bx bx-receipt iconBx'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $brlDash($mm['ticketMedio']) }}</div>
+                                <div class="cardName">Ticket médio do mês</div>
+                            </div>
+                        </a>
+                        <a href="/metricas" class="card" title="Tempo médio de reparo">
+                            <div><i class='bx bx-time-five iconBx2'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $mm['tempoMedio'] === null ? '-' : str_replace('.', ',', $mm['tempoMedio']) . ' d' }}</div>
+                                <div class="cardName">Tempo médio de reparo</div>
+                            </div>
+                        </a>
+                        <a href="/metricas" class="card" title="Orçamentos que viraram serviço">
+                            <div><i class='bx bx-check-double iconBx4'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $mm['taxaAprovacao'] === null ? '-' : $mm['taxaAprovacao'] . '%' }}</div>
+                                <div class="cardName">Viraram serviço</div>
+                            </div>
+                        </a>
+                        <a href="/metricas" class="card" title="Serviços abertos há mais de 15 dias">
+                            <div><i class='bx bx-error iconBx6'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $mm['atrasadas'] }}</div>
+                                <div class="cardName">Abertos há +15 dias</div>
+                            </div>
+                        </a>
+                        <a href="/metricas" class="card" title="Orçamentos esperando aprovação">
+                            <div><i class='bx bx-hourglass iconBx2'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $mm['orcamentosPendentes'] }}</div>
+                                <div class="cardName">Orçamentos sem aprovação{{ $mm['orcamentoMaisAntigoDias'] !== null ? ' (mais antigo: ' . $mm['orcamentoMaisAntigoDias'] . ' d)' : '' }}</div>
+                            </div>
+                        </a>
+                    </div>
+                    </div>
+                        @endif
+
+                        {{-- Máquinas da loja --}}
+                        @if ($ml)
+                    <div class="mt-grupo">
+                    <h6 class="mt-grupo-titulo">Máquinas da Loja <a href="/maquinas-loja">abrir</a></h6>
+                    <div class="new-bottons">
+                        <a href="/maquinas-loja?situacao=loja" class="card" title="Máquinas na loja">
+                            <div><i class='bx bx-store-alt iconBx3'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $ml['naLoja'] }}</div>
+                                <div class="cardName">Máquinas na loja</div>
+                            </div>
+                        </a>
+                        <a href="/maquinas-loja?situacao=rua" class="card" title="Máquinas na rua">
+                            <div><i class='bx bx-car iconBx2'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $ml['naRua'] }}</div>
+                                <div class="cardName">Máquinas na rua</div>
+                            </div>
+                        </a>
+                        <a href="/maquinas-loja?situacao=rua" class="card" title="Em locação">
+                            <div><i class='bx bx-key iconBx'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $ml['locacao'] }}</div>
+                                <div class="cardName">Em locação</div>
+                            </div>
+                        </a>
+                        <a href="/maquinas-loja?situacao=rua" class="card" title="Em evento">
+                            <div><i class='bx bx-party iconBx4'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $ml['evento'] }}</div>
+                                <div class="cardName">Em evento</div>
+                            </div>
+                        </a>
+                        <a href="/maquinas-loja?situacao=rua" class="card" title="Emprestadas">
+                            <div><i class='bx bx-transfer iconBx5'></i></div>
+                            <div>
+                                <div class="cardName2">{{ $ml['emprestimo'] }}</div>
+                                <div class="cardName">Emprestadas</div>
+                            </div>
+                        </a>
+                    </div>
+                    </div>
+                        @endif
+
+                    <div>
                         <!-- responsavel por fazer complementar a variavel "$financeiro_mes_dia->" de receita e despesa -->
                         <!-- if ($estatisticas_financeiro != null) {
                             if ($estatisticas_financeiro->total_receita != null || $estatisticas_financeiro->total_despesa != null || $estatisticas_financeiro->total_receita_pendente != null || $estatisticas_financeiro->total_despesa_pendente != null) { -->
@@ -155,6 +258,7 @@
         </div>
     </div>
     <!-- Fim new widget right -->
+
 
     <!-- Start Charts -->
     <!-- <div class="new-balance">
@@ -507,7 +611,7 @@
                                 {{ $osServicos->status_os_id }}
                             </td>
                             <td class="cli1">
-                                R$ {{ $osServicos->valor_os }}
+                                R$ {{ number_format((float) $osServicos->valor_os, 2, ',', '.') }}
                             </td>
                             <td>
                                 <!-- <a href="{{ '/os/visualizar/'. $osServicos->id }}" class="btn-nwe tip-top" title="Visualizar">

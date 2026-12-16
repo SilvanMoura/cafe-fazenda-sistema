@@ -1622,3 +1622,57 @@ body.cf-app .ml-rua { background: #fff4e0; color: #8a5a05; border-color: #f1d49a
     #content .cf-filtros-toggle { display: inline-flex; }
     #content .cf-filtros:not(.aberto) .cf-filtro-extra { display: none; }
 }
+
+/* ---------------------------------------------------------- métricas */
+#content .mt-filtros { align-items: flex-end; }
+#content .mt-filtros .mt-datas[hidden] { display: none; }
+#content .mt-periodo-texto { flex: 1 1 100%; font-size: 13px; color: var(--cf-muted); }
+#content .mt-periodo-texto strong { color: var(--cf-text-2); }
+#content .mt-sub { font-size: 12.5px; font-weight: 500; color: var(--cf-muted); margin-left: 6px; }
+#content .mt-kpis { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+#content .mt-kpis .cardName2 { font-size: 21px; }
+#content .mt-grafico { position: relative; height: 300px; margin: 0 0 16px; }
+#content .mt-tabela-mensal td, #content .mt-tabela-mensal th { white-space: nowrap; }
+#content .mt-grid { margin: 0 0 20px; }
+#content .mt-grid > .widget-box { margin: 0 !important; }
+#content .mt-grid .widget-content { padding: 16px 20px; }
+#content .mt-barra { margin: 0 0 12px; }
+#content .mt-barra:last-child { margin: 0; }
+#content .mt-barra-rotulo { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--cf-text-2); margin: 0 0 5px; }
+#content .mt-barra-rotulo span { min-width: 0; overflow-wrap: anywhere; }
+#content .mt-barra-rotulo small { color: var(--cf-muted); margin-left: 4px; }
+#content .mt-barra-rotulo strong { color: var(--cf-text); white-space: nowrap; }
+#content .mt-barra-trilho { height: 8px; border-radius: 99px; background: var(--cf-primary-50); overflow: hidden; }
+#content .mt-barra-trilho span { display: block; height: 100%; min-width: 4px; border-radius: 99px; background: var(--cf-primary); }
+#content .mt-trilho-2 span { background: var(--cf-accent); }
+#content .mt-vazio { margin: 0; color: var(--cf-muted); font-size: 13.5px; }
+#content .mt-dias { display: inline-block; min-width: 34px; padding: 2px 8px; border-radius: 99px; background: #fdecec; color: var(--cf-danger-600); font-weight: 600; text-align: center; }
+#content .mt-loja-grid { padding: 0 20px 20px; margin: 0; }
+#content .mt-subtitulo { margin: 0 0 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--cf-muted); }
+#content .mt-loja-grid .table { border: 1px solid var(--cf-border); border-radius: var(--cf-radius-sm); }
+#content .mt-nota { font-size: 12.5px; color: var(--cf-muted); line-height: 1.5; margin: 4px 0 20px; }
+/* dashboard */
+#content .mt-dash { margin: 0 0 20px; }
+#content .mt-dash-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--cf-border); }
+#content .mt-dash-head .cardHeader { border-bottom: 0; }
+#content .mt-dash-head + .new-bottons { padding-top: 16px; }
+#content .mt-dash .new-bottons + .mt-dash-head { border-top: 1px solid var(--cf-border); }
+#content .mt-dash-link { display: inline-flex; align-items: center; gap: 4px; padding: 0 20px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 767px) {
+    #content .mt-grafico { height: 230px; }
+    #content .mt-kpis .cardName2 { font-size: 18px; }
+    #content .mt-loja-grid { padding: 0 12px 12px; }
+    #content .mt-dash-link { padding: 0 14px; }
+}
+/* dashboard: estatísticas, métricas da oficina e das máquinas no mesmo quadro, em linhas com contorno */
+#content .mt-quadro { padding: 16px; }
+#content .mt-grupo { border: 1px solid var(--cf-border); border-radius: var(--cf-radius); padding: 12px 14px 14px; margin: 0 0 14px; background: var(--cf-surface); }
+#content .mt-grupo:last-of-type { margin-bottom: 0; }
+#content .mt-grupo-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 12px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--cf-text-2); }
+#content .mt-grupo-titulo a { font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+#content .mt-grupo .new-bottons { padding: 0; }
+@media (max-width: 767px) {
+    #content .mt-quadro { padding: 10px; }
+    #content .mt-grupo { padding: 10px; margin-bottom: 10px; }
+    #content .mt-grupo .new-bottons { padding: 0; }
+}
