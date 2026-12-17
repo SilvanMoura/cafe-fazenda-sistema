@@ -259,7 +259,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/cidades/adicionar",
+                    url: "/cidades/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -275,10 +275,10 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Cidade registrada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
-                            var modal = document.getElementById("create-manufacturer");
+                            var modal = document.getElementById("create-city");
                             modal.classList.add("hide", "fade");
 
                             Swal.fire({
@@ -295,7 +295,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na criação',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -316,7 +316,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/cidades/atualizar/" + dados[1]['value'],
+                    url: "/cidades/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -331,7 +331,7 @@
                                 title: 'Alteração Concluído',
                                 text: 'Cidade alterada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("edit-city");
@@ -351,7 +351,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -372,7 +372,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "DELETE",
-                    url: "http://191.252.192.67/cidades/delete/" + dados[1]['value'],
+                    url: "/cidades/delete/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -387,7 +387,7 @@
                                 title: 'Exclusão Concluída',
                                 text: 'Cidade excluida com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("delete-city");
@@ -407,7 +407,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na exclusão',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {

@@ -158,12 +158,12 @@
 
                             <div class="form-group col-md-4">
                                 <label for="operacao">Operação:</label>
-                                <input type="text" class="form-control" id="maquinas" name="maquinas" readonly value="{{ $os->operation_name }}">
+                                <input type="text" class="form-control" id="operacao" readonly value="{{ $os->operacao_os_id }}">
                             </div>
 
                             <div class="form-group col-md-4">
                                 <label for="data">Data:</label>
-                                <input readonly type="text" class="form-control" id="data" name="data" placeholder="Data" value="">
+                                <input readonly type="text" class="form-control" id="data" name="data" placeholder="Data" value="{{ $os->data }}">
                             </div>
                         </div>
 
@@ -203,8 +203,15 @@
                             </div>
 
                             <div class="form-group col-md-4">
-                                <label for="desconto">Desconto:</label>
-                                <input type="number" class="form-control" id="desconto" name="desconto" placeholder="Desconto" value="">
+                                <label for="desconto">Desconto (R$):</label>
+                                <input type="text" inputmode="decimal" autocomplete="off" class="form-control" id="desconto" name="desconto" placeholder="0,00" value="{{ (float) $os->desconto > 0 ? number_format((float) $os->desconto, 2, ',', '.') : '' }}">
+                                <span>Já vem com o desconto cadastrado na OS (pode alterar).</span>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label>Valores da OS:</label>
+                                <div>Subtotal: <strong>R$ {{ number_format((float) $subtotal, 2, ',', '.') }}</strong></div>
+                                <div>Total com desconto: <strong id="totalEntrega">R$ {{ number_format(max((float) $subtotal - (float) $os->desconto, 0), 2, ',', '.') }}</strong></div>
                             </div>
 
                         </div>
@@ -237,6 +244,16 @@
             let dataFormatada = `${String(dataAtual.getDate()).padStart(2, '0')}/${String(dataAtual.getMonth() + 1).padStart(2, '0')}/${dataAtual.getFullYear()}`;
             $("#dataHoje").text(dataFormatada);
 
+            // Atualiza o total com desconto enquanto digita
+            var subtotalOs = {{ json_encode((float) $subtotal) }};
+            $('#desconto').on('input change', function() {
+                var v = String($(this).val()).replace(/\s/g, '');
+                if (v.indexOf(',') !== -1) v = v.replace(/\./g, '').replace(',', '.');
+                var d = parseFloat(v) || 0;
+                var t = Math.max(subtotalOs - d, 0).toFixed(2).split('.');
+                $('#totalEntrega').text('R$ ' + t[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + t[1]);
+            });
+
             $('#btnPrint').on('click', function(e) {
                 e.preventDefault();
 
@@ -248,7 +265,7 @@
                     // Requisição AJAX
                     $.ajax({
                         type: "POST",
-                        url: "http://191.252.192.67/os/entrega/" + dados[1].value,
+                        url: "/os/entrega/" + dados[1].value,
                         data: dados,
                         dataType: 'json',
                         headers: {
@@ -261,8 +278,8 @@
                                     title: 'Registro Concluído',
                                     text: 'Garantia registrada com sucesso!',
                                 }).then(() => {
-                                    window.open('http://191.252.192.67/dashboard', "_blank");
-                                    window.location.href = "http://191.252.192.67/os/imprimirEntrega/" + dados[1].value;
+                                    window.open('/os', "_blank");
+                                    window.location.href = "/os/imprimirEntrega/" + dados[1].value;
                                 });
                             } else {
                                 Swal.fire({
@@ -276,7 +293,7 @@
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Erro na criação',
-                                text: xhr.responseJSON.message,
+                                text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                             });
                         }
                     });

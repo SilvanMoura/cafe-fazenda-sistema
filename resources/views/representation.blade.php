@@ -213,7 +213,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/representacoes/adicionar",
+                    url: "/representacoes/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -229,7 +229,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Representação registrada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("create-representation");
@@ -249,7 +249,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na criação',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -270,7 +270,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/representacoes/atualizar/" + dados[1]['value'],
+                    url: "/representacoes/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -285,7 +285,7 @@
                                 title: 'Alteração Concluído',
                                 text: 'Representação alterada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("edit-representation");
@@ -305,7 +305,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -326,7 +326,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "DELETE",
-                    url: "http://191.252.192.67/representacoes/delete/" + dados[1]['value'],
+                    url: "/representacoes/delete/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -341,7 +341,7 @@
                                 title: 'Exclusão Concluída',
                                 text: 'Representação excluida com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("delete-representation");
@@ -361,7 +361,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na exclusão',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {

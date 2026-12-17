@@ -127,11 +127,14 @@
                                 <td>
                                     <a href="{{ '/os/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
                                     <a href="{{ '/os/editar/'. $r->id }}" class="btn-nwe5" title="Editar"><i class="bx bx-edit bx-xs"></i></a>
-                                    @if( $r->status_os_id == 'Finalizado' || $r->status_os_id == 'Entregue' )
-                                    <a href="{{ '/os/entregaOs/'. $r->id }}" class="btn-nwe3" title="Imprimir OS"><i class="bx bx-exit bx-xs"></i></a>
+                                    @if( $r->status_os_id == 'Entregue' )
+                                    <a href="{{ '/os/imprimirEntrega/'. $r->id }}" target="_blank" class="btn-nwe3" title="Imprimir serviço (PDF)"><i class="bx bx-printer bx-xs"></i></a>
+                                    @elseif( $r->status_os_id == 'Finalizado' )
+                                    <a href="{{ '/os/entregaOs/'. $r->id }}" class="btn-nwe3" title="Registrar entrega e imprimir"><i class="bx bx-exit bx-xs"></i></a>
                                     @else
-                                    <a href="{{ '/os/imprimirOs/'. $r->id }}" class="btn-nwe3" title="Imprimir OS"><i class="bx bx-printer bx-xs"></i></a>
+                                    <a href="{{ '/os/imprimirOs/'. $r->id }}" target="_blank" class="btn-nwe3" title="Imprimir orçamento (PDF)"><i class="bx bx-printer bx-xs"></i></a>
                                     @endif
+                                    <a href="#" role="button" class="btn-nwe4 js-excluir" data-url="/os/excluir/{{ $r->id }}" data-titulo="Excluir OS" data-nome="a OS nº {{ $r->id }} ({{ $r->cliente_id }})" data-aviso="Os itens (peças e serviços) desta OS também serão apagados. Isso não pode ser desfeito." title="Excluir OS"><i class="bx bx-trash-alt bx-xs"></i></a>
                                 </td>
                             </tr>
                             @endforeach
@@ -151,5 +154,7 @@
         </div>
     </div>
 </div>
+
+@include('partials.excluir')
 
 @endsection

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Representation;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class RepresentationController extends Controller
@@ -36,8 +37,12 @@ class RepresentationController extends Controller
     public function deleteRepresentation(Request $request)
     {
         $representation = Representation::findOrFail($request->input('id'));
-        $representation->delete();
 
-        return response()->json(['message' => 'Representação excluida com sucesso'], 201);
+        $produtos = Product::where('representacao_id', $representation->id)->count();
+        if ($produtos > 0) {
+            return $this->exclusaoBloqueada("Esta representação está em {$produtos} produto(s). Troque a representação deles antes de excluir.");
+        }
+
+        return $this->excluirRegistro(fn () => $representation->delete(), 'Representação excluida com sucesso');
     }
 }

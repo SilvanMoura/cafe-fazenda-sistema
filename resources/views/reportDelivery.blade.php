@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Layout</title>
+    <title>{{ $nomeArquivo ?? 'Café da Fazenda' }}</title>
     <!-- Adicione o link para o Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <style>
@@ -136,12 +136,17 @@
         .tabela-produto td { border-color: #e2dcd4; }
         .tabela-produto tfoot td { background-color: #faf7f3; font-weight: bold; }
         footer { font-size: 12px; color: #444444; border-top: 1px solid #d9d2c9; background: #ffffff; }
+        /* Logo no canto superior esquerdo */
+        .logo-pdf { position: absolute; top: 6px; left: 3%; height: 108px; width: auto; }
     </style>
 </head>
 
 <body>
 
     <main>
+        @if(!empty($logoPdf))
+        <img src="{{ $logoPdf }}" class="logo-pdf" alt="Café da Fazenda">
+        @endif
         <div data-page-no="1">
             <div>
                 <div class="line-basic">

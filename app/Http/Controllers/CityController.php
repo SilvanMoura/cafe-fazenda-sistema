@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\City;
 use App\Models\State;
+use App\Models\Client;
 use Illuminate\Http\Request;
 
 class CityController extends Controller
@@ -49,8 +50,12 @@ class CityController extends Controller
     public function deleteCity(Request $request)
     {
         $city = City::findOrFail($request->input('id'));
-        $city->delete();
 
-        return response()->json(['message' => 'Cidade excluida com sucesso'], 201);
+        $clientes = Client::where('cidade_id', $city->id)->count();
+        if ($clientes > 0) {
+            return $this->exclusaoBloqueada("Esta cidade está em {$clientes} cliente(s). Altere a cidade desses clientes antes de excluir.");
+        }
+
+        return $this->excluirRegistro(fn () => $city->delete(), 'Cidade excluida com sucesso');
     }
 }

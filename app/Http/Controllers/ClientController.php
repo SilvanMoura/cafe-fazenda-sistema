@@ -115,7 +115,7 @@ class ClientController extends Controller
         $infoClient = Client::where('id', $id)->first();
 
         if (!$infoClient) {
-            return response()->json(['error' => 'Cliente não encontrado'], 404);
+            abort(404);
         }
 
         $osInfo = Os::where('cliente_id', $id)->get();
@@ -147,7 +147,7 @@ class ClientController extends Controller
 
     public function editClientSupplier($id)
     {
-        $infosClients = Client::select('*')->where('id', $id)->first();
+        $infosClients = Client::select('*')->where('id', $id)->firstOrFail();
         $estados = json_decode(file_get_contents(public_path('json/estados.json')))->estados;
 
         return view('editClientSupplier', ['infoClients' => $infosClients, 'estados' => $estados]);
@@ -223,5 +223,18 @@ class ClientController extends Controller
             ->get();
 
         return $infoClients;//view('clients', ['infoClients' => $infoClients]);
+    }
+
+    /** Exclui o cliente. Bloqueia se ele tiver OS, para não perder o histórico de serviços. */
+    public function deleteClient($id)
+    {
+        $cliente = Client::findOrFail($id);
+
+        $ordens = Os::where('cliente_id', $cliente->id)->count();
+        if ($ordens > 0) {
+            return $this->exclusaoBloqueada("Este cliente tem {$ordens} ordem(ns) de serviço. Exclua as OS dele antes de excluir o cliente.");
+        }
+
+        return $this->excluirRegistro(fn () => $cliente->delete(), 'Cliente excluído com sucesso');
     }
 }

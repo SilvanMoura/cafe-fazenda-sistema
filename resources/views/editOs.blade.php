@@ -585,7 +585,7 @@
                         </div>
 
                         <div>
-                            <table id="tabela" class="table table-bordered">
+                            <table id="tabela" class="table table-bordered" data-sem-datatable>
                                 <thead>
                                     <tr>
                                         <th>Produto/Serviço</th>
@@ -603,8 +603,8 @@
                                         <!-- Conteúdo da primeira linha -->
                                         <!-- <input type="hidden" id="productOS_{{$index+1}}" name="productOS_{{$index+1}}" value="{{ $product->id }}" /> -->
                                         <td id="produto_{{$index+1}}">
-                                            <select id="select_{{$index+1}}" name="select_{{$index+1}}" onchange="getServiceById(this)" class="form-control produto">
-                                                <option>Selecione</option>
+                                            <select id="select_{{$index+1}}" name="select_{{$index+1}}" class="form-control produto">
+                                                <option value="">Selecione</option>
                                                 @foreach($productsOs as $f)
                                                 <option value="{{ $f->id }}" @if($f->id == $product->produto_id) selected="true" @endif >{{ $f->nome }}</option>
                                                 @endforeach
@@ -612,20 +612,20 @@
                                         </td>
                                         <td id="rep_{{$index+1}}" name="rep_{{$index+1}}" value="{{ $product->representacao_id }}">{{ $product->representacao_nome }}</td>
                                         <td>
-                                            <input type="number" class="form-control" id="qtd_{{$index+1}}" name="qtd_{{$index+1}}" min="1" onchange="changeTotalById(this)" placeholder="Quant." value="{{ $product->quantidade }}">
+                                            <input type="number" class="form-control" id="qtd_{{$index+1}}" name="qtd_{{$index+1}}" min="1" step="1" placeholder="Quant." value="{{ $product->quantidade }}">
                                         </td>
                                         <td>
-                                            <input type="number" class="form-control" id="valUnit_{{$index+1}}" name="valUnit_{{$index+1}}" min="1" onchange="changeTotalById(this)" placeholder="Val. Unit." value="{{ $product->valor_unitario }}">
+                                            <input type="number" class="form-control" id="valUnit_{{$index+1}}" name="valUnit_{{$index+1}}" min="0" step="0.01" placeholder="Val. Unit." value="{{ $product->valor_unitario }}">
                                         </td>
-                                        <td id="total_{{$index+1}}" name="total_{{$index+1}}" class="tdLast">R$ {{ $product->quantidade * $product->valor_unitario }}</td>
-                                        <td id="delete_{{$index+1}}"><a href="#modal-excluir" role="button" data-toggle="modal" cliente="" class="btn-nwe4" title="Excluir Cliente"><i class="bx bx-trash-alt bx-xs"></i></a></td>
+                                        <td id="total_{{$index+1}}" name="total_{{$index+1}}" class="tdLast">R$ {{ number_format($product->quantidade * $product->valor_unitario, 2, ',', '.') }}</td>
+                                        <td class="cf-col-remover"><a href="#" role="button" class="btn-nwe4 js-remover-item" title="Remover este item"><i class="bx bx-trash-alt bx-xs"></i></a></td>
                                     </tr>
                                     @endforeach
                                     @else
                                     <tr id="linha_1">
                                         <td id="produto_1">
-                                            <select id="select_1" name="select_1" onchange="getServiceById(this)" class="form-control produto">
-                                                <option>Selecione</option>
+                                            <select id="select_1" name="select_1" class="form-control produto">
+                                                <option value="">Selecione</option>
                                                 @foreach($productsOs as $f)
                                                 <option value="{{ $f->id }}">{{ $f->nome }}</option>
                                                 @endforeach
@@ -633,13 +633,13 @@
                                         </td>
                                         <td id="rep_1" name="rep_1" value=""></td>
                                         <td>
-                                            <input type="number" class="form-control" id="qtd_1" name="qtd_1" min="1" onchange="changeTotalById(this)" placeholder="Quant." value="">
+                                            <input type="number" class="form-control" id="qtd_1" name="qtd_1" min="1" step="1" placeholder="Quant." value="">
                                         </td>
                                         <td>
-                                            <input type="number" class="form-control" id="valUnit_1" name="valUnit_1" min="1" onchange="changeTotalById(this)" placeholder="Val. Unit." value="">
+                                            <input type="number" class="form-control" id="valUnit_1" name="valUnit_1" min="0" step="0.01" placeholder="Val. Unit." value="">
                                         </td>
                                         <td id="total_1" name="total_1" class="tdLast"></td>
-                                        <td id="delete_1"><a href="#modal-excluir" role="button" data-toggle="modal" cliente="" class="btn-nwe4" title="Excluir Cliente"><i class="bx bx-trash-alt bx-xs"></i></a></td>
+                                        <td class="cf-col-remover"><a href="#" role="button" class="btn-nwe4 js-remover-item" title="Remover este item"><i class="bx bx-trash-alt bx-xs"></i></a></td>
                                     </tr>
                                     @endif
 
@@ -656,9 +656,7 @@
                                     </span>
                                 </button>
                             </div>
-                            <div id="totalServico">
-                                <p>Total do Serviço: <span id="totalServicoValor">R$ 0,00</span></p>
-                            </div>
+                            @include('partials.osTotais', ['descontoAtual' => $os->desconto])
                         </div>
 
                         <div class="form-group">
@@ -674,7 +672,7 @@
                                     <!-- <button id="btnCreate" type="submit" class="button btn btn-mini btn-success"><span class="button__icon"><i class='bx bx-save'></i></span> <span class="button__text2">Salvar</span></a></button> -->
                                     <button id="btnUpdate" type="submit" class="button btn btn-primary">
                                         <span class="button__icon"><i class="bx bx-sync"></i></span><span id='btnUpdateText' class="button__text2">Atualizar</span></button>
-                                    <a title="Voltar" class="button btn btn-warning" href="/dashboard"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
+                                    <a title="Voltar" class="button btn btn-warning" href="/os"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                                 </div>
                             </div>
                         </div>
@@ -689,98 +687,68 @@
     </div>
     <script src="{{ asset('js/jquery.validate.js') }}"></script>
     <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
+    <script src="{{ asset('js/os-itens.js') }}?v={{ @filemtime(public_path('js/os-itens.js')) }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
 
-            $(document).on('change', '[id^="qtd_"], [id^="valUnit_"]', function() {
-                changeTotalById(this);
-            });
-
-            function changeTotalById(selectElement) {
-                var linhaID = $(selectElement).closest('tr').attr('id');
-                var partes = linhaID.split("_");
-                var numeroDaLinha = parseInt(partes[partes.length - 1]);
-
-                var quantidade = parseFloat($('#qtd_' + numeroDaLinha).val()) || 0;
-                var valorUnitario = parseFloat($('#valUnit_' + numeroDaLinha).val()) || 0;
-                var total = quantidade * valorUnitario;
-
-                // Atualiza o valor total da linha
-                $('#total_' + numeroDaLinha).text("R$ " + total.toFixed(2));
-
-                // Atualiza o total geral sempre que um valor muda
-                updateTotalServico();
-            }
-
-            function updateTotalServico() {
-                var totalGeral = 0;
-                $('[id^="total_"]').each(function() {
-                    var valorTexto = $(this).text().replace("R$ ", "").replace(",", ".");
-                    var valor = parseFloat(valorTexto) || 0;
-                    totalGeral += valor;
-                });
-
-                $('#totalServicoValor').text("R$ " + totalGeral.toFixed(2));
-            }
-
-            updateTotalServico();
-            var contadorLinhas = $("#tabela tbody tr").length;
+            // Itens da OS, totais e desconto (public/js/os-itens.js)
+            OsItens.iniciar();
 
             if ($('#evs-sim').prop('checked')) {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#evs_qtd").val('');
                 $("#evs_obs").val('');
             }
             $('#evs-sim').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#reservatorioAgua-sim').prop('checked')) {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#reservatorioAgua_obs").val('');
             }
             $('#reservatorioAgua-sim').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#compartimentos-sim').prop('checked')) {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#compartimentos_qtd").val('');
             }
             $('#compartimentos-sim').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#tampaCompartimentos-sim').prop('checked')) {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#tampaCompartimentos_qtd").val('');
                 $("#tampaCompartimentos_obs").val('');
             }
             $('#tampaCompartimentos-sim').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#produtos-sim').prop('checked')) {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#produtos_quais").val('');
             }
             $('#produtos-sim').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             function ajustarVisibilidade() {
@@ -829,17 +797,6 @@
                 width: '100%' // evita ficar sem largura quando inicia escondido
             });
 
-            for (var i = 1; i <= contadorLinhas; i++) {
-                $('#select_' + i).select2({
-                    tags: true
-                });
-
-                if ($('delete_' + i) != 'delete_1') {
-                    var modal = document.getElementById("delete_1");
-                    modal.classList.add("hide", "fade");
-                }
-            }
-
             $('#cliente').on('select2:select', function() {
                 fazerRequisicao();
             });
@@ -857,7 +814,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/os/encontrar/" + id,
+                    url: "/os/encontrar/" + id,
                     data: {
                         'id': id
                     },
@@ -884,7 +841,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na procura',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     }
                 });
@@ -892,52 +849,52 @@
 
             $('#evs-sim').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#evs-nao').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#reservatorioAgua-sim').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#reservatorioAgua-nao').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#compartimentos-sim').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#compartimentos-nao').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#tampaCompartimentos-sim').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#tampaCompartimentos-nao').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#produtos-sim').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#produtos-nao').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#btnCreate').on('click', function(e) {
@@ -964,7 +921,7 @@
                     // Requisição AJAX
                     $.ajax({
                         type: "POST",
-                        url: "http://191.252.192.67/os/cadastrar/",
+                        url: "/os/cadastrar/",
                         data: dados,
                         dataType: 'json',
                         headers: {
@@ -977,7 +934,7 @@
                                     title: 'Cadastro Concluído',
                                     text: 'Os registrada com sucesso!',
                                 }).then(() => {
-                                    window.location.href = "http://191.252.192.67/dashboard";
+                                    window.location.href = "/os";
                                 });
                             } else {
                                 Swal.fire({
@@ -991,78 +948,11 @@
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Erro na criação',
-                                text: xhr.responseJSON.message,
+                                text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                             });
                         }
                     });
                 }
-            });
-
-            var contadorLinhas = $("#tabela tbody tr").length;
-            $("#btnAdd").on("click", function(e) {
-                // Clonar a linha original
-                e.preventDefault();
-
-                $('#select_1').prop('disabled', true).select2('destroy');
-
-                // Clonar a linha original
-                var cloneRow = $("#linha_1").clone();
-
-                // Incrementar o contador de linhas
-                contadorLinhas++;
-                cloneRow.attr('id', 'linha_' + contadorLinhas);
-                // Atualizar os IDs e classes dentro do clone
-                cloneRow.find('#produto_1').attr('id', 'produto_' + contadorLinhas).attr('name', 'produto_' + contadorLinhas);
-                cloneRow.find('#select_1').attr('id', 'select_' + contadorLinhas).attr('name', 'select_' + contadorLinhas).val('Selecione');
-                cloneRow.find('#rep_1').attr('id', 'rep_' + contadorLinhas).attr('name', 'rep_' + contadorLinhas).text('');
-                cloneRow.find('#qtd_1').attr('id', 'qtd_' + contadorLinhas).attr('name', 'qtd_' + contadorLinhas).val('');
-                cloneRow.find('#valUnit_1').attr('id', 'valUnit_' + contadorLinhas).attr('name', 'valUnit_' + contadorLinhas).val('');
-                cloneRow.find('.tdLast').attr('id', 'total_' + contadorLinhas).attr('name', 'total_' + contadorLinhas).text('');
-
-                cloneRow.find('td:last').after('<td><a href="#modal-excluir" role="button" data-toggle="modal" cliente="" style="margin-right: 1%" class="btn-nwe4" title="Excluir Cliente"><i class="bx bx-trash-alt bx-xs"></i></a></td>');
-                // Remover as classes "hide" e "fade" da linha clonada
-                cloneRow.removeClass('hide fade');
-
-                // Adicionar o clone após a última linha na tabela
-                $("#tabela tbody tr:last").after(cloneRow);
-
-                // Adicionar evento de clique ao botão de exclusão do clone
-                cloneRow.find('.btn-nwe4').on('click', function(e) {
-                    e.preventDefault();
-                    $(this).closest('tr').remove();
-                    var totalGeral = 0;
-                    $('[id^="total_"]').each(function() {
-                        var valorTexto = $(this).text().replace("R$ ", "").replace(",", ".");
-                        var valor = parseFloat(valorTexto) || 0;
-                        totalGeral += valor;
-                    });
-
-                    $('#totalServicoValor').text("R$ " + totalGeral.toFixed(2));
-                });
-
-                $('#select_' + contadorLinhas).prop('disabled', false).select2({
-                    tags: true
-                });
-
-                $('#select_1').prop('disabled', false).select2({
-                    tags: true
-                });
-            });
-
-            $("#linha_1 .btn-nwe4").on('click', function() {
-                $(this).closest('tr').remove();
-                var totalGeral = 0;
-                $('[id^="total_"]').each(function() {
-                    var valorTexto = $(this).text().replace("R$ ", "").replace(",", ".");
-                    var valor = parseFloat(valorTexto) || 0;
-                    totalGeral += valor;
-                });
-
-                $('#totalServicoValor').text("R$ " + totalGeral.toFixed(2));
-            });
-
-            $("#linha_2 .btn-nwe4").on('click', function() {
-                $(this).closest('tr').remove();
             });
 
             let dataAtual = new Date();
@@ -1074,61 +964,6 @@
 
 
         })
-
-        function changeTotalById(selectElement) {
-            var linhaID = $(selectElement).closest('tr').attr('id');
-            var partes = linhaID.split("_");
-
-            // Pegue a última parte e converta para número inteiro
-            var numeroDaLinha = parseInt(partes[partes.length - 1]);
-
-            var quantidade = parseFloat($('#qtd_' + numeroDaLinha).val()) || 0;
-            var valorUnitario = parseFloat($('#valUnit_' + numeroDaLinha).val()) || 0;
-
-            parseFloat($('#total_' + numeroDaLinha).text('R$ ' + quantidade * valorUnitario));
-        }
-
-        function getServiceById(selectElement) {
-            var linhaID = $(selectElement).closest('tr').attr('id');
-            var partes = linhaID.split("_");
-
-            // Pegue a última parte e converta para número inteiro
-            var numeroDaLinha = parseInt(partes[partes.length - 1]);
-            var id = $('#select_' + numeroDaLinha).val();
-
-            $.ajax({
-                type: "POST",
-                url: "http://191.252.192.67/os/produtos/",
-                data: {
-                    'id': id
-                },
-                dataType: 'json',
-                success: function(data) {
-                    if (data.message === "Produto encontrado com sucesso") {
-                        $('#rep_' + numeroDaLinha).text(data.product[0].nome_representacao);
-                        $('#qtd_' + numeroDaLinha).val(1);
-                        $('#valUnit_' + numeroDaLinha).val(data.product[0].valor);
-
-                        var quantidade = parseFloat($('#qtd_' + numeroDaLinha).val()) || 0;
-                        var valorUnitario = parseFloat($('#valUnit_' + numeroDaLinha).val()) || 0;
-                        $('#total_' + numeroDaLinha).text('R$' + quantidade * valorUnitario);
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Erro na procura',
-                            text: data.message,
-                        });
-                    }
-                },
-                error: function(xhr, status, error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Erro na procura',
-                        text: xhr.responseJSON.message,
-                    });
-                }
-            });
-        }
 
         $('#btnUpdate').on('click', function(e) {
             e.preventDefault();
@@ -1143,7 +978,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/os/atualizar/" + dados[1]['value'],
+                    url: "/os/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -1156,7 +991,7 @@
                                 title: 'Alteração Concluída',
                                 text: 'Os alterada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.href = "/os";
                             });
                         } else {
                             Swal.fire({
@@ -1170,7 +1005,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                         $('#btnUpdate').prop('disabled', false);
                         $('#btnUpdateText').text('Atualizar');

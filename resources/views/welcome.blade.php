@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Laravel</title>
+    <title>Café da Fazenda</title>
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-cafe-fazenda-icone.png') }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -730,7 +731,7 @@
         @endif
 
         <div class="logo-container">
-            <img src="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" alt="Logo do café da fazenda">
+            <img src="{{ asset('images/logo-cafe-fazenda.png') }}" alt="Logo do café da fazenda">
         </div>
 
 

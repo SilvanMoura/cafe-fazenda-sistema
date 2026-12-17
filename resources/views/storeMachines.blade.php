@@ -83,6 +83,11 @@
                                 data-serie="{{ $m->numero_serie }}"
                                 data-fabricante="{{ $m->fabricante_id }}"
                                 data-observacoes="{{ $m->observacoes }}"><i class="bx bx-edit bx-xs"></i></a>
+                            <a href="#" role="button" class="btn-nwe4 js-excluir" title="Excluir máquina"
+                                data-url="/maquinas-loja/excluir/{{ $m->id }}"
+                                data-titulo="Excluir máquina da loja"
+                                data-nome="a máquina {{ $m->nome }} (nº série {{ $m->numero_serie }})"
+                                data-aviso="Todo o histórico desta máquina (saídas, retornos e manutenções) também será apagado. Isso não pode ser desfeito."><i class="bx bx-trash-alt bx-xs"></i></a>
                         </td>
                     </tr>
                     @empty
@@ -196,5 +201,7 @@
         });
     });
 </script>
+
+@include('partials.excluir')
 
 @endsection

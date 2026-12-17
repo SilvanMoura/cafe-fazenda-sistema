@@ -210,7 +210,7 @@
                 var dados = $("#formSenha").serializeArray();
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/conta/atualizar/" + id,
+                    url: "/conta/atualizar/" + id,
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -223,7 +223,7 @@
                                 title: 'Alteração Concluída',
                                 text: 'Senha atualizada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.href = "/dashboard";
                             });
                         } else {
                             Swal.fire({
@@ -237,7 +237,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {

@@ -87,7 +87,7 @@
         }
     </style>
     <link href="{{ asset('font-awesome/css/font-awesome.css') }}" rel="stylesheet" />
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" />
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-cafe-fazenda-icone.png') }}" />
     <script src="{{ asset('js/jquery-1.12.4.min.js') }}"></script>
 </head>
 
@@ -138,7 +138,7 @@
                                 <div class="content">
                                     <div id="newlog">
                                         <div>
-                                            <img style="width: 100px; height: 100px;" src="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" alt="Logo do café da fazenda">
+                                            <img style="width: 100px; height: 120px; object-fit: contain;" src="{{ asset('images/logo-cafe-fazenda.png') }}" alt="Logo do café da fazenda">
                                         </div>
                                     </div>
                                     <div id="mcell">Versão: 1.0</div>
@@ -206,7 +206,7 @@
                                 
                                 $.ajax({
                                     type: "POST",
-                                    url: "http://191.252.192.67/login",
+                                    url: "/login",
                                     data: dados,
                                     dataType: 'json',
                                     headers: {
@@ -214,7 +214,7 @@
                                     },
                                     success: function(data) {
                                         if (data.success === true) {
-                                            window.location.href = "http://191.252.192.67/dashboard";
+                                            window.location.href = "/dashboard";
                                         } else {
                                             $('#btn-acessar').removeClass('disabled');
                                             $('#progress-acessar').addClass('hide');

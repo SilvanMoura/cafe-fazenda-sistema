@@ -59,7 +59,8 @@
                             <input type="hidden" id="fileExploded-{{$r->id}}" class="fileExploded" name="fileExploded" value="{{$r->anexo}}" />
                             <td>
                                 <a href="#modal-edit" role="button" data-toggle="modal" data-explodedId="{{ $r->id }}" data-explodedName="{{ $r->nome }}" data-exploded="{{ $r->fabricante_id }}" data-fileName="{{ $r->anexo }}" class="btn-nwe3 open-edit-exploded" title="Editar Máquina"><i class="bx bx-edit bx-xs"></i></a>
-                                <a href="#modal-open" role="button" data-toggle="modal" data-fileNameAnexo="{{ $r->anexo }}" class="" title="Abrir anexo"><i class="bx bx-search-alt bx-xs open-file"></i></a>
+                                <a href="/explodida/abrir-pdf/{{ $r->anexo }}" target="_blank" role="button" class="btn-nwe" title="Abrir anexo"><i class="bx bx-search-alt bx-xs"></i></a>
+                                <a href="#" role="button" class="btn-nwe4 js-excluir" data-url="/explodida/excluir/{{ $r->id }}" data-titulo="Excluir manual" data-nome="o manual {{ $r->nome }}" data-aviso="O arquivo anexado também será apagado." title="Excluir manual"><i class="bx bx-trash-alt bx-xs"></i></a>
                             </td>
                         </tr>
                         @endforeach
@@ -247,7 +248,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/explodida/adicionar",
+                    url: "/explodida/adicionar",
                     data: formData,
                     processData: false,
                     contentType: false,
@@ -264,7 +265,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Manual cadastrado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("create-exploded");
@@ -284,7 +285,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro no cadastro',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     }
                 });
@@ -308,7 +309,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/explodida/atualizar/" + explodedId,
+                    url: "/explodida/atualizar/" + explodedId,
                     data: formData,
                     processData: false,
                     contentType: false,
@@ -325,7 +326,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Manual alterado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("edit-exploded");
@@ -345,7 +346,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     }
                 });
@@ -359,9 +360,11 @@
             var id = $(this).closest('tr').find('#idExploded').text();
             var fileName = $('#fileExploded-'+id).val();
             
-            window.open("http://191.252.192.67/explodida/abrir-pdf/" + fileName, '_blank');
+            window.open("/explodida/abrir-pdf/" + fileName, '_blank');
         });
     });
 </script>
+
+@include('partials.excluir')
 
 @endsection

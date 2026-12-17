@@ -6,7 +6,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1d1815" />
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-cafe-fazenda-icone.png') }}" />
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/bootstrap-responsive.min.css') }}" />
     <link href="{{ asset('font-awesome/css/font-awesome.css') }}" rel="stylesheet" />
@@ -17,6 +18,77 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
     <script type="text/javascript" src="{{ asset('js/jquery-1.12.4.min.js') }}"></script>
+    <script type="text/javascript">
+        // Envia o token de segurança (CSRF) em todas as requisições AJAX das telas.
+        // Sem ele, várias ações (POST/PUT/DELETE) eram recusadas pelo Laravel (erro 419).
+        $.ajaxSetup({
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
+        });
+
+        // Fecha todas as janelas (modais) abertas. Usado antes de qualquer mensagem de erro.
+        window.fecharModais = function() {
+            $('.modal').addClass('hide fade');
+            $('.modal-backdrop').remove();
+        };
+
+        // Mensagens de erro em português para as respostas padrão do Laravel.
+        function mensagemErroPadrao(xhr) {
+            var padrao = {
+                0: 'Sem conexão com o servidor. Verifique a internet e tente de novo.',
+                401: 'Sua sessão terminou. Entre no sistema de novo.',
+                403: 'Você não tem permissão para fazer isso.',
+                404: 'Registro não encontrado. Ele pode ter sido excluído.',
+                405: 'Ação não permitida.',
+                419: 'Sua sessão expirou. Recarregue a página (F5) e tente de novo.',
+                422: 'Confira os campos preenchidos.',
+                429: 'Muitas tentativas seguidas. Aguarde um pouco e tente de novo.',
+                500: 'Erro no servidor ao salvar. Tente de novo; se continuar, avise o suporte.',
+                503: 'Sistema em manutenção. Tente de novo em alguns minutos.'
+            };
+            var json = xhr.responseJSON;
+            var msgLaravel = json && json.message;
+            var genericas = ['CSRF token mismatch.', 'Unauthenticated.', 'Server Error', 'Not Found', 'This action is unauthorized.', 'Too Many Attempts.', 'Service Unavailable', ''];
+            if (msgLaravel && genericas.indexOf(msgLaravel) === -1 && !/^SQLSTATE|No query results/.test(msgLaravel)) {
+                return msgLaravel;
+            }
+            return padrao[xhr.status] || ('Erro ' + xhr.status + '. Tente de novo.');
+        }
+
+        // Em todo erro de AJAX: fecha as janelas abertas e troca a mensagem técnica por uma em português,
+        // antes de a tela mostrar o aviso de erro.
+        $.ajaxPrefilter(function(options) {
+            var originais = options.error ? [].concat(options.error) : [];
+            options.error = function(xhr) {
+                window.fecharModais();
+                var msg = mensagemErroPadrao(xhr);
+                xhr.responseJSON = $.extend({}, xhr.responseJSON || {}, { message: msg });
+                var args = arguments, ctx = this;
+                $.each(originais, function(_, fn) { if (typeof fn === 'function') fn.apply(ctx, args); });
+            };
+        });
+
+        // Qualquer aviso de erro (SweetAlert2) fecha as janelas abertas antes de aparecer.
+        $(function() {
+            if (window.Swal && Swal.fire && !Swal.__fechaModais) {
+                var fireOriginal = Swal.fire;
+                Swal.fire = function(opcoes) {
+                    var icone = (opcoes && typeof opcoes === 'object') ? opcoes.icon : arguments[2];
+                    if (icone === 'error' || icone === 'warning') {
+                        window.fecharModais();
+                    }
+                    return fireOriginal.apply(this, arguments);
+                };
+                Swal.__fechaModais = true;
+            }
+        });
+
+        // Botões "Cancelar" e "×" das janelas (modais): sempre fecham a janela.
+        // As janelas abrem tirando as classes "hide fade"; aqui elas voltam.
+        $(document).on('click', '.modal [data-dismiss="modal"], .modal .close', function(e) {
+            e.preventDefault();
+            $(this).closest('.modal').addClass('hide fade');
+        });
+    </script>
     <script type="text/javascript" src="{{ asset('js/shortcut.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/funcoesGlobal.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/datatables.min.js') }}"></script>
@@ -66,7 +138,7 @@
         </a>
         <div class="cf-brand-wrap">
         <a href="/dashboard" class="cf-brand" title="Início">
-            <img src="{{ asset('images/cafe-fazenda-logo-sistema.png') }}" alt="Logo Café da Fazenda">
+            <img src="{{ asset('images/logo-cafe-fazenda.png') }}" alt="Logo Café da Fazenda">
             <span>
                 <strong>Café da Fazenda</strong>
                 <small>Assistência técnica</small>
@@ -319,7 +391,7 @@
     $(document).ready(function() {
         var dataTableEnabled = '1';
         // Listagens com busca/paginação padrão do sistema (data-paginacao="servidor") não usam o DataTable.
-        if (dataTableEnabled == '1' && $('#tabela').length && !$('#tabela').is('[data-paginacao="servidor"]')) {
+        if (dataTableEnabled == '1' && $('#tabela').length && !$('#tabela').is('[data-paginacao="servidor"], [data-sem-datatable]')) {
             $('#tabela').dataTable({
                 "ordering": false,
                 "language": {

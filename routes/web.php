@@ -51,7 +51,7 @@ Route::get('/os', [OsController::class, 'getInfoOs'])->middleware(['auth', 'veri
 Route::get('/os/adicionar', [OsController::class, 'createOs'])->middleware(['auth', 'verified'])->name('os');
 Route::get('/os/editar/{id}', [OsController::class, 'editOs'])->middleware(['auth', 'verified'])->name('os');
 Route::get('os/visualizar/{id}', [OsController::class, 'viewOs'])->middleware(['auth', 'verified'])->name('os');
-Route::get('/historico/{id}', [OSController::class, 'historyMachines'])->middleware(['auth', 'verified'])->name('os');
+Route::get('/historico/{id}', [OsController::class, 'historyMachines'])->middleware(['auth', 'verified'])->name('os');
 
 Route::get('/maquinas', [MachineController::class, 'getInfoMachines'])->middleware(['auth', 'verified'])->name('machines');
 Route::get('/maquinas-adicionar', [MachineController::class, 'createMachines'])->middleware(['auth', 'verified'])->name('machines');
@@ -66,13 +66,13 @@ Route::get('/maquinas-explodidas', [ExplodedMachineController::class, 'getInfoEx
 
 Route::get('explodida/abrir-pdf/{id}', [ExplodedMachineController::class, 'openExplodedMachine'])->middleware(['auth', 'verified'])->name('explodedMachine');
 
-Route::get('/os/imprimirEntrega/{id}', [OsController::class, 'entregaPDF']);
+Route::get('/os/imprimirEntrega/{id}', [OsController::class, 'entregaPDF'])->middleware(['auth', 'verified']);
 
-Route::get('/os/imprimirOs/{id}', [OsController::class, 'osPDF']);
+Route::get('/os/imprimirOs/{id}', [OsController::class, 'osPDF'])->middleware(['auth', 'verified']);
 
-Route::get('/os/entregaOs/{id}', [OsController::class, 'deliveryOs']);
+Route::get('/os/entregaOs/{id}', [OsController::class, 'deliveryOs'])->middleware(['auth', 'verified']);
 
-Route::get('/garantias', [GuaranteesController::class, 'guarantees']);
+Route::get('/garantias', [GuaranteesController::class, 'guarantees'])->middleware(['auth', 'verified']);
 
 Route::get('usuarios', [UsersController::class, 'getUsers'])->middleware(['auth', 'verified'])->name('users');
 
@@ -90,13 +90,13 @@ Route::post('/cidades/adicionar', [CityController::class, 'createCity'])->middle
 
 Route::post('/explodida/adicionar', [ExplodedMachineController::class, 'createExplodedMachine'])->middleware(['auth', 'verified'])->name('explodedMachine');
 
-Route::post('/os/encontrar/{id}', [OsController::class, 'getClient'])->name('osClient');
+Route::post('/os/encontrar/{id}', [OsController::class, 'getClient'])->middleware(['auth', 'verified'])->name('osClient');
 
 Route::get('/os/cadastrar/', [OsController::class, 'registerOs'])->middleware(['auth', 'verified'])->name('os');
 
-Route::get('/os/produtos', [OsController::class, 'productsOs'])->name('os');
+Route::get('/os/produtos', [OsController::class, 'productsOs'])->middleware(['auth', 'verified'])->name('os');
 
-Route::post('/os/entrega/{id}', [OsController::class, 'guaranteeOs']);
+Route::post('/os/entrega/{id}', [OsController::class, 'guaranteeOs'])->middleware(['auth', 'verified']);
 
 Route::post('/usuarios/adicionar', [UsersController::class, 'createUser'])->middleware(['auth', 'verified'])->name('createUser');
 
@@ -134,12 +134,17 @@ Route::delete('/cidades/delete/{id}', [CityController::class, 'deleteCity'])->mi
 
 Route::delete('/usuarios/delete/{id}', [UsersController::class, 'deleteUsers'])->middleware(['auth', 'verified'])->name('deleteUsers');
 
+// Botões de excluir que faltavam
+Route::delete('/clientes/excluir/{id}', [ClientController::class, 'deleteClient'])->whereNumber('id')->middleware(['auth', 'verified'])->name('clients.delete');
+Route::delete('/os/excluir/{id}', [OsController::class, 'deleteOs'])->whereNumber('id')->middleware(['auth', 'verified'])->name('os.delete');
+Route::delete('/explodida/excluir/{id}', [ExplodedMachineController::class, 'deleteExplodedMachine'])->whereNumber('id')->middleware(['auth', 'verified'])->name('explodedMachine.delete');
 
 
-Route::post('/search/clientes', [ClientController::class, 'clientSearch'])->name('clientSearch');
-Route::post('/search/produtos', [ProductController::class, 'productSearch'])->name('productSearch');
-Route::post('/search/maquinas', [MachineController::class, 'machineSearch'])->name('machineSearch');
-Route::post('/search/os', [OsController::class, 'osSearch'])->name('osSearch');
+
+Route::post('/search/clientes', [ClientController::class, 'clientSearch'])->middleware(['auth', 'verified'])->name('clientSearch');
+Route::post('/search/produtos', [ProductController::class, 'productSearch'])->middleware(['auth', 'verified'])->name('productSearch');
+Route::post('/search/maquinas', [MachineController::class, 'machineSearch'])->middleware(['auth', 'verified'])->name('machineSearch');
+Route::post('/search/os', [OsController::class, 'osSearch'])->middleware(['auth', 'verified'])->name('osSearch');
 
 
 
@@ -153,6 +158,8 @@ Route::middleware(['auth', 'verified'])->prefix('maquinas-loja')->name('storeMac
     Route::post('/historico/{id}/retorno', [StoreMachineController::class, 'registerReturn'])->whereNumber('id')->name('return');
     Route::post('/historico/{id}/manutencao', [StoreMachineController::class, 'registerMaintenance'])->whereNumber('id')->name('maintenance');
     Route::put('/historico/registro/{registroId}', [StoreMachineController::class, 'updateHistory'])->whereNumber('registroId')->name('historyUpdate');
+    Route::delete('/excluir/{id}', [StoreMachineController::class, 'destroy'])->whereNumber('id')->name('destroy');
+    Route::delete('/historico/registro/{registroId}', [StoreMachineController::class, 'destroyHistory'])->whereNumber('registroId')->name('historyDestroy');
 });
 
 // Métricas (indicadores da oficina e das máquinas da loja) - só leitura

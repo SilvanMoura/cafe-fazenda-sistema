@@ -213,7 +213,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/fabricantes/adicionar",
+                    url: "/fabricantes/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -229,7 +229,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Fabricante registrado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("create-manufacturer");
@@ -249,7 +249,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na criação',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -270,7 +270,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/fabricantes/atualizar/" + dados[1]['value'],
+                    url: "/fabricantes/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -285,7 +285,7 @@
                                 title: 'Alteração Concluído',
                                 text: 'Fabricante alterado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("edit-manufacturer");
@@ -305,7 +305,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -326,7 +326,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "DELETE",
-                    url: "http://191.252.192.67/fabricantes/delete/" + dados[1]['value'],
+                    url: "/fabricantes/delete/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -341,7 +341,7 @@
                                 title: 'Exclusão Concluída',
                                 text: 'Fabricante excluida com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("delete-manufacturer");
@@ -361,7 +361,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na exclusão',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {

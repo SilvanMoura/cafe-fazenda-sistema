@@ -14,6 +14,7 @@ use App\Models\Representation;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use SnappyPDF;
 use Illuminate\Http\Response;
@@ -145,65 +146,54 @@ class OsController extends Controller
         $dataFormatada = Carbon::createFromFormat('d/m/Y', $request->input('data'))->format('Y/m/d');
         $avaliacao = Carbon::createFromFormat('d/m/Y', $request->input('dataAvaliacao'))->format('Y/m/d');
 
-        $os = Os::create([
-            'cliente_id' => $request->input('cliente'),
-            'maquina_id' => $request->input('maquina'),
-            'operacao_os_id' => '1',
-            'status_os_id' => '3',
-            'data' => $dataFormatada . ' ' . $request->input('hora'),
-            'obs' => $request->input('obs'),
-            'descricao_cliente' => $request->input('descricao_cliente'),
-            'bebidas_extraidas' => $request->input('bebidas'),
-            'cabo' => $request->input('cabo'),
-            'chave' => $request->input('chave'),
-            'reservatorio' => $request->input('reservatorioAgua'),
-            'reservatorio_obs' => $request->input('reservatorioAgua_obs'),
-            'compartimento' => $request->input('compartimentos'),
-            'compartimento_qtd' => $request->input('compartimentos_qtd'),
-            'locada' => $request->input('locada'),
-            'adaptador' => $request->input('adaptador'),
-            'validador' => $request->input('validador'),
-            'bomba' => $request->input('bomba'),
-            'bandeja' => $request->input('bandeja'),
-            'tampa' => $request->input('tampaReservatorioAgua'),
-            'produtos' => $request->input('produtos'),
-            'protutos_quais' => $request->input('produtos_quais'),
-            'cofre' => $request->input('cofre'),
-            'cofre_chave' => $request->input('chaveCofre'),
-            'mangueira' => $request->input('mangueira'),
-            'tampa_compartimento' => $request->input('tampaCompartimentos'),
-            'tampa_compartimento_qtd' => $request->input('tampaCompartimentos_qtd'),
-            'tampa_compartimento_obs' => $request->input('tampaCompartimentos_obs'),
-            'evs' => $request->input('evs'),
-            'evs_qtd' => $request->input('evs_qtd'),
-            'evs_obs' => $request->input('evs_obs'),
-            'checklist' => $request->input('checklist'),
-            'avaliacao' => $request->input('avaliacao'),
-            'data_avaliacao' => $avaliacao
-        ]);
+        $os = DB::transaction(function () use ($request, $dataFormatada, $avaliacao) {
+            $os = Os::create([
+                'cliente_id' => $request->input('cliente'),
+                'maquina_id' => $request->input('maquina'),
+                'operacao_os_id' => '1',
+                'status_os_id' => '3',
+                'data' => $dataFormatada . ' ' . $request->input('hora'),
+                'obs' => $request->input('obs'),
+                'descricao_cliente' => $request->input('descricao_cliente'),
+                'bebidas_extraidas' => $request->input('bebidas'),
+                'cabo' => $request->input('cabo'),
+                'chave' => $request->input('chave'),
+                'reservatorio' => $request->input('reservatorioAgua'),
+                'reservatorio_obs' => $request->input('reservatorioAgua_obs'),
+                'compartimento' => $request->input('compartimentos'),
+                'compartimento_qtd' => $request->input('compartimentos_qtd'),
+                'locada' => $request->input('locada'),
+                'adaptador' => $request->input('adaptador'),
+                'validador' => $request->input('validador'),
+                'bomba' => $request->input('bomba'),
+                'bandeja' => $request->input('bandeja'),
+                'tampa' => $request->input('tampaReservatorioAgua'),
+                'produtos' => $request->input('produtos'),
+                'produtos_quais' => $request->input('produtos_quais'),
+                'cofre' => $request->input('cofre'),
+                'cofre_chave' => $request->input('chaveCofre'),
+                'mangueira' => $request->input('mangueira'),
+                'tampa_compartimento' => $request->input('tampaCompartimentos'),
+                'tampa_compartimento_qtd' => $request->input('tampaCompartimentos_qtd'),
+                'tampa_compartimento_obs' => $request->input('tampaCompartimentos_obs'),
+                'evs' => $request->input('evs'),
+                'evs_qtd' => $request->input('evs_qtd'),
+                'evs_obs' => $request->input('evs_obs'),
+                'checklist' => $request->input('checklist'),
+                'avaliacao' => $request->input('avaliacao'),
+                'data_avaliacao' => $avaliacao,
+                'desconto' => $this->numeroDaTela($request->input('desconto')) ?? 0,
+            ]);
 
-        $data = $request->all();
-
-        $products = [];
-        $number = 1;
-
-        foreach ($data as $key => $value) {
-            if (isset($data["select_$number"]) && !empty($data["select_$number"])) {
-
-                $product = Product_Os::create([
-                    'produto_id' => $data["select_$number"],
-                    'os_id' => $os->id,
-                    'valor_unitario' => $data["valUnit_$number"],
-                    'quantidade' => $data["qtd_$number"],
-                ]);
-
-                $products[] = $product;
-                $number++;
-            } else {
-                break;
+            // Itens (peças/serviços). Lê todas as linhas, mesmo que alguma do meio tenha sido removida.
+            foreach ($this->itensDaTela($request) as $item) {
+                Product_os::create($item + ['os_id' => $os->id]);
             }
-        }
-        return response()->json(['message' => 'Os registrada com sucesso'], 201);
+
+            return $os;
+        });
+
+        return response()->json(['message' => 'Os registrada com sucesso', 'id' => $os->id], 201);
     }
 
     public function productsOs(Request $request)
@@ -211,7 +201,7 @@ class OsController extends Controller
         $infoProduct = Product::select('*')->where('id', $request->input('id'))->get();
         foreach ($infoProduct as $chave => $valor) {
             $representation = Representation::select('nome')->where('id', $valor['representacao_id'])->first();
-            $infoProduct[$chave]['nome_representacao'] = $representation->nome;
+            $infoProduct[$chave]['nome_representacao'] = $representation->nome ?? '';
         }
         return response()->json(['message' => 'Produto encontrado com sucesso', 'product' => $infoProduct], 201);;
     }
@@ -221,7 +211,7 @@ class OsController extends Controller
         $clients = Client::select('id', 'nome')->orderBy('nome', 'asc')->get();
         $machines = Machine::orderByDesc('id')->get();
 
-        $os = Os::select('*')->where('id', $id)->first();
+        $os = Os::select('*')->where('id', $id)->firstOrFail();
 
         $clientById = Client::select('*')->where('id', $os->cliente_id)->first();
         $machineById = Machine::select('*')->where('id', $os->maquina_id)->first();
@@ -321,50 +311,18 @@ class OsController extends Controller
         $os->checklist = $request->input('checklist');
         $os->avaliacao = $request->input('avaliacao');
         $os->data_avaliacao = $avaliacao;
-
-        $os->save();
-
-        $data = $request->all();
-
-        // Passo 1: Obter os registros existentes no banco de dados para a OS atual
-        $existingProducts = Product_Os::where('os_id', $id)->get()->keyBy('id');
-
-        $products = [];
-        $number = 1;
-
-        foreach ($data as $key => $value) {
-            // Passo 2: Comparar os registros existentes com os dados recebidos do formulário
-            if (isset($data["select_$number"]) && !empty($data["select_$number"])) {
-
-                $productData = [
-                    'produto_id' => $data["select_$number"],
-                    'os_id' => $id,
-                    'valor_unitario' => $data["valUnit_$number"],
-                    'quantidade' => $data["qtd_$number"],
-                ];
-
-                // Verificar se o índice está presente no array $data antes de usá-lo
-                $productOSKey = "productOS_$number";
-                if (isset($data[$productOSKey]) && isset($existingProducts[$data[$productOSKey]])) {
-                    // Passo 3: Atualizar ou criar os registros que estão presentes nos dados do formulário
-                    $existingProducts[$data[$productOSKey]]->update($productData);
-                    $products[] = $existingProducts[$data[$productOSKey]];
-                } else {
-                    // Criar novo registro
-                    $product = Product_Os::create($productData);
-                    $products[] = $product;
-                }
-
-                $number++;
-            } else {
-                break;
-            }
+        if ($request->has('desconto')) {
+            $os->desconto = $this->numeroDaTela($request->input('desconto')) ?? 0;
         }
 
-        // Passo 4: Excluir os registros do banco que não estão presentes nos dados do formulário
-        $existingProducts->each(function ($product) use ($products) {
-            if (!in_array($product, $products)) {
-                $product->delete();
+        DB::transaction(function () use ($os, $request) {
+            $os->save();
+
+            // Itens: troca os itens antigos pelos que estão na tela agora
+            // (lê todas as linhas, mesmo que alguma do meio tenha sido removida).
+            Product_os::where('os_id', $os->id)->delete();
+            foreach ($this->itensDaTela($request) as $item) {
+                Product_os::create($item + ['os_id' => $os->id]);
             }
         });
 
@@ -374,7 +332,7 @@ class OsController extends Controller
 
     public function viewOs($id)
     {
-        $os = Os::select('*')->where('id', $id)->first();
+        $os = Os::select('*')->where('id', $id)->firstOrFail();
         foreach ($os as $chave => $valor) {
             $machine_name = Machine::select('nomemodelo')->where('id', $os->maquina_id)->first();
             $operation_name = Operation_os::select('nome')->where('id', $os->operacao_os_id)->first();
@@ -435,7 +393,7 @@ class OsController extends Controller
     public function entregaPDF($idOs)
     {
 
-        $os = Os::select('*')->where('id', $idOs)->first();
+        $os = Os::select('*')->where('id', $idOs)->firstOrFail();
         foreach ($os as $chave => $valor) {
             $operation_name = Operation_os::select('nome')->where('id', $os->operacao_os_id)->first();
             $status_name = Status_os::select('nome')->where('id', $os->status_os_id)->first();
@@ -509,18 +467,19 @@ class OsController extends Controller
             'products' => $productsByIdOs,
             'total' => $total,
         ];
+        // Nome do arquivo: "OS <cliente> <data de hoje>.pdf" e logo no canto superior esquerdo
+        $nomeArquivo = $this->nomeArquivoPdf('OS', $client->nome ?? '');
+        $data['nomeArquivo'] = $nomeArquivo;
+        $data['logoPdf'] = $this->logoPdf();
+
         $pdf = SnappyPDF::loadView('reportDelivery', $data);
 
-        // Configurar o tipo de resposta para PDF
-        $response = new Response($pdf->output());
-        $response->header('Content-Type', 'application/pdf');
-
-        return $response;
+        return $this->respostaPdf($pdf->output(), $nomeArquivo);
     }
 
     public function osPDF($idOs)
     {
-        $os = Os::select('*')->where('id', $idOs)->first();
+        $os = Os::select('*')->where('id', $idOs)->firstOrFail();
         foreach ($os as $chave => $valor) {
             $operation_name = Operation_os::select('nome')->where('id', $os->operacao_os_id)->first();
             $status_name = Status_os::select('nome')->where('id', $os->status_os_id)->first();
@@ -595,18 +554,19 @@ class OsController extends Controller
             'total' => $total,
         ];
 
+        // Nome do arquivo: "ORÇ <cliente> <data de hoje>.pdf" e logo no canto superior esquerdo
+        $nomeArquivo = $this->nomeArquivoPdf('ORÇ', $client->nome ?? '');
+        $data['nomeArquivo'] = $nomeArquivo;
+        $data['logoPdf'] = $this->logoPdf();
+
         $pdf = SnappyPDF::loadView('reportOs', $data);
 
-        // Configurar o tipo de resposta para PDF
-        $response = new Response($pdf->output());
-        $response->header('Content-Type', 'application/pdf');
-
-        return $response;
+        return $this->respostaPdf($pdf->output(), $nomeArquivo);
     }
 
     public function deliveryOs($id)
     {
-        $os = Os::select('*')->where('id', $id)->first();
+        $os = Os::select('*')->where('id', $id)->firstOrFail();
         foreach ($os as $chave => $valor) {
             $operation_name = Operation_os::select('nome')->where('id', $os->operacao_os_id)->first();
             $status_name = Status_os::select('nome')->where('id', $os->status_os_id)->first();
@@ -638,9 +598,13 @@ class OsController extends Controller
 
         $client = Client::select('*')->where('id', $os->cliente_id)->first();
 
+        $subtotal = Product_os::where('os_id', $os->id)->get()
+            ->sum(fn ($p) => $p->quantidade * $p->valor_unitario);
+
         return view('deliveryOs', [
             'os' => $os,
-            'client' => $client
+            'client' => $client,
+            'subtotal' => $subtotal,
         ]);
     }
 
@@ -655,7 +619,7 @@ class OsController extends Controller
 
         $os->garantia = $request->input('garantia');
         $os->data_entrega = $dataFormatada;
-        $os->desconto = $request->input('desconto') != '' ? $request->input('desconto') : 0;
+        $os->desconto = $this->numeroDaTela($request->input('desconto')) ?? 0;
         $os->status_os_id = '9';
 
         $os->save();
@@ -701,5 +665,104 @@ class OsController extends Controller
     {
         // Mesma lista da guia Ordens, só com as OS desta máquina (com busca, filtros e paginação).
         return $this->listarOs($request, (int) $id);
+    }
+
+    /** Exclui a OS/orçamento junto com os itens (peças e serviços) dela. */
+    public function deleteOs($id)
+    {
+        $os = Os::findOrFail($id);
+
+        return $this->excluirRegistro(function () use ($os) {
+            Product_os::where('os_id', $os->id)->delete();
+            $os->delete();
+        }, 'OS excluída com sucesso');
+    }
+
+    /**
+     * Itens da OS enviados pela tela (select_N, qtd_N, valUnit_N).
+     * Aceita números de linha com falhas (linha do meio removida) e ignora linhas sem produto.
+     */
+    private function itensDaTela(Request $request): array
+    {
+        $itens = [];
+        foreach ($request->all() as $chave => $valor) {
+            if (!preg_match('/^select_(\d+)$/', (string) $chave, $m)) {
+                continue;
+            }
+            $n = (int) $m[1];
+            $produtoId = is_scalar($valor) ? trim((string) $valor) : '';
+            if ($produtoId === '' || !ctype_digit($produtoId)) {
+                continue; // "Selecione" ou texto digitado que não é produto
+            }
+            $qtd = $this->numeroDaTela($request->input("qtd_$n"));
+            $itens[$n] = [
+                'produto_id' => (int) $produtoId,
+                'valor_unitario' => $this->numeroDaTela($request->input("valUnit_$n")) ?? 0,
+                'quantidade' => ($qtd !== null && $qtd > 0) ? $qtd : 1,
+            ];
+        }
+        ksort($itens);
+
+        // Só produtos que existem de verdade
+        $existentes = Product::whereIn('id', array_column($itens, 'produto_id'))->pluck('id')->all();
+
+        return array_values(array_filter($itens, fn ($i) => in_array($i['produto_id'], $existentes)));
+    }
+
+    /** Converte "1.234,56", "12,5", "R$ 12.50" em número. Vazio ou inválido = null. */
+    private function numeroDaTela($valor): ?float
+    {
+        if ($valor === null || !is_scalar($valor)) {
+            return null;
+        }
+        $v = str_replace(['R$', ' ', "\u{00A0}"], '', trim((string) $valor));
+        if ($v === '') {
+            return null;
+        }
+        if (str_contains($v, ',')) {
+            $v = str_replace(['.', ','], ['', '.'], $v);
+        }
+        return is_numeric($v) ? round((float) $v, 2) : null;
+    }
+
+    /** Nome do PDF: prefixo (ORÇ ou OS) + nome do cliente + data de hoje, ex.: "ORÇ Maria Souza 17-12-2026.pdf". */
+    private function nomeArquivoPdf(string $prefixo, string $cliente): string
+    {
+        // Tira caracteres que o Windows não aceita em nome de arquivo
+        $cliente = preg_replace('~[\\\\/:*?"<>|\x00-\x1F]+~u', ' ', $cliente);
+        $cliente = trim(preg_replace('~\s+~u', ' ', $cliente));
+        if ($cliente === '') {
+            $cliente = 'Cliente';
+        }
+
+        $hoje = Carbon::now('America/Sao_Paulo')->format('d-m-Y');
+
+        return "{$prefixo} {$cliente} {$hoje}.pdf";
+    }
+
+    /** Resposta do PDF abrindo no navegador, já com o nome certo para salvar/baixar. */
+    private function respostaPdf(string $conteudo, string $nomeArquivo): Response
+    {
+        $nomeSimples = str_replace('"', '', \Illuminate\Support\Str::ascii($nomeArquivo));
+
+        $response = new Response($conteudo);
+        $response->header('Content-Type', 'application/pdf');
+        $response->header(
+            'Content-Disposition',
+            'inline; filename="' . $nomeSimples . '"; filename*=UTF-8\'\'' . rawurlencode($nomeArquivo)
+        );
+
+        return $response;
+    }
+
+    /** Logo embutida no PDF (base64), sem depender de endereço do servidor. */
+    private function logoPdf(): ?string
+    {
+        $arquivo = public_path('images/logo-cafe-fazenda-pdf.png');
+        if (!is_file($arquivo)) {
+            return null;
+        }
+
+        return 'data:image/png;base64,' . base64_encode(file_get_contents($arquivo));
     }
 }

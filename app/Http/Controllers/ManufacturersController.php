@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Manufacturer;
+use App\Models\Machine;
+use App\Models\StoreMachine;
+use App\Models\Exploded_machine;
 use Illuminate\Http\Request;
 
 class ManufacturersController extends Controller
@@ -36,8 +39,14 @@ class ManufacturersController extends Controller
     public function deleteManufacturer(Request $request)
     {
         $manufacturer = Manufacturer::findOrFail($request->input('id'));
-        $manufacturer->delete();
 
-        return response()->json(['message' => 'Fabricante excluida com sucesso'], 201);
+        $usos = Machine::where('fabricante_id', $manufacturer->id)->count()
+            + StoreMachine::where('fabricante_id', $manufacturer->id)->count()
+            + Exploded_machine::where('fabricante_id', $manufacturer->id)->count();
+        if ($usos > 0) {
+            return $this->exclusaoBloqueada("Este fabricante está em {$usos} máquina(s)/manual(is). Troque o fabricante delas antes de excluir.");
+        }
+
+        return $this->excluirRegistro(fn () => $manufacturer->delete(), 'Fabricante excluida com sucesso');
     }
 }

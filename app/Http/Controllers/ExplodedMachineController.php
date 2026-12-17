@@ -86,4 +86,19 @@ class ExplodedMachineController extends Controller
             return response()->json(['error' => 'O arquivo não foi encontrado.']);
         }
     }
+
+    /** Exclui o manual e o arquivo anexado. */
+    public function deleteExplodedMachine($id)
+    {
+        $explodedMachine = Exploded_machine::findOrFail($id);
+        $arquivo = $explodedMachine->anexo ? public_path('exploded-machines/' . basename($explodedMachine->anexo)) : null;
+
+        $resposta = $this->excluirRegistro(fn () => $explodedMachine->delete(), 'Manual excluído com sucesso');
+
+        if ($resposta->getStatusCode() < 300 && $arquivo && is_file($arquivo)) {
+            @unlink($arquivo);
+        }
+
+        return $resposta;
+    }
 }

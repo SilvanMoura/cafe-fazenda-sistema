@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -40,8 +41,11 @@ class UsersController extends Controller
 
     public function deleteUsers(Request $request){
         $user = User::findOrFail($request->input('id'));
-        $user->delete();
 
-        return response()->json(['message' => 'Usuário excluido com sucesso'], 201);
+        if (Auth::id() == $user->id) {
+            return $this->exclusaoBloqueada('Você não pode excluir o seu próprio usuário enquanto está usando o sistema.');
+        }
+
+        return $this->excluirRegistro(fn () => $user->delete(), 'Usuário excluido com sucesso');
     }
 }

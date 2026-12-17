@@ -118,7 +118,7 @@
                             <td>
                                 <a href="{{ 'clientes/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
                                 <a href="{{ 'clientes/editar/'. $r->id }}" class="btn-nwe3" title="Editar Cliente"><i class="bx bx-edit bx-xs"></i></a>
-                                
+                                <a href="#" role="button" class="btn-nwe4 js-excluir" data-url="/clientes/excluir/{{ $r->id }}" data-titulo="Excluir cliente" data-nome="o cliente {{ $r->nome }}" data-aviso="Clientes com ordens de serviço não podem ser excluídos (para não perder o histórico)." title="Excluir Cliente"><i class="bx bx-trash-alt bx-xs"></i></a>
                             </td>
                         </tr>
                         @endforeach
@@ -136,34 +136,9 @@
         </div>
 
 
-        <!-- Modal -->
-        <div id="modal-excluir" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-            <form action="clientes/excluir" method="post">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 id="myModalLabel">Excluir Cliente</h5>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="idCliente" name="id" value="" />
-                    <h5>Deseja realmente excluir este cliente e os dados associados a ele (OS, Vendas, Receitas)?</h5>
-                </div>
-                <div class="modal-footer">
-                    <button class="button btn btn-warning" data-dismiss="modal" aria-hidden="true"><span class="button__icon"><i class="bx bx-x"></i></span><span class="button__text2">Cancelar</span></button>
-                    <button class="button btn btn-danger"><span class="button__icon"><i class='bx bx-trash'></i></span> <span class="button__text2">Excluir</span></button>
-                </div>
-            </form>
-        </div>
     </div>
 </div>
-<script type="text/javascript">
-    $(document).ready(function() {
-        $(document).on('click', 'a', function(event) {
-            var cliente = $(this).attr('cliente');
-            $('#idCliente').val(cliente);
-        });
 
-    });
-</script>
-
+@include('partials.excluir')
 
 @endsection

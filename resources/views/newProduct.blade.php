@@ -236,7 +236,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/produtos/adicionar",
+                    url: "/produtos/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -249,7 +249,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Produto registrado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.href = "/produtos";
                             });
                         } else {
                             $('#error-message').text(data.message || 'Erro no cadastro. Por favor, tente novamente.');

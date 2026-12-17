@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Representation;
+use App\Models\Product_os;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -112,10 +113,14 @@ class ProductController extends Controller
 
     public function deleteProduct($id, Request $request){
         
-        $product = Product::findOrFail($request->input('id'));
-        $product->delete();
+        $product = Product::findOrFail($request->input('id') ?: $id);
 
-        return response()->json(['message' => 'Produto excluido com sucesso'], 201);
+        $ordens = Product_os::where('produto_id', $product->id)->distinct()->count('os_id');
+        if ($ordens > 0) {
+            return $this->exclusaoBloqueada("Este produto está em {$ordens} ordem(ns) de serviço e não pode ser excluído.");
+        }
+
+        return $this->excluirRegistro(fn () => $product->delete(), 'Produto excluido com sucesso');
     }
 
     public function productSearch(Request $request)

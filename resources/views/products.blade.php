@@ -314,7 +314,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/produtos/atualizar/estoque/" + dados[1]['value'],
+                    url: "/produtos/atualizar/estoque/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -329,16 +329,20 @@
                                 title: 'Alteração Concluído',
                                 text: 'Estoque alterado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
-                            $('#error-message').text(data.message || 'Erro na alteração. Por favor, tente novamente.');
-                            $('#error-message').removeClass('hide');
+                            Swal.fire({ icon: 'error', title: 'Erro', text: data.message || 'Tente novamente.' });
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error("Erro na requisição AJAX:", error);
-                        // Adicione manipulação de erro conforme necessário
+                        $('.modal').addClass('hide fade');
+                        $('#btnDelete, #btnUpdate').removeClass('disabled');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Não foi possível concluir',
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Tente novamente.',
+                        });
                     },
                     complete: function() {
                         // Limpar qualquer indicação visual de loading, se necessário
@@ -361,7 +365,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "DELETE",
-                    url: "http://191.252.192.67/produtos/delete/" + dados[1]['value'],
+                    url: "/produtos/delete/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -376,16 +380,20 @@
                                 title: 'Exclusão Concluído',
                                 text: 'Produto excluido com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
-                            $('#error-message').text(data.message || 'Erro na alteração. Por favor, tente novamente.');
-                            $('#error-message').removeClass('hide');
+                            Swal.fire({ icon: 'error', title: 'Erro', text: data.message || 'Tente novamente.' });
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error("Erro na requisição AJAX:", error);
-                        // Adicione manipulação de erro conforme necessário
+                        $('.modal').addClass('hide fade');
+                        $('#btnDelete, #btnUpdate').removeClass('disabled');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Não foi possível concluir',
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Tente novamente.',
+                        });
                     },
                     complete: function() {
                         // Limpar qualquer indicação visual de loading, se necessário

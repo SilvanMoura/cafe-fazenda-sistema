@@ -235,10 +235,15 @@
     </div>
 </div>
 <div class="modal-footer">
-    <a title="Icon Title" class="button btn btn-mini btn-info" href="clientes/editar/">
+    <a title="Icon Title" class="button btn btn-mini btn-info" href="/clientes/editar/{{ $infoClient->id }}">
     <span class="button__icon"><i class="bx bx-edit"></i></span> <span class="button__text2"> Editar</span></a>
     
+    <a href="#" role="button" class="button btn btn-mini btn-danger js-excluir" data-url="/clientes/excluir/{{ $infoClient->id }}" data-titulo="Excluir cliente" data-nome="o cliente {{ $infoClient->nome }}" data-aviso="Clientes com ordens de serviço não podem ser excluídos (para não perder o histórico)." data-voltar="/clientes">
+    <span class="button__icon"><i class="bx bx-trash"></i></span> <span class="button__text2">Excluir</span></a>
+
     <a title="Voltar" class="button btn btn-mini btn-warning" href="/clientes">
     <span class="button__icon"><i class="bx bx-undo"></i></span><span class="button__text2">Voltar</span></a>
 </div>
+@include('partials.excluir')
+
 @endsection

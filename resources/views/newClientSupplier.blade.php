@@ -286,7 +286,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/clientes/adicionar",
+                    url: "/clientes/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -299,7 +299,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Cliente registrado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.href = "/clientes";
                             });
                         } else {
                             $('#error-message').text(data.message || 'Erro no cadastro. Por favor, tente novamente.');

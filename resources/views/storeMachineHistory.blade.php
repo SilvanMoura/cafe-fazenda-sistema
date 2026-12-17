@@ -127,6 +127,11 @@
                                 data-descricao="{{ $h->descricao }}"
                                 data-valor="{{ $h->valor !== null ? number_format($h->valor, 2, ',', '') : '' }}"
                                 data-obsretorno="{{ $h->obs_retorno }}"><i class="bx bx-edit bx-xs"></i></a>
+                            <a href="#" role="button" class="btn-nwe4 js-excluir" title="Excluir registro"
+                                data-url="/maquinas-loja/historico/registro/{{ $h->id }}"
+                                data-titulo="Excluir registro do histórico"
+                                data-nome="o registro de {{ mb_strtolower($h->tipoNome()) }} de {{ $h->data_inicio->format('d/m/Y') }}"
+                                data-aviso="{{ $h->isOpen() ? 'Esta é a saída em aberto: ao excluir, a máquina volta a constar como na loja.' : 'Isso não pode ser desfeito.' }}"><i class="bx bx-trash-alt bx-xs"></i></a>
                         </td>
                     </tr>
                     @empty
@@ -354,5 +359,7 @@
         });
     });
 </script>
+
+@include('partials.excluir')
 
 @endsection

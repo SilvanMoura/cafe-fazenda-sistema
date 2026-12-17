@@ -230,7 +230,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/usuarios/adicionar",
+                    url: "/usuarios/adicionar",
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -246,7 +246,7 @@
                                 title: 'Cadastro Concluído',
                                 text: 'Usuário registrado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("create-user");
@@ -266,7 +266,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na criação',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -290,7 +290,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "DELETE",
-                    url: "http://191.252.192.67/usuarios/delete/" + dados[1]['value'],
+                    url: "/usuarios/delete/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -305,7 +305,7 @@
                                 title: 'Exclusão Concluída',
                                 text: 'Usuário excluido com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("delete-user");
@@ -325,7 +325,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na exclusão',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {
@@ -346,7 +346,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/usuarios/atualizar/" + dados[1]['value'],
+                    url: "/usuarios/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -361,7 +361,7 @@
                                 title: 'Alteração Concluído',
                                 text: 'Usuário alterado com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.reload();
                             });
                         } else {
                             var modal = document.getElementById("edit-user");
@@ -381,7 +381,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     },
                     complete: function() {

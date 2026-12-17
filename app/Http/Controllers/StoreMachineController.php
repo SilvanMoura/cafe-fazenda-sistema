@@ -179,6 +179,17 @@ class StoreMachineController extends Controller
         return response()->json(['message' => 'Máquina da loja alterada com sucesso'], 200);
     }
 
+    /** Exclui a máquina da loja e todo o histórico dela. */
+    public function destroy($id)
+    {
+        $machine = StoreMachine::findOrFail($id);
+
+        return $this->excluirRegistro(function () use ($machine) {
+            $machine->history()->delete();
+            $machine->delete();
+        }, 'Máquina da loja excluída com sucesso', 200);
+    }
+
     /* ------------------------------------------------------------ histórico */
 
     /** Locação, evento ou empréstimo: a máquina sai da loja. */
@@ -301,6 +312,20 @@ class StoreMachineController extends Controller
         $registro->update($dados);
 
         return response()->json(['message' => 'Registro alterado com sucesso'], 200);
+    }
+
+    /** Exclui um registro do histórico e acerta a situação (loja/rua) da máquina. */
+    public function destroyHistory($registroId)
+    {
+        $registro = StoreMachineHistory::findOrFail($registroId);
+        $machine = $registro->machine;
+
+        return $this->excluirRegistro(function () use ($registro, $machine) {
+            $registro->delete();
+            if ($machine) {
+                $this->syncSituation($machine);
+            }
+        }, 'Registro excluído com sucesso', 200);
     }
 
     /* -------------------------------------------------------------- apoio */

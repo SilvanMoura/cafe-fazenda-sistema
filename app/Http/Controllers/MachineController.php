@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Machine;
 use App\Models\Manufacturer;
+use App\Models\Os;
 use Illuminate\Http\Request;
 
 class MachineController extends Controller
@@ -65,9 +66,13 @@ class MachineController extends Controller
     public function deleteMachine(Request $request)
     {
         $machine = Machine::findOrFail($request->input('id'));
-        $machine->delete();
 
-        return response()->json(['message' => 'Máquina excluida com sucesso'], 201);
+        $ordens = Os::where('maquina_id', $machine->id)->count();
+        if ($ordens > 0) {
+            return $this->exclusaoBloqueada("Esta máquina tem {$ordens} ordem(ns) de serviço. Exclua as OS dela antes de excluir a máquina.");
+        }
+
+        return $this->excluirRegistro(fn () => $machine->delete(), 'Máquina excluida com sucesso');
     }
 
     public function updateMachine(Request $request, $id)

@@ -559,7 +559,7 @@
                         </div>
 
                         <div>
-                            <table id="tabela" class="table table-bordered">
+                            <table id="tabela" class="table table-bordered" data-sem-datatable>
                                 <thead>
                                     <tr>
                                         <th>Produto/Serviço</th>
@@ -583,7 +583,7 @@
                                         <td>
                                             <input type="number" class="form-control" id="valUnit_{{$index+1}}" name="valUnit_{{$index+1}}" min="1" onchange="changeTotalById(this)" placeholder="Val. Unit." value="{{ $product->valor_unitario }}" readonly>
                                         </td>
-                                        <td id="total_{{$index+1}}" name="total_{{$index+1}}" class="tdLast">R$ {{ $product->quantidade * $product->valor_unitario }}</td>
+                                        <td id="total_{{$index+1}}" name="total_{{$index+1}}" class="tdLast">R$ {{ number_format($product->quantidade * $product->valor_unitario, 2, ',', '.') }}</td>
 
                                     </tr>
                                     @endforeach
@@ -598,6 +598,16 @@
                                 </tbody>
 
                             </table>
+
+                            @php
+                                $subtotalOs = $productsByIdOs->sum(fn ($p) => $p->quantidade * $p->valor_unitario);
+                                $descontoOs = (float) ($os->desconto ?? 0);
+                            @endphp
+                            <div class="cf-os-totais">
+                                <div class="cf-os-total-linha"><span>Subtotal (peças e serviços):</span> <strong>R$ {{ number_format($subtotalOs, 2, ',', '.') }}</strong></div>
+                                <div class="cf-os-total-linha"><span>Desconto:</span> <strong>R$ {{ number_format($descontoOs, 2, ',', '.') }}</strong></div>
+                                <div class="cf-os-total-linha cf-os-total-final"><span>Total com desconto:</span> <strong>R$ {{ number_format(max($subtotalOs - $descontoOs, 0), 2, ',', '.') }}</strong></div>
+                            </div>
                         </div>
 
                         <div class="form-group">
@@ -617,6 +627,13 @@
                         <div class="form-actions">
                             <div class="span12">
                                 <div class="span6 offset3">
+                                    <a title="Editar" class="button btn btn-primary" href="/os/editar/{{ $os->id }}"><span class="button__icon"><i class="bx bx-edit"></i></span> <span class="button__text2">Editar</span></a>
+                                    @if($os->operacao_os_id == 2 && $os->data_entrega)
+                                    <a title="Imprimir serviço" class="button btn btn-info" href="/os/imprimirEntrega/{{ $os->id }}" target="_blank"><span class="button__icon"><i class="bx bx-printer"></i></span> <span class="button__text2">Imprimir</span></a>
+                                    @else
+                                    <a title="Imprimir orçamento" class="button btn btn-info" href="/os/imprimirOs/{{ $os->id }}" target="_blank"><span class="button__icon"><i class="bx bx-printer"></i></span> <span class="button__text2">Imprimir</span></a>
+                                    @endif
+                                    <a href="#" role="button" class="button btn btn-danger js-excluir" data-url="/os/excluir/{{ $os->id }}" data-titulo="Excluir OS" data-nome="a OS nº {{ $os->id }}" data-aviso="Os itens (peças e serviços) desta OS também serão apagados. Isso não pode ser desfeito." data-voltar="/os"><span class="button__icon"><i class="bx bx-trash"></i></span> <span class="button__text2">Excluir</span></a>
                                     <a title="Voltar" class="button btn btn-warning" href="/os"><span class="button__icon"><i class="bx bx-undo"></i></span> <span class="button__text2">Voltar</span></a>
                                 </div>
                             </div>
@@ -639,59 +656,59 @@
 
             if ($('#evs-sim').prop('checked')) {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#evs_qtd").val('');
                 $("#evs_obs").val('');
             }
             $('#evs-sim').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#reservatorioAgua-sim').prop('checked')) {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#reservatorioAgua_obs").val('');
             }
             $('#reservatorioAgua-sim').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#compartimentos-sim').prop('checked')) {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#compartimentos_qtd").val('');
             }
             $('#compartimentos-sim').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#tampaCompartimentos-sim').prop('checked')) {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#tampaCompartimentos_qtd").val('');
                 $("#tampaCompartimentos_obs").val('');
             }
             $('#tampaCompartimentos-sim').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             if ($('#produtos-sim').prop('checked')) {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             } else {
                 $("#produtos_quais").val('');
             }
             $('#produtos-sim').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             function ajustarVisibilidade() {
@@ -745,7 +762,7 @@
 
                 if ($('delete_' + i) != 'delete_1') {
                     var modal = document.getElementById("delete_1");
-                    modal.classList.add("hide", "fade");
+                    if (modal) modal.classList.add("hide", "fade");
                 }
             }
 
@@ -766,7 +783,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "POST",
-                    url: "http://191.252.192.67/os/encontrar/" + id,
+                    url: "/os/encontrar/" + id,
                     data: {
                         'id': id
                     },
@@ -793,7 +810,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na procura',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     }
                 });
@@ -801,52 +818,52 @@
 
             $('#evs-sim').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#evs-nao').on('change', function() {
                 var modal = document.getElementById("evs-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#reservatorioAgua-sim').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#reservatorioAgua-nao').on('change', function() {
                 var modal = document.getElementById("reservatorioAgua-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#compartimentos-sim').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#compartimentos-nao').on('change', function() {
                 var modal = document.getElementById("compartimentos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#tampaCompartimentos-sim').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#tampaCompartimentos-nao').on('change', function() {
                 var modal = document.getElementById("tampaCompartimentos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#produtos-sim').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.remove("hide", "fade");
+                if (modal) modal.classList.remove("hide", "fade");
             });
 
             $('#produtos-nao').on('change', function() {
                 var modal = document.getElementById("produtos-container");
-                modal.classList.add("hide", "fade");
+                if (modal) modal.classList.add("hide", "fade");
             });
 
             $('#btnCreate').on('click', function(e) {
@@ -873,7 +890,7 @@
                     // Requisição AJAX
                     $.ajax({
                         type: "POST",
-                        url: "http://191.252.192.67/os/cadastrar/",
+                        url: "/os/cadastrar/",
                         data: dados,
                         dataType: 'json',
                         headers: {
@@ -886,7 +903,7 @@
                                     title: 'Cadastro Concluído',
                                     text: 'Os registrada com sucesso!',
                                 }).then(() => {
-                                    window.location.href = "http://191.252.192.67/dashboard";
+                                    window.location.href = "/os";
                                 });
                             } else {
                                 Swal.fire({
@@ -900,7 +917,7 @@
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Erro na criação',
-                                text: xhr.responseJSON.message,
+                                text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                             });
                         }
                     });
@@ -987,7 +1004,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "http://191.252.192.67/os/produtos/",
+                url: "/os/produtos/",
                 data: {
                     'id': id
                 },
@@ -1013,7 +1030,7 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Erro na procura',
-                        text: xhr.responseJSON.message,
+                        text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                     });
                 }
             });
@@ -1030,7 +1047,7 @@
                 // Requisição AJAX
                 $.ajax({
                     type: "PUT",
-                    url: "http://191.252.192.67/os/atualizar/" + dados[1]['value'],
+                    url: "/os/atualizar/" + dados[1]['value'],
                     data: dados,
                     dataType: 'json',
                     headers: {
@@ -1043,7 +1060,7 @@
                                 title: 'Alteração Concluída',
                                 text: 'Os alterada com sucesso!',
                             }).then(() => {
-                                window.location.href = "http://191.252.192.67/dashboard";
+                                window.location.href = "/os";
                             });
                         } else {
                             Swal.fire({
@@ -1057,7 +1074,7 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Erro na alteração',
-                            text: xhr.responseJSON.message,
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente novamente.'),
                         });
                     }
                 });
@@ -1066,4 +1083,6 @@
     </script>
 
 
-    @endsection
+    @include('partials.excluir')
+
+@endsection
