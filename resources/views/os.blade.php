@@ -127,10 +127,8 @@
                                 <td>
                                     <a href="{{ '/os/visualizar/'. $r->id }}" class="btn-nwe" title="Ver mais detalhes"><i class="bx bx-show bx-xs"></i></a>
                                     <a href="{{ '/os/editar/'. $r->id }}" class="btn-nwe5" title="Editar"><i class="bx bx-edit bx-xs"></i></a>
-                                    @if( $r->status_os_id == 'Entregue' )
-                                    <a href="{{ '/os/imprimirEntrega/'. $r->id }}" target="_blank" class="btn-nwe3" title="Imprimir serviço (PDF)"><i class="bx bx-printer bx-xs"></i></a>
-                                    @elseif( $r->status_os_id == 'Finalizado' )
-                                    <a href="{{ '/os/entregaOs/'. $r->id }}" class="btn-nwe3" title="Registrar entrega e imprimir"><i class="bx bx-exit bx-xs"></i></a>
+                                    @if( $r->status_os_id == 'Finalizado' || $r->status_os_id == 'Entregue' )
+                                    <a href="{{ '/os/entregaOs/'. $r->id }}" class="btn-nwe3" title="Dar saída (entrega)"><i class="bx bx-exit bx-xs"></i></a>
                                     @else
                                     <a href="{{ '/os/imprimirOs/'. $r->id }}" target="_blank" class="btn-nwe3" title="Imprimir orçamento (PDF)"><i class="bx bx-printer bx-xs"></i></a>
                                     @endif

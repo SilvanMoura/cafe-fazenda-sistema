@@ -1678,11 +1678,11 @@ body.cf-app .ml-rua { background: #fff4e0; color: #8a5a05; border-color: #f1d49a
 }
 
 /* ---- Totais da OS (subtotal, desconto e total final) ---- */
-.cf-os-totais { margin: 14px 0 18px auto; max-width: 380px; background: #faf7f3; border: 1px solid #e6ddd2; border-radius: 10px; padding: 12px 16px; }
+#content #totalServico.cf-os-totais, .cf-os-totais { display: block; margin: 14px 0 18px auto; max-width: 380px; background: #faf7f3; border: 1px solid #e6ddd2; border-radius: 10px; padding: 12px 16px; }
 .cf-os-total-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
 .cf-os-total-linha strong { font-size: 15px; white-space: nowrap; }
-.cf-os-desconto label { margin: 0; font-weight: 600; }
-.cf-os-desconto input.form-control { width: 130px; max-width: 50%; margin: 0; text-align: right; }
+.cf-os-totais .cf-os-total-linha > span, .cf-os-totais .cf-os-desconto label { flex: 1 1 auto; margin: 0; font-weight: 600; width: auto; }
+#content .cf-os-totais .cf-os-desconto input.form-control, .cf-os-totais .cf-os-desconto input.form-control { flex: 0 0 140px; width: 140px; max-width: 140px; height: 36px; margin: 0; text-align: right; }
 .cf-os-total-final { border-top: 1px solid #e6ddd2; margin-top: 4px; padding-top: 9px; }
 .cf-os-total-final strong { font-size: 17px; color: #5a3a1c; }
 .cf-os-aviso { color: #b23b2a; font-size: 12.5px; margin-top: 4px; }
