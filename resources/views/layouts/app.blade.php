@@ -46,6 +46,14 @@
                 503: 'Sistema em manutenção. Tente de novo em alguns minutos.'
             };
             var json = xhr.responseJSON;
+            // Erros de validação: mostra todos os campos com problema, um por linha.
+            if (xhr.status === 422 && json && json.errors && typeof json.errors === 'object') {
+                var lista = [];
+                $.each(json.errors, function(_, msgs) {
+                    $.each([].concat(msgs), function(_, m) { if (m && lista.indexOf(m) === -1) lista.push(m); });
+                });
+                if (lista.length) return lista.join('\n');
+            }
             var msgLaravel = json && json.message;
             var genericas = ['CSRF token mismatch.', 'Unauthenticated.', 'Server Error', 'Not Found', 'This action is unauthorized.', 'Too Many Attempts.', 'Service Unavailable', ''];
             if (msgLaravel && genericas.indexOf(msgLaravel) === -1 && !/^SQLSTATE|No query results/.test(msgLaravel)) {

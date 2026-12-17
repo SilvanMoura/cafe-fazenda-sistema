@@ -1690,3 +1690,4 @@ body.cf-app .ml-rua { background: #fff4e0; color: #8a5a05; border-color: #f1d49a
 
 /* ---- Janela padrão de exclusão ---- */
 .cf-excluir-aviso { color: #8a5a2b; font-size: 13px; margin: 8px 0 0; }
+.swal2-html-container { white-space: pre-line; }

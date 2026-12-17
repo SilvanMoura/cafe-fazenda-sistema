@@ -223,13 +223,16 @@
                                 window.location.href = "/produtos";
                             });
                         } else {
-                            $('#error-message').text(data.message || 'Erro na alteração. Por favor, tente novamente.');
-                            $('#error-message').removeClass('hide');
+                            Swal.fire({ icon: 'error', title: 'Não foi possível salvar o produto', text: data.message || 'Erro na alteração. Por favor, tente novamente.' });
                         }
                     },
-                    error: function(xhr, status, error) {
-                        console.error("Erro na requisição AJAX:", error);
-                        // Adicione manipulação de erro conforme necessário
+                    error: function(xhr) {
+                        // A mensagem já vem em português (layouts/app); nos erros de validação, lista os campos.
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Não foi possível salvar o produto',
+                            text: (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ('Erro ' + xhr.status + '. Tente de novo.'),
+                        });
                     },
                     complete: function() {
                         // Limpar qualquer indicação visual de loading, se necessário
